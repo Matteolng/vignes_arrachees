@@ -9,12 +9,17 @@ Site du projet de Matteo Lannelongue : que deviennent les vignes arrachées, et 
 | `index.html` | La page |
 | `data.js` | Les données des 8 501 parcelles (export du pipeline du 12 octobre 2026) |
 | `pac2025.js` | La déclaration PAC 2025 de chaque parcelle (RPG 2025 de l’IGN, croisé par surface). À recalculer si `data.js` change : sinon la page l’ignore |
-| `img/` | Les figures |
+| `img/` | Les figures et les images de la page |
+| `img/scene.webp` | L’accueil : Sentinel-2 du 10 août 2024, couleurs adoucies (emprise Lambert 93 : 372000 à 477000, 6382000 à 6446000) |
+| `img/fond_large.webp`, `img/fond_carte.webp` | Le fond de la carte, même image. Leurs emprises sont écrites dans `index.html` : ne pas les recadrer |
+| `img/cas_*.webp`, `img/vigne_*`, `img/arrachee_*` | Les parcelles 5265, 6619 et 5522 (photo IGN 2024, Sentinel-2 et spectre) |
 | `img/partage.jpg` | L’image affichée quand on partage le lien du site (1200 × 630) |
 | `videos/vignes_arrachees.mp4` | La vidéo explicative (5 min, 13 Mo) |
 | `videos/vignes_arrachees.jpg` | L'image affichée avant la lecture |
 
 Garde exactement cette arborescence : la page cherche la vidéo dans `videos/` à côté d'elle. Les noms sont sensibles à la casse.
+
+En zoomant sur la carte, la page demande la photo aérienne 2024 au service public de l’IGN (`data.geopf.fr`). S’il ne répond pas, l’image Sentinel-2 reste affichée.
 
 ## Mettre le site en ligne avec GitHub Pages
 
