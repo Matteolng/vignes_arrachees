@@ -174,13 +174,12 @@ details.plus>.dedans{padding:6px 0 36px}
 .mat{display:grid;grid-template-columns:auto 1fr 1fr;gap:4px;font-size:15.5px;margin:10px 0} .mat div{padding:14px 8px;text-align:center} .mat .h{color:var(--muted);padding:5px 8px 5px 0;align-self:center} .mat .c{font:600 38px/1 var(--titre);border-radius:8px} .mat .juste{background:var(--leaf);color:var(--bg)} .mat .faux{background:var(--bg2)}
 ul.lim{padding-left:18px;margin-bottom:0} ul.lim:not(.haut-20){margin-top:0} ul.lim li{margin-bottom:12px}
 
-/* usages, vidéo, code */
+/* usages, vidéo */
 .usages{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,2.6vw,44px)} .usages ul{padding-left:17px;margin:12px 0 0;font-size:17px;line-height:1.5} .usages li{margin-bottom:8px} .usages p{font-size:16.5px;color:var(--muted);margin:0}
 .howto{counter-reset:h;list-style:none;padding:0;margin:0;display:grid;gap:14px} .howto li{counter-increment:h;display:grid;grid-template-columns:26px 1fr;gap:10px} .howto li::before{content:counter(h) ".";font-weight:600;color:var(--vine)}
 .vbox{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:clamp(24px,4vw,72px);align-items:center} .vbox video{width:100%;aspect-ratio:4/5;display:block;border-radius:var(--rond);background:var(--bg2)}
 .vfail{display:grid;aspect-ratio:4/5;border:1px solid var(--line);padding:24px;align-content:center;text-align:center;color:var(--muted)} .vfail b{color:var(--ink)}
 .chap{margin:26px 0 0;padding:0;list-style:none} .chap button{width:100%;display:grid;grid-template-columns:54px 1fr;gap:12px;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);padding:12px 4px;cursor:pointer;font-size:17.5px} .chap button:hover{background:var(--bg2)} .chap button.on{font-weight:600} .chap .t{color:var(--vine)}
-pre{background:var(--bg2);color:var(--ink);border-radius:10px;padding:18px;overflow-x:auto;font:14.5px/1.6 var(--mono);margin:0} pre .c{color:var(--muted)} pre .k{color:var(--vine)}
 .skills{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:16.5px}
 ol.sources{padding-left:20px;font-size:16.5px;max-width:60em} ol.sources li{margin-bottom:10px}
 footer{--fond:url(img/vignes_sombre.webp);padding:64px 0 84px;font-size:16px;color:#d0dcbe}
@@ -496,53 +495,33 @@ option{background:#fdfef9;color:#101d0d} footer p{max-width:60em;margin:0 0 8px}
       <figure class="planche haut-20"><img src="img/dalle.webp" width="1172" height="830" alt="Six variables Sentinel-2 sur une dalle de 5 km" loading="lazy"><figcaption>Une dalle de 5&nbsp;km vue par Sentinel-2, avec six des 108 variables du modèle.</figcaption></figure>
     </div></details>
     <details class="plus" id="code"><summary>Le traitement, étape par étape</summary><div class="dedans">
-      <p style="max-width:52em">Un seul fichier Python, <code>script_vignes_arrachees.py</code> (7&nbsp;795 lignes, 256 fonctions), et un notebook commenté qui l’appelle étape par étape. Il tourne sur Onyxia (SSP Cloud), reprend là où il s’est arrêté et s’applique à une autre zone en changeant deux paramètres.</p>
+      <p style="max-width:52em">Un seul fichier Python (7&nbsp;795 lignes, 256 fonctions) et un notebook commenté qui l’appelle étape par étape. Il tourne sur Onyxia (SSP Cloud), reprend là où il s’est arrêté et s’applique à une autre zone en changeant deux paramètres.</p>
       <div class="tablewrap"><table>
-        <thead><tr><th>Étape</th><th>Fonction</th><th>Ce qu’elle fait</th><th>Ce qu’elle écrit</th></tr></thead>
+        <thead><tr><th>Étape</th><th>Ce qu’elle fait</th><th>Ce qu’elle écrit</th></tr></thead>
         <tbody>
-          <tr><td>1. Zone</td><td class="code">etape_zone</td><td>Carré d’étude découpé en 81 dalles de 5&nbsp;km, traitées une par une</td><td class="code">0_zone/</td></tr>
-          <tr><td>2. Bases</td><td class="code">etape_bd</td><td>Télécharge RPG 2018 à 2024, BD TOPO, BD Forêt, OCS GE, zonages, sols, risques, haies, PLU</td><td class="code">1_references/</td></tr>
-          <tr><td>3. Sentinel-2</td><td class="code">etape_s2</td><td>Cherche les images 2023 à 2025 (catalogue STAC) et calcule par pixel composites saisonniers, indices, séries, fauches</td><td class="code">2_sentinel2/</td></tr>
-          <tr><td>4. Exemples</td><td class="code">etape_etiquettes</td><td>Transforme les bases en exemples d’apprentissage (9 classes), en érodant les bords</td><td class="code">3_apprentissage/</td></tr>
-          <tr><td>5. Modèle</td><td class="code">etape_modele</td><td>Forêt aléatoire de 300 arbres, nettoyage des exemples douteux, validation croisée par blocs</td><td class="code">modele/</td></tr>
-          <tr><td>6. Carte</td><td class="code">etape_prediction</td><td>Prédit chaque dalle puis assemble la mosaïque à 10&nbsp;m</td><td class="code">4_cartes/</td></tr>
-          <tr><td>7. Parcelles</td><td class="code">etape_parcelles</td><td>Repère les vignes sorties du RPG, découpe les îlots, calcule devenir, enjeux, projets, priorité</td><td class="code">parcelles_arrachees.gpkg</td></tr>
-          <tr><td>7b. Correction</td><td class="code">etape_correction</td><td>Mesure les rangs sur l’orthophoto, cale le modèle, corrige, estime la surface</td><td class="code">chiffre_cle.json</td></tr>
-          <tr><td>8. Rapport</td><td class="code">etape_rapport</td><td>Couches de vérification QGIS, carte web, figures, rapport HTML</td><td class="code">5_resultats/</td></tr>
-          <tr><td>Validation</td><td class="code">verite_ddtm</td><td>Confronte l’outil aux arrachages DDTM et corrige le rappel avec la vérification</td><td class="code">validation/</td></tr>
-          <tr><td>Export</td><td class="code">exporter_site</td><td>Rassemble les données de ce site</td><td class="code">site_donnees.zip</td></tr>
+          <tr><td>1. Zone</td><td>Carré d’étude découpé en 81 dalles de 5&nbsp;km, traitées une par une</td><td class="code">0_zone/</td></tr>
+          <tr><td>2. Bases</td><td>Télécharge RPG 2018 à 2024, BD TOPO, BD Forêt, OCS GE, zonages, sols, risques, haies, PLU</td><td class="code">1_references/</td></tr>
+          <tr><td>3. Sentinel-2</td><td>Cherche les images 2023 à 2025 (catalogue STAC) et calcule par pixel composites saisonniers, indices, séries, fauches</td><td class="code">2_sentinel2/</td></tr>
+          <tr><td>4. Exemples</td><td>Transforme les bases en exemples d’apprentissage (9 classes), en érodant les bords</td><td class="code">3_apprentissage/</td></tr>
+          <tr><td>5. Modèle</td><td>Forêt aléatoire de 300 arbres, nettoyage des exemples douteux, validation croisée par blocs</td><td class="code">modele/</td></tr>
+          <tr><td>6. Carte</td><td>Prédit chaque dalle puis assemble la mosaïque à 10&nbsp;m</td><td class="code">4_cartes/</td></tr>
+          <tr><td>7. Parcelles</td><td>Repère les vignes sorties du RPG, découpe les îlots, calcule devenir, enjeux, projets, priorité</td><td class="code">parcelles_arrachees.gpkg</td></tr>
+          <tr><td>7b. Correction</td><td>Mesure les rangs sur l’orthophoto, cale le modèle, corrige, estime la surface</td><td class="code">chiffre_cle.json</td></tr>
+          <tr><td>8. Rapport</td><td>Couches de vérification QGIS, carte web, figures, rapport HTML</td><td class="code">5_resultats/</td></tr>
+          <tr><td>Validation</td><td>Confronte l’outil aux arrachages DDTM et corrige le rappel avec la vérification</td><td class="code">validation/</td></tr>
+          <tr><td>Export</td><td>Rassemble les données de ce site</td><td class="code">site_donnees.zip</td></tr>
         </tbody>
       </table></div>
 <div class="grid2 haut-20"><div><h3>Choix d’ingénierie</h3>
         <ul class="lim small">
-          <li><b>Reprise&nbsp;:</b> avec <code>REPRENDRE = True</code>, toute étape déjà calculée est relue. Les scores de rangs sont mis en cache parcelle par parcelle, et un «&nbsp;Run All&nbsp;» relit ce qui est déjà fait.</li>
+          <li><b>Reprise&nbsp;:</b> toute étape déjà calculée est relue au lieu d’être refaite, et les scores de rangs sont gardés parcelle par parcelle.</li>
           <li><b>Réseau fragile&nbsp;:</b> chaque requête est réessayée jusqu’à 6 fois avec une attente qui double. Une requête WFS qui renvoie le maximum d’objets est redécoupée en quatre, récursivement, jusqu’à être complète.</li>
           <li><b>Mémoire&nbsp;:</b> la mosaïque est stockée en entiers 16 bits et lue bande par bande&nbsp;; les dalles libèrent leurs images au fur et à mesure.</li>
           <li><b>Vitesse&nbsp;:</b> orthophotos téléchargées en parallèle (4 fils), calculs vectorisés avec NumPy et SciPy.</li>
           <li><b>Validation&nbsp;:</b> validations croisées par blocs spatiaux (2,5&nbsp;km pour la carte, 2&nbsp;km pour le modèle de vigne), pour ne jamais tester sur les voisines d’un exemple d’apprentissage.</li>
-          <li><b>Tests&nbsp;:</b> <code>autotest()</code> fait tourner la correction, les indices, l’estimation et le rapport sur une petite zone fictive, sans réseau.</li>
+          <li><b>Tests&nbsp;:</b> un test automatique fait tourner la correction, les indices, l’estimation et le rapport sur une petite zone fictive, sans réseau.</li>
           <li><b>Traçabilité&nbsp;:</b> chaque exécution ajoute une ligne au journal (seuil, méthode, chiffres clés).</li>
-        </ul></div><div><pre><span class="c"># extrait réel : le score de rangs (simplifié)</span>
-<span class="k">def</span> score_rangs(gris, masque, res=0.25, pmin=1.0, pmax=4.0):
-    a = gris - ndi.gaussian_filter(gris, 6.0 / res)   <span class="c"># passe-haut</span>
-    a *= np.outer(np.hanning(h), np.hanning(w))     <span class="c"># fenêtre</span>
-    P = np.abs(np.fft.fftshift(np.fft.fft2(a))) ** 2  <span class="c"># spectre</span>
-    bande = (F >= 1 / pmax) &amp; (F <= 1 / pmin)        <span class="c"># 1 à 4 m</span>
-    i = np.argmax(np.where(bande, P, -1))            <span class="c"># pic</span>
-    <span class="c"># même direction (6° près), fréquences voisines</span>
-    bas  = (dt <= 6) &amp; (F >= 0.55 * f0) &amp; (F <= 0.8 * f0)
-    haut = (dt <= 6) &amp; (F >= 1.25 * f0) &amp; (F <= 1.6 * f0)
-    fond = np.sqrt(np.median(P[bas]) * np.median(P[haut]))
-    <span class="k">return</span> P.ravel()[i] / fond                   <span class="c"># score</span></pre>
-<pre style="margin-top:14px"><span class="c"># cellule de paramètres du notebook</span>
-<span class="k">import</span> script_vignes_arrachees <span class="k">as</span> fp
-fp.POINT_LONLAT = (-0.20, 44.75)   <span class="c"># centre de la zone</span>
-fp.TEST_KM = 40                    <span class="c"># carré de 40 km</span>
-fp.REPRENDRE = True                <span class="c"># Run All rapide</span>
-res = fp.etape_correction()        <span class="c"># rangs, correction, estimation</span>
-fp.verite_ddtm()                   <span class="c"># validation indépendante</span>
-fp.exporter_site()                 <span class="c"># données de ce site</span></pre><p class="small muted" style="margin-top:10px">Bibliothèques&nbsp;: GeoPandas, Shapely, Rasterio, odc-stac et pystac, scikit-learn, SciPy, NumPy, pandas, Matplotlib. Exécution sur Onyxia, stockage MinIO.</p></div></div>
-<h3 class="haut-20">Compétences mobilisées</h3><div class="skills" style="margin-top:12px">
+        </ul></div><div><h3>Compétences mobilisées</h3><div class="skills" style="margin-top:12px">
         <span><b>Télédétection</b>, séries Sentinel-2, indices, composites</span>
         <span><b>Apprentissage automatique</b>, forêt aléatoire, régression logistique, validation croisée spatiale</span>
         <span><b>Traitement du signal</b>, transformée de Fourier 2D</span>
@@ -550,7 +529,7 @@ fp.exporter_site()                 <span class="c"># données de ce site</span><
         <span><b>SIG</b>, GeoPandas, Rasterio, services WFS et WMS, QGIS</span>
         <span><b>Agronomie</b>, sols, eau, contraintes de projets</span>
         <span><b>Aide à la décision</b>, enjeux, freins, priorités</span>
-      </div>
+      </div><p class="small muted" style="margin-top:18px">Bibliothèques&nbsp;: GeoPandas, Shapely, Rasterio, odc-stac et pystac, scikit-learn, SciPy, NumPy, pandas, Matplotlib. Exécution sur Onyxia, stockage MinIO.</p></div></div>
     </div></details>
     <details class="plus" id="sources"><summary>Les sources des chiffres</summary><div class="dedans">
       <ol class="sources">
