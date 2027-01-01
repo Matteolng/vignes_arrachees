@@ -13,43 +13,44 @@
 <meta property="og:image" content="https://matteolng.github.io/vignes_arrachees/img/partage.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="La Gironde vue par le satellite Sentinel-2, avec les parcelles de vigne arrachées en points lie-de-vin">
+<meta property="og:image:alt" content="Coteaux de Capian vus d’avion, une parcelle de vigne arrachée en lie-de-vin au milieu des rangs">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f7f8f2">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3 -3 28 28'%3E%3Crect x='-3' y='-3' width='28' height='28' rx='7' fill='%23f6e4e8'/%3E%3Cg fill='%238a2b49'%3E%3Ccircle cx='3.2' cy='3.2' r='3'/%3E%3Ccircle cx='11' cy='3.2' r='3'/%3E%3Ccircle cx='18.8' cy='3.2' r='3'/%3E%3Ccircle cx='3.2' cy='11' r='3'/%3E%3Ccircle cx='18.8' cy='11' r='3'/%3E%3Ccircle cx='3.2' cy='18.8' r='3'/%3E%3Ccircle cx='11' cy='18.8' r='3'/%3E%3Ccircle cx='18.8' cy='18.8' r='3'/%3E%3C/g%3E%3Ccircle cx='11' cy='11' r='2.3' fill='none' stroke='%234d6a2a' stroke-width='1.5'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#1c2c20">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3 -3 28 28'%3E%3Crect x='-3' y='-3' width='28' height='28' rx='7' fill='%23ecf0e2'/%3E%3Cg fill='%237a2338'%3E%3Ccircle cx='3.2' cy='3.2' r='3'/%3E%3Ccircle cx='11' cy='3.2' r='3'/%3E%3Ccircle cx='18.8' cy='3.2' r='3'/%3E%3Ccircle cx='3.2' cy='11' r='3'/%3E%3Ccircle cx='18.8' cy='11' r='3'/%3E%3Ccircle cx='3.2' cy='18.8' r='3'/%3E%3Ccircle cx='11' cy='18.8' r='3'/%3E%3Ccircle cx='18.8' cy='18.8' r='3'/%3E%3C/g%3E%3Ccircle cx='11' cy='11' r='2.3' fill='none' stroke='%2355703a' stroke-width='1.5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400..700&family=Ysabeau:wght@500..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Mona+Sans:wght@400..700&family=Ysabeau:wght@500..700&display=swap" rel="stylesheet">
 <style>
-/* Un vignoble vu du ciel : verts de feuille, lie-de-vin, lumière d'août. Aucun fond noir.
-   .rose porte la méthode et la vidéo, .alt les sections vertes. */
+/* Plan de vigne : photo aérienne en couverture, puis des rangs gravés en vert sur fond pâle.
+   Vert plein = arrachée et déclarée à la PAC, lie-de-vin = arrachée et vue par l'image seule.
+   .alt porte les sections vert pâle, .nuit la section vert profond. */
 :root{
-  --bg:#f7f8f2; --bg2:#e9eedd; --card:#fffffc; --ink:#33202a; --muted:#6b5a62; --line:#dcdecf;
-  --vine:#8a2b49; --vine-soft:#f6e4e8; --leaf:#4d6a2a; --leaf-soft:#e3ebd0; --amber:#805508; --amber-soft:#f8ecd0;
-  --violet:#5c4f9e; --violet-soft:#e9e5f5; --red:#a8323f; --red-soft:#f8e1e1;
-  --titre:'Ysabeau','Mona Sans',system-ui,sans-serif; --sans:'Mona Sans',system-ui,-apple-system,'Segoe UI',sans-serif; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  --pad:clamp(20px,4vw,56px); --vide:clamp(72px,9vw,136px); --rond:14px; color-scheme:light;
+  --bg:#f8faf2; --bg2:#ecf0e2; --card:#eff3e6; --champ:#fdfef9; --ink:#263a22; --muted:#566450; --line:#cfd8bd;
+  --vine:#7a2338; --leaf:#4f6a34; --leaf-soft:#dfe8cc; --amber:#6b4d0a; --amber-soft:#f5ebc8; --sauge:#a7b78f;
+  --garde:'Cormorant Garamond','Ysabeau',serif; --titre:'Ysabeau','Mona Sans',system-ui,sans-serif; --sans:'Mona Sans',system-ui,-apple-system,'Segoe UI',sans-serif; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --pad:clamp(20px,4vw,56px); --bord:max(var(--pad),calc(50vw - 680px + var(--pad))); --vide:clamp(72px,8.4vw,128px); --rond:18px; color-scheme:light;
 }
-.rose{--bg:#f9eff0; --bg2:#f1e0e3; --line:#e8d5d9; background:var(--bg)}
-/* thème du soir, au choix du lecteur : prune, jamais noir */
-:root[data-theme="dark"]{
-  --bg:#35242d; --bg2:#3e2b35; --card:#452f3a; --ink:#f8f0ec; --muted:#cdbac0; --line:#5b434f;
-  --vine:#f0a3b6; --vine-soft:#5c2f3f; --leaf:#bdd394; --leaf-soft:#46503a; --amber:#f2cd87; --amber-soft:#574429;
-  --violet:#c9c0f2; --violet-soft:#4d4367; --red:#f2a6a6; --red-soft:#5e3336; color-scheme:dark;
+.alt{--bg:#ecf0e2; --bg2:#e0e8d0; --card:#fafbf4; --line:#c5d0b3}
+.nuit,:root[data-theme="dark"]{
+  --bg:#263a22; --bg2:#33492c; --card:#2f4529; --champ:#2b4026; --ink:#f4f7ea; --muted:#cbd8b8; --line:#49633f;
+  --vine:#e9c47b; --leaf:#c4dba0; --leaf-soft:#3d5733; --amber:#f2d48f; --amber-soft:#4f4a25; --sauge:#8ea577;
 }
-:root[data-theme="dark"] .rose{--bg:#402a35; --bg2:#4a323e; --line:#634a56}
+:root[data-theme="dark"]{--bg:#2b4026; --card:#344c2d; color-scheme:dark}
+:root[data-theme="dark"] .alt{--bg:#263a22; --bg2:#33492c; --card:#2f4529; --line:#49633f}
+:root[data-theme="dark"] .nuit{--bg:#203120}
 
 *{box-sizing:border-box;font-variant-numeric:lining-nums!important} /* chiffres alignés partout : le raccourci font: les remettrait en elzéviriens */
 [hidden]{display:none!important}
-html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:57px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);font-variant-numeric:lining-nums;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:var(--leaf);text-underline-offset:.18em}
+a{color:var(--vine);text-underline-offset:.18em}
 .wrap{max-width:1360px;margin:0 auto;padding:0 var(--pad)}
 h1,h2,h3,h4{margin:0;text-wrap:balance}
 h1{font:600 clamp(46px,7vw,106px)/.98 var(--titre);letter-spacing:-.022em}
 h2{font:600 clamp(36px,4.9vw,70px)/1.02 var(--titre);letter-spacing:-.018em}
 h3{font:600 25px/1.2 var(--titre);letter-spacing:-.006em;margin-bottom:10px}
 h3.q{font-size:clamp(29px,3.1vw,44px);line-height:1.08;letter-spacing:-.014em;margin-bottom:14px}
+.sub>h3.q+.grid2{margin-top:26px}
 h4{font:600 15px/1.35 var(--sans);margin:0 0 6px}
 p{margin:0 0 1em}
 .small{font-size:15px;line-height:1.55} .xs{font-size:13px;line-height:1.5} .muted{color:var(--muted)}
@@ -57,49 +58,49 @@ code,.code{font-family:var(--mono);font-size:.88em}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 :focus-visible{outline:2px solid var(--leaf);outline-offset:3px}
 
-/* barre du haut */
-nav.top{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+/* barre du haut : posée sur la photo tant qu'on est en haut de la page */
+nav.top{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);transition:background .25s,border-color .25s}
 nav.top .wrap{display:flex;align-items:center;gap:28px;height:56px}
-.brand{display:flex;align-items:center;gap:11px;color:var(--ink);text-decoration:none;font-weight:600;letter-spacing:-.01em;white-space:nowrap;font-family:var(--titre);font-size:22px}
-.links{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;flex:1;justify-content:flex-end} .links::-webkit-scrollbar{display:none}
+.brand{display:flex;align-items:center;gap:11px;color:var(--ink);text-decoration:none;white-space:nowrap;font:600 23px/1 var(--garde)}
+.links{display:flex;gap:24px;overflow-x:auto;scrollbar-width:none;flex:1;justify-content:flex-end} .links::-webkit-scrollbar{display:none}
 .links a{font-size:15px;color:var(--muted);text-decoration:none;white-space:nowrap;padding:16px 0 14px;border-bottom:2px solid transparent}
 .links a:hover{color:var(--ink)} .links a.on{color:var(--ink);border-color:var(--vine)}
 .themebtn{border:0;background:none;color:var(--muted);width:32px;height:32px;cursor:pointer;flex:none;display:grid;place-items:center;border-radius:6px} .themebtn:hover{color:var(--ink)}
+.enhaut nav.top{--ink:#f3eedc;--muted:rgba(243,238,220,.9);--vine:#e9d9a6;--leaf:#b9cf8c;background:transparent;border-color:transparent}
 
-/* accueil : la scène réelle, balayée une fois comme par le satellite */
-.hero{--h:max(620px,calc(100svh - 57px));position:relative;height:var(--h);overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
-.scene{position:absolute;top:0;aspect-ratio:2100/1280;width:max(100%,calc(var(--h)*1.640625));right:0}
-.scene img,.scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.scene .avant{filter:grayscale(1) brightness(1.35) contrast(.62)}
-.scene .passe{position:absolute;inset:0;animation:balayage 3.2s .5s cubic-bezier(.45,.1,.55,.9) both}
-.scene .ligne{position:absolute;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,#fff 30%,#fff 85%,transparent);box-shadow:0 0 26px 6px rgba(255,255,255,.75);transform-origin:0 0;transform:skewY(13deg);top:100%;opacity:0;animation:ligne 3.2s .5s cubic-bezier(.45,.1,.55,.9) both}
-/* 37,9 % = tangente de 13 degrés rapportée au format de l'image : inclinaison de la fauchée */
-@keyframes balayage{from{clip-path:polygon(0 -60%,100% -60%,100% -2.1%,0 -40%)}to{clip-path:polygon(0 -60%,100% -60%,100% 137.9%,0 100%)}}
-@keyframes ligne{0%{top:-40%;opacity:1}92%{opacity:1}100%{top:100%;opacity:0}}
-.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--bg) 6%,color-mix(in srgb,var(--bg) 88%,transparent) 34%,transparent 66%),linear-gradient(0deg,var(--bg),color-mix(in srgb,var(--bg) 70%,transparent) 11%,transparent 27%)}
-.hero .wrap{position:relative;z-index:1;width:100%}
-.hero .haut{padding-top:clamp(40px,9vh,112px)}
-.hero h1{max-width:9.2em}
-.hero .lead{max-width:34em;margin:clamp(24px,4vh,42px) 0 0;font-size:clamp(17px,1.35vw,20px);line-height:1.55;color:var(--ink)}
-.cherche{display:flex;gap:8px;max-width:470px;margin-top:clamp(20px,3.4vh,36px)}
-.cherche input{flex:1;min-width:0;height:54px;padding:0 20px;border:1px solid var(--line);border-radius:27px;background:var(--card);color:var(--ink);font:inherit;font-size:17px} .cherche input::placeholder{color:var(--muted)}
-.cherche button{height:54px;padding:0 24px;border:0;border-radius:27px;background:var(--vine);color:var(--card);font:600 16px var(--sans);cursor:pointer;white-space:nowrap} .cherche button:hover{background:color-mix(in srgb,var(--vine) 86%,var(--ink))} :root[data-theme="dark"] .cherche button{color:#35242d}
-.credit{padding-bottom:22px;font-size:14px;line-height:1.5;color:var(--muted)} .credit p{max-width:62em;margin:0} .credit i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#7d2442;margin-right:9px}
+/* page de garde : la parcelle 5398 à Capian, photo IGN assombrie et dorée */
+.hero{--h:max(640px,100svh);position:relative;min-height:var(--h);margin-top:-57px;padding-top:57px;display:flex;flex-direction:column;overflow:hidden;color:#f3eedc;background:#1c2c20}
+.scene{position:absolute;inset:0;overflow:hidden}
+.cadre{position:absolute;right:0;top:50%;transform:translateY(-50%);container-type:inline-size;aspect-ratio:1440/1040;width:max(100%,calc(var(--h)*1.3847))}
+.cadre img,.cadre svg{position:absolute;inset:0;width:100%;height:100%;display:block} .cadre polygon{fill:rgba(122,35,56,.5);stroke:#f3eedc;stroke-width:2.5;stroke-linejoin:round}
+.voile{position:absolute;inset:0;pointer-events:none;background:linear-gradient(96deg,rgba(28,44,32,.93) 0%,rgba(28,44,32,.82) 32%,rgba(28,44,32,.24) 62%,rgba(28,44,32,.06) 100%),linear-gradient(180deg,rgba(28,44,32,.82) 0%,rgba(28,44,32,.66) 9%,rgba(28,44,32,0) 21%)}
+.etiquette{position:absolute;left:62.5%;top:55.2%;color:#f3eedc;text-decoration:none;font-size:clamp(11px,1.04cqw,18px);line-height:1.45;z-index:1} .etiquette b{display:block;font:600 clamp(16px,1.875cqw,36px)/1.1 var(--garde)} .etiquette:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.14em}
+.hero .wrap{position:relative;width:100%} .hero .haut{flex:1;padding-top:clamp(20px,4.4vh,60px);padding-bottom:36px;pointer-events:none} .hero .haut>*{pointer-events:auto}
+.hero h1{font:500 clamp(52px,min(7.8vw,12.6vh),128px)/.92 var(--garde);letter-spacing:-.015em;max-width:6.6em}
+.hero .lead{max-width:31em;margin:clamp(18px,3vh,30px) 0 0;font-size:clamp(16px,1.25vw,19px);line-height:1.58}
+.cherche{display:flex;gap:10px;max-width:470px;margin-top:clamp(18px,3.4vh,34px)}
+.cherche input{flex:1;min-width:0;height:54px;padding:0 24px;border:1px solid rgba(243,238,220,.5);border-radius:27px;background:rgba(28,44,32,.55);color:#f3eedc;font:inherit;font-size:16px} .cherche input::placeholder{color:rgba(243,238,220,.85)}
+.cherche button{height:54px;padding:0 26px;border:0;border-radius:27px;background:#f3eedc;color:#1c2c20;font:600 16px var(--sans);cursor:pointer;white-space:nowrap} .cherche button:hover{background:#fff}
+.hero :focus-visible,.enhaut nav.top :focus-visible{outline-color:#e9d9a6}
+.chiffres{position:relative;background:rgba(28,44,32,.5);-webkit-backdrop-filter:blur(18px) saturate(130%);backdrop-filter:blur(18px) saturate(130%);border-top:1px solid rgba(243,238,220,.26)}
+.chiffres .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+.chiffres a{color:inherit;text-decoration:none;padding:clamp(18px,2.8vh,28px) 30px clamp(18px,3vh,30px) 36px;border-left:1px solid rgba(243,238,220,.24)} .chiffres a:first-child{padding-left:0;border-left:0} .chiffres a:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.12em}
+.chiffres b{display:block;font:500 clamp(46px,5.1vw,76px)/.9 var(--garde)} .chiffres b span{font-size:.4em;margin-left:.28em} .chiffres a>span{display:block;max-width:25em;margin-top:13px;font-size:16px;line-height:1.5;color:rgba(243,238,220,.92)}
 
 /* sections */
-section{padding:var(--vide) 0} section.alt{background:var(--bg2)}
+section{padding:var(--vide) 0;background:var(--bg);color:var(--ink)}
 .tete{max-width:920px;margin-bottom:clamp(32px,4.4vw,60px)} .tete p{max-width:42em;margin:20px 0 0;font-size:18px;color:var(--muted)}
-.sub{margin-top:clamp(56px,7vw,104px)} .intro{max-width:44em;color:var(--muted);margin-bottom:24px}
+.sub{margin-top:clamp(56px,7vw,104px)} .wrap>.sub:first-child{margin-top:0} .intro{max-width:44em;color:var(--muted);margin-bottom:24px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,2.4vw,36px)} .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,2.4vw,36px)}
 .grid2>*,.grid3>*{min-width:0} .haut-20{margin-top:clamp(20px,2.4vw,36px)}
 .card{background:var(--card);border-radius:var(--rond);padding:clamp(18px,1.9vw,28px);min-width:0} .card p:last-child,.callout p:last-child{margin-bottom:0}
 .callout{background:var(--leaf-soft);padding:14px 18px;border-radius:10px;margin:16px 0} .callout.amber{background:var(--amber-soft)}
-.pill{display:inline-block;font:600 13px/1 var(--sans);padding:7px 12px;border-radius:14px} .pill i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:-1px} .pill.r{background:var(--vine-soft);color:var(--vine)}
-figure{margin:0} figure img{width:100%;height:auto;display:block} figcaption{font-size:14px;line-height:1.5;color:var(--muted);margin-top:10px;max-width:70em} figure.planche{background:#fffffc;color:#33202a;border-radius:var(--rond);padding:18px} figure.planche figcaption{color:#6b5a62}
+.pill{display:inline-block;font:600 13px/1 var(--sans);padding:7px 12px;border-radius:14px} .pill i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+figure{margin:0} figure img{width:100%;height:auto;display:block} figcaption{font-size:14px;line-height:1.5;color:var(--muted);margin-top:10px;max-width:70em} figure.planche{background:#fdfef9;color:#263a22;border-radius:var(--rond);padding:18px} figure.planche figcaption{color:#566450}
 img.px{image-rendering:pixelated}
 button{font:inherit}
-.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 17px;border-radius:22px;cursor:pointer;font-size:15px;font-weight:500}
-.btn:hover:not(:disabled){border-color:var(--vine)} .btn.on{background:var(--vine);border-color:var(--vine);color:var(--card)} .btn:disabled{opacity:.4;cursor:default}
+.btn{border:1px solid var(--line);background:var(--champ);color:var(--ink);padding:9px 17px;border-radius:22px;cursor:pointer;font-size:15px;font-weight:500}
+.btn:hover:not(:disabled){border-color:var(--vine)} .btn.on{background:var(--vine);border-color:var(--vine);color:var(--bg)} .btn:disabled{opacity:.4;cursor:default}
 .btns{display:flex;flex-wrap:wrap;gap:8px} .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
 input[type=range]{width:100%;accent-color:var(--vine)}
 label.ctl{display:block;font-size:14px;color:var(--muted);margin:12px 0 2px} label.ctl b{color:var(--ink);font-weight:600}
@@ -109,38 +110,40 @@ details.plus>summary{cursor:pointer;list-style:none;display:flex;justify-content
 details.plus>summary::after{content:"";width:11px;height:11px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translate(-3px,-3px);flex:none;transition:transform .2s} details.plus[open]>summary::after{transform:rotate(225deg) translate(-3px,-3px)}
 details.plus>.dedans{padding:6px 0 36px}
 
-/* réponses */
-.answers{display:grid;grid-template-columns:1.55fr 1fr 1fr;gap:clamp(28px,4vw,72px)}
-.answers>div{display:flex;flex-direction:column;align-items:flex-start} .answers h2{font-size:clamp(25px,2vw,31px);line-height:1.15;letter-spacing:-.008em;margin-bottom:22px} .answers p{margin:18px 0 14px;font-size:16px;color:var(--muted)} .answers a{margin-top:auto;font-weight:600;font-size:16px}
+/* estimation */
 .est{display:grid;gap:18px;width:100%} .est .l{display:flex;align-items:baseline;gap:12px;margin-bottom:8px} .est .l>span:last-child{color:var(--muted);font-size:16px}
-.est .rail{position:relative;height:14px;background:color-mix(in srgb,#9a8fd6 38%,var(--bg));border-radius:7px} .est .rail b{position:absolute;left:0;top:0;bottom:0;background:var(--vine);border-radius:7px 0 0 7px} .est .rail i{position:absolute;top:-5px;bottom:-5px;border:solid var(--ink);border-width:0 2px} .est .rail i::after{content:"";position:absolute;left:0;right:0;top:calc(50% - 1px);height:2px;background:var(--ink)}
+.est .rail{position:relative;height:14px;background:var(--sauge);border-radius:7px} .est .rail b{position:absolute;left:0;top:0;bottom:0;background:var(--vine);border-radius:7px 0 0 7px} .est .rail i{position:absolute;top:-5px;bottom:-5px;border:solid var(--ink);border-width:0 2px} .est .rail i::after{content:"";position:absolute;left:0;right:0;top:calc(50% - 1px);height:2px;background:var(--ink)}
 .cle{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--muted)} .cle i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:7px;vertical-align:-1px} .cle i.ic{width:14px;height:10px;border:solid var(--ink);border-width:0 2px;border-radius:0;background:linear-gradient(var(--ink),var(--ink)) center/100% 2px no-repeat}
 
-/* carte */
-#carte{padding-bottom:0} #carte .tete{margin-bottom:28px}
-.maptools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
-.maptools input[type=search]{flex:1;min-width:220px;max-width:420px;height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:16px}
-.segment{display:flex;gap:4px;padding:3px;background:var(--card);border-radius:22px} .segment .btn{border:0;height:38px;background:transparent} .segment .btn.on{background:var(--vine)} .maptools>.btn{height:44px;margin-left:auto}
-.mapwrap{position:relative}
-.mapbox{position:relative;background:#dfe5d3;overflow:hidden;touch-action:none}
-#map{width:100%;height:min(84vh,880px);min-height:560px;display:block;cursor:grab} #map.drag{cursor:grabbing}
-.mapctl{position:absolute;left:var(--pad);top:18px;display:flex;flex-direction:column;border-radius:12px;overflow:hidden;background:var(--card)} .mapctl button{width:42px;height:42px;border:0;background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center} .mapctl button:hover{background:var(--bg2)} .mapctl button+button{border-top:1px solid var(--line)}
-.maphint{position:absolute;left:var(--pad);bottom:14px;font-size:13px;color:var(--ink);background:color-mix(in srgb,var(--card) 88%,transparent);padding:6px 12px;border-radius:14px;max-width:min(560px,calc(100% - 2*var(--pad)))}
-.maplegend{display:flex;flex-wrap:wrap;gap:4px 18px;padding:16px 0 26px} .maplegend button{display:flex;align-items:center;gap:8px;font-size:14px;padding:5px 0;border:0;background:none;color:var(--ink);cursor:pointer} .maplegend button i{width:13px;height:13px;border-radius:2px;display:inline-block;flex:none} .maplegend button.off{opacity:.38;text-decoration:line-through}
-.fiche{position:absolute;right:var(--pad);top:18px;width:388px;max-height:calc(100% - 36px);overflow:auto;background:color-mix(in srgb,var(--card) 96%,transparent);scrollbar-color:var(--line) transparent}
+/* carte : volet à gauche, gravure plein cadre à droite */
+#carte{padding:0}
+.mapwrap{position:relative;height:clamp(640px,calc(100svh - 57px),960px);overflow:hidden}
+.mapbox{position:absolute;inset:0;background:#e6ecd9;overflow:hidden;touch-action:none}
+#map{width:100%;height:100%;display:block;cursor:grab} #map.drag{cursor:grabbing}
+.volet{position:absolute;left:0;top:0;bottom:0;width:calc(var(--bord) + 404px);padding:clamp(22px,4.4vh,46px) 0 0 var(--bord);display:flex;flex-direction:column;background:var(--bg)}
+.volet::after{content:"";position:absolute;left:100%;top:0;bottom:0;width:120px;background:linear-gradient(90deg,var(--bg),color-mix(in srgb,var(--bg) 0%,transparent));pointer-events:none}
+.volet h2{font-size:clamp(38px,3.9vw,58px)} .volet .tete{margin-bottom:20px} .volet .tete p{margin-top:12px;font-size:17px;color:var(--ink)}
+.maptools{display:grid;gap:10px}
+.maptools input[type=search]{width:100%;height:50px;padding:0 22px;border-radius:25px;border:1px solid var(--line);background:var(--champ);color:var(--ink);font:inherit;font-size:16px}
+.segment{display:flex;gap:4px;padding:3px;background:var(--bg2);border-radius:22px} .segment .btn{flex:1;border:0;height:38px;padding:0 8px;background:transparent} .segment .btn.on{background:var(--vine);color:var(--bg)}
+.mapctl{position:absolute;right:18px;top:18px;display:flex;flex-direction:column;border-radius:12px;overflow:hidden;background:#fafbf4;color:#263a22} .mapctl button{width:42px;height:42px;border:0;background:none;color:inherit;cursor:pointer;display:grid;place-items:center} .mapctl button:hover{background:#e0e8d0} .mapctl button+button{border-top:1px solid #cfd8bd}
+.maphint{position:absolute;right:74px;top:18px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:14px;line-height:1.4;color:#263a22;background:rgba(250,251,244,.94);padding:9px 16px;border-radius:20px;max-width:min(520px,calc(100% - var(--bord) - 540px))} .maphint button{border:0;padding:0;background:none;color:#7a2338;font-weight:600;text-decoration:underline;text-underline-offset:.18em;cursor:pointer}
+.maplegend{position:absolute;right:18px;bottom:18px;max-width:min(760px,calc(100% - var(--bord) - 470px));display:flex;flex-wrap:wrap;gap:2px 20px;padding:10px 20px;border-radius:20px;background:rgba(250,251,244,.95);color:#263a22} .maplegend button{display:flex;align-items:center;gap:8px;font-size:14px;padding:4px 0;border:0;background:none;color:inherit;cursor:pointer;text-align:left} .maplegend button i{width:13px;height:13px;border-radius:3px;display:inline-block;flex:none} .maplegend button.off{opacity:.4;text-decoration:line-through}
+.fiche{flex:1;min-height:0;overflow:auto;margin-top:18px;padding:18px 14px 24px 0;border-top:1px solid var(--line);scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.pied{padding:12px 0 16px;border-top:1px solid var(--line)}
 .fiche h3{margin:12px 0 2px;font-size:30px}
 .fiche .kv{display:grid;grid-template-columns:132px 1fr;gap:6px 12px;font-size:14.5px;line-height:1.45;margin:16px 0} .fiche .kv b{color:var(--muted);font-weight:400}
 .proj .p{border-top:1px solid var(--line);padding:10px 0;font-size:13.5px;line-height:1.45} .proj .hd{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:14.5px;margin-bottom:3px}
-.niv{display:flex;align-items:center;gap:6px;font-weight:500;white-space:nowrap} .niv::before{content:"";width:9px;height:9px;border-radius:50%} .n0::before{background:#4d7a2e} .n1::before{background:#9db56a} .n2::before{background:#dca53a} .n3::before{background:#b3a7ac}
+.niv{display:flex;align-items:center;gap:6px;font-weight:500;white-space:nowrap} .niv::before{content:"";width:9px;height:9px;border-radius:50%} .n0::before{background:#55703a} .n1::before{background:#8ba95a} .n2::before{background:#d9b04a} .n3::before{background:#a3a790}
 .prio{display:flex;gap:2px;height:10px;background:var(--line);margin:8px 0;border-radius:5px;overflow:hidden} .prio i{height:100%}
 
 /* trois cas et trois échelles */
-.cas img{border-radius:var(--rond);aspect-ratio:8/5;object-fit:cover;width:100%;height:auto;display:block;margin-bottom:16px} .cas h3{margin-bottom:6px} .cas .ou{font-size:14px;color:var(--muted);margin:0 0 10px}
+.cas img{border-radius:var(--rond);aspect-ratio:900/954;object-fit:cover;width:100%;height:auto;display:block;margin-bottom:16px} .cas h3{font-size:29px;margin-bottom:6px} .cas .ou{font-size:14px;color:var(--muted);margin:0 0 10px}
 .faits{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,52px);margin:clamp(48px,6vw,88px) 0 0} .faits p{margin:12px 0 6px;font-size:16px} .src{font-size:13px;color:var(--muted)!important}
 .echelles{display:grid;grid-template-columns:minmax(130px,190px) repeat(3,1fr);gap:clamp(10px,1.2vw,18px)} .echelles .th h3{margin-bottom:6px} .echelles .th p{font-size:15px;line-height:1.5;color:var(--muted);margin:0 0 8px} .echelles img{border-radius:var(--rond);width:100%;aspect-ratio:1;display:block;height:auto} .echelles .lig{align-self:end;font-size:15px;line-height:1.45} .echelles .lig b{display:block;font:600 23px/1.15 var(--titre);margin-bottom:6px}
 
 /* étapes */
-.pipe{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:8px} .pipe button{border:0;background:var(--card);border-radius:12px;padding:14px 16px;cursor:pointer;text-align:left;color:var(--ink);min-height:86px;display:flex;flex-direction:column;justify-content:space-between} .pipe button:hover{background:var(--bg2)} .pipe .n{font-size:13px;color:var(--muted)} .pipe .t{font:600 19px/1.15 var(--titre)} .pipe button.on{background:var(--vine);color:var(--card)} .pipe button.on .n{color:inherit}
+.pipe{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:8px} .pipe button{border:0;background:var(--card);border-radius:12px;padding:14px 16px;cursor:pointer;text-align:left;color:var(--ink);min-height:86px;display:flex;flex-direction:column;justify-content:space-between} .pipe button:hover{background:var(--bg2)} .pipe .n{font-size:13px;color:var(--muted)} .pipe .t{font:600 19px/1.15 var(--titre)} .pipe button.on{background:var(--vine);color:var(--bg)} .pipe button.on .n{color:inherit}
 .stepbox{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(24px,3.4vw,60px)} .stepbox h3{font-size:30px} .stepbox ul{padding-left:18px;margin:8px 0} .stepbox li{margin-bottom:6px}
 .io{display:grid;gap:22px;align-content:start;font-size:15.5px;line-height:1.5} .io b{display:block;color:var(--leaf);font-weight:600;margin-bottom:3px}
 .rules{display:grid;gap:8px;counter-reset:r;margin:10px 0;padding:0!important;list-style:none} .rules li{counter-increment:r;display:grid;grid-template-columns:22px 1fr;gap:8px} .rules li::before{content:counter(r) ".";color:var(--leaf);font-weight:600}
@@ -154,6 +157,8 @@ details.plus>.dedans{padding:6px 0 36px}
 .fleg,.legend{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px;font-size:14px;color:var(--muted)} .fleg i,.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:7px;vertical-align:-1px}
 .fres{display:flex;gap:2px} .fres>div{border-top:5px solid;padding-top:12px;min-width:0} .fres b{display:block;font:600 clamp(22px,2.7vw,38px)/1.1 var(--titre);letter-spacing:-.014em} .fres span{font-size:15px;color:var(--muted)}
 .bars .b{display:grid;grid-template-columns:200px 1fr 82px;gap:14px;align-items:center;margin:11px 0;font-size:15px;line-height:1.3} .bars .t{display:flex;gap:2px;height:18px} .bars .t i{display:block;height:100%} .bars .t i:last-child{border-radius:0 3px 3px 0} .bars .b>span:last-child{text-align:right}
+/* un trait par tranche d'hectares, comme des rangs vus du ciel */
+.rangs{display:grid;gap:clamp(12px,1.7vw,24px)} .rangs .b{display:grid;grid-template-columns:230px 1fr 92px;gap:22px;align-items:center;font-size:17px;line-height:1.3} .rangs svg{display:block;width:100%;height:clamp(28px,3vw,42px);overflow:visible} .rangs path{fill:none;stroke:var(--leaf);stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke} .rangs .img path{stroke:var(--vine)} .rangs .b>span:last-child{text-align:right;font-weight:600;white-space:nowrap}
 .tps .row{display:grid;grid-template-columns:96px 1fr 76px;gap:14px;align-items:center;margin:9px 0;font-size:15px} .tps .bar{display:flex;gap:2px;height:24px} .tps .bar i{display:block;height:100%} .tps .row>span:last-child{text-align:right}
 .ej{display:grid} .ej button{display:grid;grid-template-columns:250px 1fr 82px;gap:14px;align-items:center;border:0;background:none;color:var(--ink);text-align:left;padding:8px 10px;margin:0 -10px;border-radius:10px;cursor:pointer;font-size:15px} .ej button:hover,.ej button.on{background:var(--bg2)} .ej .t{height:18px;border-radius:0 3px 3px 0} .ej .h{text-align:right}
 .statbar{display:grid;gap:8px;font-size:14px} .statbar .row{display:grid;grid-template-columns:180px 1fr 48px;gap:10px;align-items:center} .statbar .row.hl .lbl{font-weight:600;color:var(--ink)} .statbar .lbl{color:var(--muted)}
@@ -174,22 +179,30 @@ ul.lim{padding-left:18px;margin-bottom:0} ul.lim:not(.haut-20){margin-top:0} ul.
 pre{background:var(--bg2);color:var(--ink);border-radius:10px;padding:18px;overflow-x:auto;font:13px/1.6 var(--mono);margin:0} pre .c{color:var(--muted)} pre .k{color:var(--vine)}
 .skills{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:15px}
 ol.sources{padding-left:20px;font-size:15px;max-width:60em} ol.sources li{margin-bottom:10px}
-footer{padding:52px 0 72px;font-size:14.5px;background:#6e2139;color:#f3dfe3} footer p{max-width:60em;margin:0 0 8px} footer b{color:#fff;font:600 24px/1.3 var(--titre)}
+footer{padding:52px 0 72px;font-size:14.5px;background:#263a22;color:#cbd8b8} footer p{max-width:60em;margin:0 0 8px} footer b{color:#f4f7ea;font:600 24px/1.3 var(--titre)}
 
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} .scene .passe{animation:none} .scene .ligne{display:none}}
-@media (max-width:1100px){.usages{grid-template-columns:1fr 1fr} .answers{grid-template-columns:1fr 1fr} .answers>div:first-child{grid-column:1/-1} .demo{grid-template-columns:1fr 1fr} .demo .ctrl{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} nav.top{transition:none}}
+@media (max-width:1100px){.usages{grid-template-columns:1fr 1fr} .demo{grid-template-columns:1fr 1fr} .demo .ctrl{grid-column:1/-1}}
 @media (max-width:960px){
-  #map{height:72svh;min-height:420px} .fiche{position:static;width:auto;max-height:none;border-radius:0;padding:24px var(--pad) 32px} .mapctl{left:auto;right:14px;top:14px} .maphint{left:14px;bottom:12px}
+  .mapwrap{height:auto;display:flex;flex-direction:column} .volet{display:contents} .volet>.tete{order:1;padding:52px var(--pad) 0} .volet>.maptools{order:2;padding:0 var(--pad) 18px} .mapbox{order:3;position:relative;height:68svh;min-height:420px} .maplegend{order:4;position:static;max-width:none;border-radius:0;padding:12px var(--pad)} .fiche{order:5;overflow:visible;margin:0;padding:24px var(--pad) 28px} .pied{order:6;padding:14px var(--pad) 28px}
+  .mapctl{right:14px;top:14px} .maphint{left:14px;right:70px;top:14px;max-width:none;width:fit-content;font-size:13px}
   .grid2,.stepbox,.vbox,.faits{grid-template-columns:1fr} .vbox>div:first-child{max-width:430px} .pipe{grid-template-columns:repeat(3,1fr)}
   .cas3{grid-template-columns:1fr} .echelles{grid-template-columns:repeat(3,1fr)} .echelles .vide{display:none} .echelles .lig{grid-column:1/-1;margin-top:18px}
 }
+@media (max-width:1100px){.voile{background:linear-gradient(96deg,rgba(28,44,32,.93) 0%,rgba(28,44,32,.84) 40%,rgba(28,44,32,.24) 66%,rgba(28,44,32,.06) 100%),linear-gradient(180deg,rgba(28,44,32,.82) 0%,rgba(28,44,32,.66) 9%,rgba(28,44,32,0) 21%)}}
+@media (max-width:860px){ /* page de garde empilée : texte, photo, chiffres */
+  .brand span{display:none} .links{gap:18px;justify-content:flex-start}
+  .hero{min-height:0} .hero .haut{flex:none;order:1;padding-top:26px;padding-bottom:26px} .chiffres{order:3;background:#1c2c20}
+  .scene{position:relative;inset:auto;order:2;height:68vw} .cadre{width:150vw;top:-5vw;transform:none} .voile{background:linear-gradient(180deg,#1c2c20 0%,rgba(28,44,32,.1) 26%,rgba(28,44,32,0) 100%)}
+}
 @media (max-width:640px){
-  body{font-size:16px} nav.top .wrap{gap:18px} .brand span{display:none} .links{gap:18px;justify-content:flex-start}
-  .scene{right:auto;left:calc(50vw - max(100vw,var(--h)*1.640625)*.69)} .hero::after{background:linear-gradient(180deg,var(--bg) 20%,color-mix(in srgb,var(--bg) 86%,transparent) 50%,transparent 68%,transparent 74%,color-mix(in srgb,var(--bg) 92%,transparent) 88%)}
-  .hero .haut{padding-top:32px} .credit{font-size:13px;padding-bottom:16px}
-  .answers,.usages,.grid3,.demo{grid-template-columns:1fr} .pipe{grid-template-columns:1fr 1fr}
-  .maptools>*{width:100%;max-width:none!important;margin-left:0!important} .segment .btn{flex:1;padding:9px 6px}
+  body{font-size:16px} nav.top .wrap{gap:18px}
+  .hero h1{font-size:clamp(50px,15vw,72px)}
+  .scene{height:92vw} .cadre{width:200vw;top:-15vw}
+  .etiquette{left:61%} .cherche input{padding:0 4px 0 18px} .cherche input::-webkit-calendar-picker-indicator{display:none!important} .chiffres .wrap{grid-template-columns:1fr} .chiffres a,.chiffres a:first-child{padding:18px 0 20px;border:0} .chiffres a+a{border-top:1px solid rgba(243,238,220,.2)} .chiffres b{font-size:54px} .chiffres a>span{margin-top:8px}
+  .usages,.grid3,.demo{grid-template-columns:1fr} .pipe{grid-template-columns:1fr 1fr}
   .echelles .th p{display:none} .echelles .th h3{font-size:14px;line-height:1.25}
+  .rangs .b{grid-template-columns:1fr auto;gap:5px 14px;font-size:15.5px} .rangs svg{grid-column:1/-1;grid-row:2;height:26px}
   .bars .b{grid-template-columns:112px 1fr 66px;gap:10px;font-size:14px} .ej button{grid-template-columns:1fr 70px} .ej .t{grid-column:1/-1;grid-row:2;height:10px} .tps .row{grid-template-columns:72px 1fr 62px;gap:8px;font-size:13px} .statbar .row{grid-template-columns:120px 1fr 42px}
   .courbe text{font-size:20px} .cherche button{padding:0 14px}
   .chaleur{font-size:12px;grid-template-columns:minmax(92px,1.3fr) repeat(6,1fr)} .chaleur>*{padding:4px 2px} .chaleur .nom{white-space:normal}
@@ -197,7 +210,7 @@ footer{padding:52px 0 72px;font-size:14.5px;background:#6e2139;color:#f3dfe3} fo
 }
 </style>
 </head>
-<body>
+<body class="enhaut">
 <nav class="top">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Vignes arrachées, haut de page"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><g fill="var(--vine)"><circle cx="3.2" cy="3.2" r="3"/><circle cx="11" cy="3.2" r="3"/><circle cx="18.8" cy="3.2" r="3"/><circle cx="3.2" cy="11" r="3"/><circle cx="18.8" cy="11" r="3"/><circle cx="3.2" cy="18.8" r="3"/><circle cx="11" cy="18.8" r="3"/><circle cx="18.8" cy="18.8" r="3"/></g><circle cx="11" cy="11" r="2.3" fill="none" stroke="var(--leaf)" stroke-width="1.5"/></svg><span>Vignes arrachées</span></a>
@@ -209,30 +222,19 @@ footer{padding:52px 0 72px;font-size:14.5px;background:#6e2139;color:#f3dfe3} fo
 </nav>
 
 <header class="hero" id="top">
-  <div class="scene" aria-hidden="true">
-    <img class="avant" src="img/scene.webp" width="2100" height="1280" alt="" fetchpriority="high">
-    <div class="passe"><img src="img/scene.webp" width="2100" height="1280" alt=""><canvas id="points"></canvas></div>
-    <div class="ligne"></div>
-  </div>
+  <div class="scene"><div class="cadre">
+    <img src="img/couverture.webp" srcset="img/couverture_1080.webp 1080w, img/couverture.webp 2160w" sizes="(max-width:860px) 100vw, max(100vw,139svh)" width="2160" height="1560" alt="Coteaux de Capian vus d’avion, des rangs de vigne dorés autour d’une parcelle arrachée" fetchpriority="high">
+    <svg viewBox="0 0 1440 1040" aria-hidden="true"><polygon points="1257,243 1261,246 1300,249 1300,352 1292,355 1279,398 1236,465 1235,494 1196,505 1193,509 1202,624 1183,625 1150,667 1121,668 1114,679 890,700 879,627 857,613 858,561 1049,507 1062,463 1082,453 1106,376 1137,334 1139,302 1146,300 1160,257 1181,236 1204,160 1235,161 1236,231 1239,235 1256,236"/></svg>
+  </div><div class="voile"></div><div class="cadre" style="pointer-events:none"><a class="etiquette" style="pointer-events:auto" href="#parcelle-5398"><b>Parcelle n°5398, Capian</b>8,6&nbsp;ha, en vigne jusqu’en 2020</a></div></div>
   <div class="wrap haut">
     <h1>Que deviennent les vignes arrachées&nbsp;?</h1>
     <p class="lead">Entre 2019 et 2024, 8&nbsp;501 parcelles de l’Entre-deux-Mers ont quitté la vigne dans les déclarations PAC. Les images satellite et aériennes montrent lesquelles sont vraiment arrachées, ce qu’elles sont devenues et par où commencer.</p>
     <form class="cherche" id="hform"><label class="sr" for="hq">Commune</label><input id="hq" list="communes" placeholder="Votre commune" autocomplete="off"><button>Voir sur la carte</button></form>
   </div>
-  <div class="wrap credit"><p><i></i>Chaque point lie-de-vin est une parcelle arrachée, <span id="npts"></span> en tout. Image Sentinel-2 du 10 août 2024, prise à 786&nbsp;km d’altitude, couleurs adoucies.</p></div>
+  <div class="chiffres"><div class="wrap" id="answers"></div></div>
 </header>
 
-<section id="reponses"><div class="wrap answers" id="answers"></div></section>
-
 <section id="carte" class="alt">
-  <div class="wrap">
-    <div class="tete"><h2>Chaque parcelle a sa fiche</h2><p>Cherchez une commune ou cliquez sur une parcelle pour voir ce qu’elle est devenue, son enjeu de biodiversité, les projets possibles et sa priorité. En zoomant, l’image satellite laisse place à la photo aérienne de 2024.</p></div>
-    <div class="maptools">
-      <input type="search" id="q" list="communes" placeholder="Targon, Créon, Saint-Émilion…" aria-label="Chercher une commune"><datalist id="communes"></datalist>
-      <div class="segment" id="layers" role="group" aria-label="Lecture de la carte"><button class="btn on" data-l="dev">Devenir</button><button class="btn" data-l="enj">Biodiversité</button><button class="btn" data-l="prio">Priorité</button></div>
-      <button class="btn" id="csv">Télécharger le tableau (CSV)</button>
-    </div>
-  </div>
   <div class="mapwrap">
     <div class="mapbox"><canvas id="map" aria-label="Carte des parcelles"></canvas>
       <div class="mapctl">
@@ -240,11 +242,19 @@ footer{padding:52px 0 72px;font-size:14.5px;background:#6e2139;color:#f3dfe3} fo
         <button id="zout" aria-label="Dézoomer"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
         <button id="zfit" aria-label="Vue entière"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg></button>
       </div>
-      <div class="maphint" id="mapsrc"></div>
+      <div class="maphint"><span id="mapsrc"></span><button id="vue" hidden></button></div>
     </div>
-    <aside class="card fiche" id="fiche" aria-live="polite"></aside>
+    <div class="volet" id="volet">
+      <div class="tete"><h2>Chaque parcelle a&nbsp;sa&nbsp;fiche</h2><p>Cherchez une commune ou cliquez sur une parcelle.</p></div>
+      <div class="maptools">
+        <input type="search" id="q" list="communes" placeholder="Targon, Créon, Saint-Émilion…" aria-label="Chercher une commune"><datalist id="communes"></datalist>
+        <div class="segment" id="layers" role="group" aria-label="Lecture de la carte"><button class="btn on" data-l="dev">Devenir</button><button class="btn" data-l="enj">Biodiversité</button><button class="btn" data-l="prio">Priorité</button></div>
+      </div>
+      <aside class="fiche" id="fiche" aria-live="polite"></aside>
+      <div class="pied"><button class="btn" id="csv">Télécharger le tableau (CSV)</button></div>
+    </div>
+    <div class="maplegend" id="mleg"></div>
   </div>
-  <div class="wrap"><div class="maplegend" id="mleg"></div></div>
 </section>
 
 <section id="probleme">
@@ -252,11 +262,11 @@ footer{padding:52px 0 72px;font-size:14.5px;background:#6e2139;color:#f3dfe3} fo
     <div class="tete"><h2>Sortie de la PAC ne veut pas dire arrachée</h2>
       <p>La déclaration PAC est la source ouverte la plus complète sur les parcelles agricoles. Quand une vigne en disparaît, trois situations sont possibles, et la déclaration n’en éclaire qu’une. Les trois parcelles ci-dessous ont toutes été déclarées en vigne pour la dernière fois en 2022.</p></div>
     <div class="grid3 cas3">
-      <div class="cas"><img src="img/cas_prairie.webp" width="960" height="600" alt="Parcelle sans rangs, couverte d’herbe, vue du ciel" loading="lazy"><h3>Reconvertie et déclarée</h3><p class="ou"><a href="#parcelle-5265">Parcelle 5265</a>, Targon, prairie</p><p class="small">La déclaration suffit à savoir qu’elle est passée en jachère, en prairie ou en culture.</p></div>
-      <div class="cas"><img src="img/cas_vigne.webp" width="960" height="600" alt="Parcelle striée de rangs de vigne réguliers, vue du ciel" loading="lazy"><h3>Toujours en vigne</h3><p class="ou"><a href="#parcelle-6619">Parcelle 6619</a>, Rimons, plus déclarée</p><p class="small">Les rangs sont là. La compter comme arrachée enverrait quelqu’un sur le terrain pour rien.</p></div>
-      <div class="cas"><img src="img/cas_friche.webp" width="960" height="600" alt="Parcelle sans rangs, parsemée de buissons, vue du ciel" loading="lazy"><h3>Arrachée, plus rien de déclaré</h3><p class="ou"><a href="#parcelle-5522">Parcelle 5522</a>, Cazaugitat, en friche</p><p class="small">Des buissons s’installent et la PAC ne dit plus rien. C’est l’angle mort que l’outil éclaire.</p></div>
+      <div class="cas"><img src="img/cas_prairie.webp" width="900" height="954" alt="Gravure d’une parcelle sans rangs, en vert plein, entourée de vignes et d’un bois" loading="lazy"><h3>Reconvertie et déclarée</h3><p class="ou"><a href="#parcelle-5265">Parcelle 5265</a>, Targon, prairie</p><p class="small">La déclaration suffit à savoir qu’elle est passée en jachère, en prairie ou en culture.</p></div>
+      <div class="cas"><img src="img/cas_vigne.webp" width="900" height="954" alt="Gravure d’une parcelle rayée de rangs de vigne réguliers" loading="lazy"><h3>Toujours en vigne</h3><p class="ou"><a href="#parcelle-6619">Parcelle 6619</a>, Rimons, plus déclarée</p><p class="small">Les rangs sont là. La compter comme arrachée enverrait quelqu’un sur le terrain pour rien.</p></div>
+      <div class="cas"><img src="img/cas_friche.webp" width="900" height="954" alt="Gravure d’une parcelle sans rangs, en lie-de-vin plein, parsemée de buissons" loading="lazy"><h3>Arrachée, plus rien de déclaré</h3><p class="ou"><a href="#parcelle-5522">Parcelle 5522</a>, Cazaugitat, en friche</p><p class="small">Des buissons s’installent et la PAC ne dit plus rien. C’est l’angle mort que l’outil éclaire.</p></div>
     </div>
-    <p class="src" style="margin-top:14px">Photos aériennes IGN de mai 2024, couleurs adoucies. Contours des parcelles issus de l’outil.</p>
+    <p class="src" style="margin-top:14px">Gravures calculées depuis les photos aériennes IGN de mai 2024, chaque trait suit un rang, une haie ou un buisson. Le numéro de la parcelle ouvre sa fiche et la vraie photo.</p>
     <div class="faits">
       <div><div class="chiffre">≈&nbsp;21&nbsp;000<span>ha</span></div><p>de vignes arrachés en Gironde d’août 2023 à mai 2026, dont 12&nbsp;284&nbsp;ha avec une aide publique et environ 8&nbsp;700&nbsp;ha sans aide.</p><p class="src">Agreste Nouvelle-Aquitaine, <i>Essentiel</i> n°80, juin 2026.</p></div>
       <div><div class="chiffre">34,9<span>%</span></div><p>des parcelles déclarées en vigne en 2022 ne sont plus déclarées du tout en 2025. 53,5&nbsp;% sont toujours en vigne et 11,6&nbsp;% déclarées autre chose.</p><p class="src">Agreste Nouvelle-Aquitaine, <i>Essentiel</i> n°80, juin 2026 (données PAC 2025).</p></div>
@@ -269,12 +279,12 @@ footer{padding:52px 0 72px;font-size:14.5px;background:#6e2139;color:#f3dfe3} fo
         <p><b id="zonetxt"></b></p>
         <p class="muted">La méthode s’applique à une autre zone en changeant son centre et sa taille.</p>
       </div>
-      <figure><img class="px" src="img/occupation_sol.webp" width="475" height="475" alt="Carte d’occupation du sol à 10 m de la zone d’étude" loading="lazy" style="max-width:560px"><figcaption>L’occupation du sol lue par le modèle sur les images Sentinel-2. Vignes et vergers en violet, forêt en vert foncé, prairies en vert clair, cultures en blond, bâti en rose, eau en bleu.</figcaption></figure>
+      <figure><img class="px" src="img/occupation_sol.webp" width="475" height="475" alt="Carte d’occupation du sol à 10 m de la zone d’étude" loading="lazy" style="max-width:560px"><figcaption>L’occupation du sol lue par le modèle sur les images Sentinel-2. Vignes et vergers en ocre, forêt en vert foncé, prairies en vert clair, cultures en blond, bâti en gris, eau en bleu.</figcaption></figure>
     </div>
   </div>
 </section>
 
-<section id="methode" class="rose">
+<section id="methode" class="nuit">
   <div class="wrap">
     <div class="tete"><h2>De 786&nbsp;km d’altitude aux rangs de vigne</h2>
       <p>Aucune image ne suffit seule. Le satellite revient tous les cinq jours mais ses pixels font 10&nbsp;m. La photo aérienne montre chaque rang mais n’a été prise qu’un seul jour, le 11 mai 2024. L’outil combine les deux sur la même fenêtre de 80&nbsp;m.</p></div>
@@ -284,12 +294,16 @@ footer{padding:52px 0 72px;font-size:14.5px;background:#6e2139;color:#f3dfe3} fo
       <div class="th"><h3>Photo aérienne, 20&nbsp;cm par pixel</h3><p>Les rangs apparaissent, avec leurs passages enherbés.</p></div>
       <div class="th"><h3>Spectre de Fourier</h3><p>Un motif régulier se résume à quelques points nets. Sans rangs, tout se brouille.</p></div>
       <div class="lig"><b>Vigne en place</b><a href="#parcelle-6619">Parcelle 6619</a>, Rimons</div>
-      <img class="px" src="img/vigne_10m.png" width="8" height="8" alt="Huit pixels sur huit, de teinte presque uniforme" loading="lazy"><img src="img/vigne_20cm.webp" width="560" height="560" alt="Rangs de vigne parallèles" loading="lazy"><img src="img/vigne_spectre.webp" width="560" height="560" alt="Spectre clair avec des points foncés alignés, le plus fort entouré" loading="lazy">
+      <img class="px" src="img/vigne_10m.png" width="8" height="8" alt="Huit pixels sur huit, de teinte presque uniforme" loading="lazy"><img src="img/vigne_20cm.webp" width="560" height="560" alt="Rangs de vigne parallèles" loading="lazy"><img src="img/vigne_spectre.webp" width="560" height="560" alt="Spectre sombre avec des points clairs alignés, le plus fort entouré" loading="lazy">
       <div class="lig"><b>Arrachée, en friche</b><a href="#parcelle-5522">Parcelle 5522</a>, Cazaugitat</div>
       <img class="px" src="img/arrachee_10m.png" width="8" height="8" alt="Huit pixels sur huit, avec une tache plus verte" loading="lazy"><img src="img/arrachee_20cm.webp" width="560" height="560" alt="Sol irrégulier avec des buissons, sans rangs" loading="lazy"><img src="img/arrachee_spectre.webp" width="560" height="560" alt="Spectre diffus, sans point net" loading="lazy">
     </div>
     <p class="src" style="margin-top:14px">Sentinel-2 du 10 août 2024 et photo aérienne IGN de mai 2024, couleurs adoucies. Spectre calculé sur la photo d’origine, avec les réglages de l’outil.</p>
+  </div>
+</section>
 
+<section class="alt">
+  <div class="wrap">
     <div class="sub">
       <h3 class="q">Un point de départ, puis cinq étapes</h3>
       <p class="intro">Cliquez sur une étape pour voir ce qu’elle fait, ses réglages et sa raison d’être.</p>
@@ -303,7 +317,7 @@ footer{padding:52px 0 72px;font-size:14.5px;background:#6e2139;color:#f3dfe3} fo
       <div class="btns" id="presets" style="margin-bottom:18px"></div>
       <div class="demo">
         <div><canvas id="cimg" width="256" height="256"></canvas><p class="xs muted" style="margin-top:8px">Image simulée, 64 × 64&nbsp;m</p></div>
-        <div><canvas id="cfft" width="256" height="256"></canvas><p class="xs muted" style="margin-top:8px">Spectre. Les anneaux marquent les périodes de 4&nbsp;m et 1&nbsp;m, le cercle vert le pic retenu.</p></div>
+        <div><canvas id="cfft" width="256" height="256"></canvas><p class="xs muted" style="margin-top:8px">Spectre. Les anneaux marquent les périodes de 4&nbsp;m et 1&nbsp;m, le petit cercle le pic retenu.</p></div>
         <div class="ctrl">
           <div class="small muted">Score de rangs</div><div class="score" id="sval">…</div><div class="verdict" id="sverd">…</div>
           <p class="small muted" id="sinfo" style="margin-top:10px"></p>
@@ -340,12 +354,12 @@ footer{padding:52px 0 72px;font-size:14.5px;background:#6e2139;color:#f3dfe3} fo
 
     <div class="sub" id="r2">
       <h3 class="q">Que sont-elles devenues&nbsp;?</h3>
-      <div class="grid2">
-        <div class="card"><h3 id="devtitle"></h3><div class="bars" id="dev"></div><p class="xs muted" id="devnote" style="margin:14px 0 0"></p></div>
-        <div class="card tps"><h3>Avec le temps, les parcelles sortent de la PAC</h3><p class="small muted">Devenir de la surface arrachée selon le nombre d’années depuis la dernière vigne déclarée, état lu en 2024.</p><div id="tps"></div><div class="legend" id="tpsleg"></div></div>
-      </div>
-      <div class="grid2 haut-20">
-        <ul class="lim" id="tpstxt"></ul>
+      <p class="intro" id="devtitle"></p>
+      <div class="rangs" id="dev"></div>
+      <div class="legend" id="devleg" style="margin-top:26px;font-size:15px"></div>
+      <p class="small muted" id="devnote" style="margin:18px 0 0;max-width:62em"></p>
+      <div class="grid2" style="margin-top:clamp(40px,5vw,72px)">
+        <div class="card tps"><h3>Avec le temps, les parcelles sortent de la PAC</h3><p class="small muted">Devenir de la surface arrachée selon le nombre d’années depuis la dernière vigne déclarée, état lu en 2024.</p><div id="tps"></div><div class="legend" id="tpsleg"></div><ul class="lim small" id="tpstxt" style="margin-top:24px"></ul></div>
         <div><h3>Les vingt communes les plus touchées</h3><p class="small muted">Hectares arrachés par commune et par première année sans vigne déclarée. L’année 2024 est sous-estimée, car une vigne sortie du dernier RPG reste comptée en place tant que les images ne montrent pas l’arrachage.</p><div class="chaleur" id="chaleur"></div></div>
       </div>
     </div>
@@ -444,7 +458,7 @@ footer{padding:52px 0 72px;font-size:14.5px;background:#6e2139;color:#f3dfe3} fo
   </div>
 </section>
 
-<section id="video" class="rose">
+<section id="video" class="alt">
   <div class="wrap vbox">
     <div>
       <video id="vid" controls playsinline preload="metadata" poster="videos/vignes_arrachees.jpg"><source id="vsrc" src="videos/vignes_arrachees.mp4" type="video/mp4"></video>
@@ -547,7 +561,7 @@ fp.exporter_site()                 <span class="c"># données de ce site</span><
   </div>
 </section>
 
-<footer><div class="wrap"><p><b>Matteo Lannelongue</b>, ingénieur agronome (ENSAT, Master SIGMA).</p><p>Chiffres issus de l’exécution du pipeline du 12 octobre 2026. La démonstration de détection des rangs utilise des images simulées. Imagerie IGN et Copernicus Sentinel-2 (données modifiées).</p></div></footer>
+<footer><div class="wrap"><p><b>Matteo Lannelongue</b>, ingénieur agronome (ENSAT, Master SIGMA).</p><p>Chiffres issus de l’exécution du pipeline du 12 octobre 2026. La démonstration de détection des rangs utilise des images simulées. Imagerie IGN et Copernicus Sentinel-2 (données modifiées). La photo d’accueil est une photo aérienne IGN de 2024 aux couleurs retouchées.</p></div></footer>
 
 <script src="data.js"></script>
 <script src="pac2025.js"></script>
@@ -567,9 +581,9 @@ document.querySelectorAll('section[id]').forEach(s=>so.observe(s));
 
 /* ---------- couleurs ---------- */
 // teintes choisies par calcul : deux voisines d’une barre restent distinctes pour un daltonien
-const pastille=(c,l)=>`<span class="pill" style="background:color-mix(in srgb,${c} 26%,var(--card));color:var(--ink)"><i style="background:${c}"></i>${l}</span>`;
-const DEVCOL=['#9181c0','#c3b8e0','#e9c47b','#749c57','#975031','#73b7c5','#6e5c4e','#e16e79'];
-const ENJCOL=['#4e92c7','#4b7436','#c4a37b','#b93e4a','#9181c0','#edc370','#849e48','#a89e9a'];
+const pastille=(c,l)=>`<span class="pill" style="background:var(--bg2);color:var(--ink)"><i style="background:${c}"></i>${l}</span>`;
+const DEVCOL=['#c3cdb0','#a7b78f','#55703a','#a9c472','#ad7c20','#e8cf80','#8a2a42','#3a0d1b'];
+const ENJCOL=['#4a88a6','#4b7436','#c4a37b','#8a2a42','#7c74a8','#edc370','#849e48','#a3a790'];
 const DEVS=D.DEV;
 
 /* ---------- vidéo ---------- */
@@ -587,29 +601,29 @@ const CHAPTERS=[["Ouverture",0],["Le problème",6.5],["Les données",49],["La m�
 
 /* ---------- réponses ---------- */
 const dh=F.dev_ha;
-const part=e=>{const [m,a,b]=e.map(x=>Math.round(x/F.exact.tot*100));return `${m}&nbsp;% (${a} à ${b}&nbsp;%)`};
-const estBarres=()=>`<div class="est">${[['en mai 2024',M.est24],['en 2026',M.est26]].map(([d,e])=>{const p=x=>x/F.exact.tot*100;return `<div><div class="l"><span class="chiffre">${fr(e[0])}<span>ha</span></span><span>arrachés ${d}</span></div><div class="rail" role="img" aria-label="${fr(e[0])} ha sur ${fr(F.tot)}, entre ${fr(e[1])} et ${fr(e[2])}"><b style="width:${p(e[0])}%"></b><i style="left:${p(e[1])}%;width:${p(e[2]-e[1])}%"></i></div></div>`}).join('')}<div class="cle"><span><i style="background:var(--vine)"></i>arrachée</span><span><i style="background:color-mix(in srgb,#9a8fd6 38%,var(--bg))"></i>encore en vigne</span><span><i class="ic"></i>marge d’erreur à 95&nbsp;%</span></div></div>`;
+const estBarres=()=>`<div class="est">${[['en mai 2024',M.est24],['en 2026',M.est26]].map(([d,e])=>{const p=x=>x/F.exact.tot*100;return `<div><div class="l"><span class="chiffre">${fr(e[0])}<span>ha</span></span><span>arrachés ${d}</span></div><div class="rail" role="img" aria-label="${fr(e[0])} ha sur ${fr(F.tot)}, entre ${fr(e[1])} et ${fr(e[2])}"><b style="width:${p(e[0])}%"></b><i style="left:${p(e[1])}%;width:${p(e[2]-e[1])}%"></i></div></div>`}).join('')}<div class="cle"><span><i style="background:var(--vine)"></i>arrachée</span><span><i style="background:var(--sauge)"></i>encore en vigne</span><span><i class="ic"></i>marge d’erreur à 95&nbsp;%</span></div></div>`;
 document.getElementById('answers').innerHTML=[
- ['Lesquelles sont vraiment arrachées&nbsp;?',estBarres(),`Sur les ${fr(F.tot)}&nbsp;ha sortis de la vigne PAC entre 2019 et 2024, soit ${part(M.est24)} puis ${part(M.est26)}. Ces estimations sont corrigées des erreurs de l’outil. La carte, arrêtée à mai 2024, en montre ${fr(F.arr)}&nbsp;ha.`,'#r1','Voir le tri, étape par étape'],
- ['Que sont-elles devenues&nbsp;?',`<div class="chiffre">${fr(F.arrnd)}<span>ha</span></div>`,`arrachés que la PAC ne suit plus, en plus des ${fr(F.decl)}&nbsp;ha déclarés autrement (jachère, prairie, cultures). La plupart sont fauchés ou entretenus, ${fr(dh[7])}&nbsp;ha sont sans entretien visible ou en friche.`,'#r2','Voir leur devenir'],
- ['Par où commencer&nbsp;?',`<div class="chiffre">${fr(F.n_arr)}<span>fiches</span></div>`,'une par parcelle arrachée, avec son enjeu de biodiversité, cinq familles de projets évaluées et un score de priorité à discuter sur le terrain.','#r3','Voir les pistes']
-].map(([q,b,t,h,l])=>`<div><h2>${q}</h2>${b}<p>${t}</p><a href="${h}">${l}</a></div>`).join('');
-document.getElementById('npts').textContent=fr(F.n_arr);
+ [M.est24[0],'ha',`arrachés en mai 2024, sur ${fr(F.tot)}&nbsp;ha sortis de la vigne PAC. ${fr(M.est26[0])}&nbsp;ha en 2026.`,'#r1'],
+ [F.arrnd,'ha',`arrachés que la PAC ne suit plus, dont ${fr(dh[7])}&nbsp;ha sans entretien visible ou en friche.`,'#r2'],
+ [F.n_arr,'fiches','une par parcelle arrachée, avec ses projets possibles et sa priorité.','#r3']
+].map(([n,u,t,h])=>`<a href="${h}"><b>${fr(n)}<span>${u}</span></b><span>${t}</span></a>`).join('');
+/* la barre du haut reste posée sur la photo tant qu’on n’a pas défilé */
+(function(){const f=()=>document.body.classList.toggle('enhaut',scrollY<24);addEventListener('scroll',f,{passive:true});f()})();
 document.getElementById('zonetxt').innerHTML=`${fr(F.n)} parcelles sorties de la vigne PAC entre 2019 et 2024, soit ${fr(F.tot)}&nbsp;ha.`;
 document.getElementById('obs').textContent=fr(M.obs_s2);
 
 /* ---------- entonnoir ---------- */
 const EX=(()=>{const e={tot:0,decl:0,nd:0,s2v:0,resc:0,arrnd:0};D.P.forEach(r=>{const dev=r[1],ha=r[3],resc=r[11];e.tot+=ha;if(dev>=2&&dev<=5)e.decl+=ha;else{e.nd+=ha;if(dev>=6)e.arrnd+=ha;else if(resc)e.resc+=ha;else e.s2v+=ha}});e.s2n=e.resc+e.arrnd;return e})();
 function funnel(){
- const C={vine:'#8a2b49',taupe:'#77675c',leaf:'#5d7a38',vio:'#6c5fa8',vio2:'#7566b2',ora:'#a9633f',red:'#b84a5c'},T=c=>`color-mix(in srgb,${c} 72%,var(--ink))`;
+ const C={vine:'#3d5236',taupe:'#6f694c',leaf:'#55703a',vio:'#c3cdb0',vio2:'#a7b78f',ora:'#e3c56d',red:'#8a2a42'},clair=new Set([C.vio,C.vio2,C.ora]);
  const rows=[
   {k:'Départ, RPG',q:'Parcelles sorties de la vigne dans la PAC, 2019 à 2024',s:[[EX.tot,C.vine,`${fr(F.tot)} ha`,`${fr(F.n)} parcelles`,`${fr(F.n)} parcelles déclarées en vigne puis plus en vigne`]]},
   {k:'Étape 1, PAC 2024',q:'Que dit la déclaration 2024 ?',s:[[EX.nd,C.taupe,`${fr(F.nd)} ha`,'plus déclarées',`${fr(F.n_nd)} parcelles plus déclarées du tout (${fr(F.nd)} ha), à trancher`],[EX.decl,C.leaf,`${fr(F.decl)} ha`,'déclarées autre chose',`${fr(F.n_decl)} parcelles déclarées autre chose (${fr(F.decl)} ha), devenir connu`]]},
   {k:'Étape 2, Sentinel-2',q:'Un signal de vigne à 10 m ?',s:[[EX.s2v,C.vio,`${fr(F.s2v)} ha`,'signal de vigne',`${fr(F.n_s2v)} parcelles avec un signal de vigne (${fr(F.s2v)} ha)`],[EX.s2n,C.ora,`${fr(F.s2n)} ha`,'pas de signal',`${fr(F.n_s2n)} parcelles sans signal de vigne (${fr(F.s2n)} ha)`],[EX.decl,C.leaf,'','',null]]},
   {k:'Étape 3, photo aérienne',q:'Des rangs visibles à 20 cm ?',s:[[EX.s2v,C.vio,'','',null],[EX.resc,C.vio2,`${fr(F.resc)} ha`,'rangs vus',`${fr(F.n_resc)} parcelles avec des rangs (${fr(F.resc)} ha), vigne en place`],[EX.arrnd,C.red,`${fr(F.arrnd)} ha`,'sans rangs',`${fr(F.n_arrnd)} parcelles sans rangs (${fr(F.arrnd)} ha), arrachées et hors PAC`],[EX.decl,C.leaf,'','',null]]}];
  const el=document.getElementById('fun');
- el.innerHTML=rows.map(r=>`<div class="frow"><div class="fh"><span class="fq">${r.q}</span><span class="fk">${r.k}</span></div><div class="fbar">${r.s.map(([v,c,a,b,l])=>`<div class="${l===null?'ghost':''}" style="flex:${v} 1 0;background:${c}" title="${l||''}"><b>${a}</b><span>${b}</span></div>`).join('')}</div><div class="fleg">${r.s.filter(x=>x[4]).map(([v,c,a,b,l])=>`<span><i style="background:${c}"></i>${l}</span>`).join('')}</div></div>`).join('')+
- `<div class="fres"><div style="flex:${EX.s2v+EX.resc} 1 0;border-color:${C.vio}"><b style="color:${T(C.vio)}">${fr(F.vigne)}&nbsp;ha en vigne en mai 2024</b><span>${F.pc_vigne}&nbsp;%, ${fr(F.n_vigne)} parcelles</span></div><div style="flex:${EX.arrnd+EX.decl} 1 0;border-color:${C.leaf}"><b style="color:${T(C.leaf)}">${fr(F.arr)}&nbsp;ha arrachés</b><span>${F.pc_arr}&nbsp;%, ${fr(F.n_arr)} parcelles</span></div></div>`;
+ el.innerHTML=rows.map(r=>`<div class="frow"><div class="fh"><span class="fq">${r.q}</span><span class="fk">${r.k}</span></div><div class="fbar">${r.s.map(([v,c,a,b,l])=>`<div class="${l===null?'ghost':''}" style="flex:${v} 1 0;background:${c}${clair.has(c)?';color:#263a22':''}" title="${l||''}"><b>${a}</b><span>${b}</span></div>`).join('')}</div><div class="fleg">${r.s.filter(x=>x[4]).map(([v,c,a,b,l])=>`<span><i style="background:${c}"></i>${l}</span>`).join('')}</div></div>`).join('')+
+ `<div class="fres"><div style="flex:${EX.s2v+EX.resc} 1 0;border-color:${C.vio2}"><b>${fr(F.vigne)}&nbsp;ha en vigne en mai 2024</b><span>${F.pc_vigne}&nbsp;%, ${fr(F.n_vigne)} parcelles</span></div><div style="flex:${EX.arrnd+EX.decl} 1 0;border-color:${C.leaf}"><b>${fr(F.arr)}&nbsp;ha arrachés</b><span>${F.pc_arr}&nbsp;%, ${fr(F.n_arr)} parcelles</span></div></div>`;
  el.querySelectorAll('.fbar>div').forEach(d=>{if(d.scrollWidth>d.clientWidth+1)d.classList.add('hid')});
 }
 funnel();window.addEventListener('resize',()=>{clearTimeout(window._ft);window._ft=setTimeout(funnel,150)});
@@ -619,10 +633,13 @@ document.getElementById('restit').innerHTML=`${F.pc_vigne}&nbsp;% étaient encor
 document.getElementById('restxt').innerHTML=`Sur les ${fr(F.tot)}&nbsp;ha sortis de la vigne dans la PAC, la carte en trouve ${fr(F.arr)} déjà arrachés à cette date. Chaque parcelle arrachée reçoit un devenir, un enjeu de biodiversité, des pistes de projets et une priorité.`;
 
 /* ---------- devenir ---------- */
-(function(){const ix=[2,3,4,5,6,7],tot=ix.reduce((a,i)=>a+dh[i],0),mx=Math.max(...ix.map(i=>dh[i]));
- document.getElementById('devtitle').innerHTML=`Devenir des ${fr(F.arr)}&nbsp;ha arrachés`;
- document.getElementById('dev').innerHTML=ix.map(i=>`<div class="b"><span>${DEVS[i]}${i>=6?' <span class="muted">(hors PAC)</span>':''}</span><span class="t"><i style="width:${dh[i]/mx*100}%;background:${DEVCOL[i]}"></i></span><span class="mono">${fr(dh[i])} ha</span></div>`).join('');
- document.getElementById('devnote').innerHTML=`Les quatre premières lignes viennent de la déclaration PAC 2024 (${fr(F.decl)}&nbsp;ha). Les deux dernières (${fr(F.arrnd)}&nbsp;ha) viennent de l’imagerie. Une parcelle est dite «&nbsp;entretenue&nbsp;» avec au moins une fauche par an ou une gestion vue depuis moins de 2 ans, et «&nbsp;sans entretien ou friche&nbsp;» sinon (${fr(D.P.filter(r=>r[1]===7).length)} parcelles). Les vignes encore en place, absentes de ce graphique, font ${fr(dh[0])}&nbsp;ha non déclarés et ${fr(dh[1])}&nbsp;ha sortis du dernier RPG.`})();
+(function(){const ix=[2,3,4,5,6,7].sort((a,b)=>dh[b]-dh[a]),mx=dh[ix[0]];
+ document.getElementById('devtitle').innerHTML=`Sur les ${fr(F.arr)}&nbsp;ha arrachés que montre la carte, ${fr(F.decl/F.arr*100)}&nbsp;% sont déclarés autrement à la PAC. Le reste ne se voit que sur les images.`;
+ const tracer=()=>{const u=innerWidth<=640?50:20,n=Math.round(mx/u); // un trait vaut u hectares
+  document.getElementById('dev').innerHTML=ix.map(i=>`<div class="b${i>=6?' img':''}"><span>${DEVS[i]}</span><svg viewBox="0 0 ${n*8} 40" preserveAspectRatio="none" role="img" aria-label="${fr(dh[i])} hectares"><path d="${Array.from({length:Math.max(1,Math.round(dh[i]/u))},(_,k)=>`M${k*8+1} 38L${k*8+7} 2`).join('')}"/></svg><span>${fr(dh[i])} ha</span></div>`).join('');
+  document.getElementById('devleg').innerHTML=`<span>Un rang vaut ${u} ha</span><span><i style="background:var(--leaf)"></i>déclarée à la PAC</span><span><i style="background:var(--vine)"></i>vue par l’image seule</span>`};
+ tracer();let etroit=innerWidth<=640;addEventListener('resize',()=>{if(etroit!==innerWidth<=640){etroit=!etroit;tracer()}});
+ document.getElementById('devnote').innerHTML=`Les quatre usages déclarés viennent de la PAC 2024 (${fr(F.decl)}&nbsp;ha). Les deux autres lignes (${fr(F.arrnd)}&nbsp;ha) viennent de l’imagerie. Une parcelle est dite «&nbsp;entretenue&nbsp;» avec au moins une fauche par an ou une gestion vue depuis moins de 2 ans, et «&nbsp;sans entretien ou friche&nbsp;» sinon (${fr(D.P.filter(r=>r[1]===7).length)} parcelles). Les vignes encore en place, absentes de ce graphique, font ${fr(dh[0])}&nbsp;ha non déclarés et ${fr(dh[1])}&nbsp;ha sortis du dernier RPG.`})();
 (function(){const ix=[2,3,4,5,6,7];
  document.getElementById('tps').innerHTML=D.tps.map(([k,ha,v])=>`<div class="row"><span>${k} an${k>1?'s':''} après</span><span class="bar">${v.map((x,i)=>`<i title="${DEVS[ix[i]]} : ${fr(x)} ha" style="width:${x/ha*100}%;background:${DEVCOL[ix[i]]}"></i>`).join('')}</span><span class="mono">${fr(ha)} ha</span></div>`).join('');
  document.getElementById('tpsleg').innerHTML=ix.map(i=>`<span><i style="background:${DEVCOL[i]}"></i>${DEVS[i]}</span>`).join('');
@@ -644,7 +661,7 @@ function bioFig(i){const f=BIOF[i];document.getElementById('biofig').innerHTML=`
 
 /* ---------- projets ---------- */
 const FAMLIB={grandes_cultures:'Grandes cultures',prairie_elevage:'Prairie et élevage',arbo_maraichage:'Arboriculture, maraîchage',agroforesterie:'Agroforesterie',boisement_renaturation:'Boisement, renaturation'};
-(function(){const N=['favorable','possible','sous conditions','peu adapté'],Cc=['#5d7a38','#a3bd78','#e9c47b','#d5cfd0'];
+(function(){const N=['favorable','possible','sous conditions','peu adapté'],Cc=['#55703a','#a9c472','#e3c56d','#d3d8c6'];
  const order=['prairie_elevage','agroforesterie','boisement_renaturation','arbo_maraichage','grandes_cultures'];
  document.getElementById('proj').innerHTML=order.map(k=>{const v=D.proj[k],s=v.reduce((a,b)=>a+b,0);return `<div class="b"><span>${FAMLIB[k]}</span><span class="t">${v.map((x,i)=>`<i title="${N[i]} : ${fr(x)} ha" style="width:${x/s*100}%;background:${Cc[i]}"></i>`).join('')}</span><span class="mono">${fr(v[0])} ha</span></div>`}).join('')+`<p class="xs muted" style="margin:4px 0 0">Le chiffre de droite donne les hectares «&nbsp;favorables&nbsp;».</p>`;
  document.getElementById('projleg').innerHTML=N.map((n,i)=>`<span><i style="background:${Cc[i]}"></i>${n}</span>`).join('');
@@ -653,7 +670,7 @@ const FAMLIB={grandes_cultures:'Grandes cultures',prairie_elevage:'Prairie et é
 
 /* ---------- freins, communes, concentration : recalculés depuis data.js ---------- */
 const ARR=D.P.filter(r=>r[1]>=2);
-(function(){const nb=(s,re)=>{const m=re.exec(s);return m?parseFloat(m[1].replace(',','.')):0},L='#6f8f49',S='#b39aa3';
+(function(){const nb=(s,re)=>{const m=re.exec(s);return m?parseFloat(m[1].replace(',','.')):0},L='#7d9a52',S='#8a2a42';
  const fam=[['Grandes cultures',0,[['moins de 3 ha',L,r=>r[3]<3],['pente de 5 % ou plus',S,(r,f)=>f[6]>=5],['sol parfois gorgé d’eau',L,(r,f,s)=>s.includes('hydromorphie possible')],['forme irrégulière',L,(r,f,s)=>nb(s,/compacité ([\d.,]+)/)<.3],['sol engorgé',S,(r,f,s)=>s.includes('hydromorphie forte')]]],
   ['Arboriculture et maraîchage',2,[['eau à plus de 300 m',L,(r,f,s)=>nb(s,/à ([\d.,]+) m/)>300],['sol parfois gorgé d’eau',L,(r,f,s)=>s.includes('hydromorphie possible')],['pente de 8 % ou plus',S,(r,f)=>f[6]>=8],['sol engorgé',S,(r,f,s)=>s.includes('hydromorphie forte')],['zone inondable',S,(r,f,s)=>nb(s,/inondable ([\d.,]+)/)>=10]]]];
  document.getElementById('freins').innerHTML=fam.map(([n,k,cr])=>{const P=ARR.filter(r=>D.F[r[0]][0][k]!==0),v=cr.map(([l,c,t])=>[l,c,P.reduce((a,r)=>a+(t(r,D.F[r[0]],tx(D.F[r[0]][1][k]))?r[3]:0),0)]).sort((a,b)=>b[2]-a[2]);
@@ -661,7 +678,7 @@ const ARR=D.P.filter(r=>r[1]>=2);
  document.getElementById('freinsleg').innerHTML=`<span><i style="background:${L}"></i>peut se lever</span><span><i style="background:${S}"></i>difficile à lever</span>`})();
 (function(){const H={},an=[2019,2020,2021,2022,2023,2024];ARR.forEach(r=>{const c=tx(r[2]);if(!c)return;(H[c]??={t:0}).t+=r[3];H[c][r[4]+1]=(H[c][r[4]+1]||0)+r[3]});
  const top=Object.entries(H).sort((a,b)=>b[1].t-a[1].t).slice(0,20),mx=Math.max(...top.flatMap(([,h])=>an.map(a=>h[a]||0)));
- document.getElementById('chaleur').innerHTML='<span class="an nom">Commune</span>'+an.map(a=>`<span class="an">${a}</span>`).join('')+top.map(([c,h])=>`<span class="nom" title="${esc(c)}">${esc(c)}</span>`+an.map(a=>{const v=h[a]||0,p=Math.round(Math.sqrt(v/mx)*100);return `<span title="${esc(c)}, ${a} : ${fr(v,1)} ha" style="background:color-mix(in srgb,#8a2b49 ${p}%,var(--card));${p>62?'color:#fff':''}">${v>=.5?fr(v):''}</span>`}).join('')).join('')})();
+ document.getElementById('chaleur').innerHTML='<span class="an nom">Commune</span>'+an.map(a=>`<span class="an">${a}</span>`).join('')+top.map(([c,h])=>`<span class="nom" title="${esc(c)}">${esc(c)}</span>`+an.map(a=>{const v=h[a]||0,p=Math.round(Math.sqrt(v/mx)*100);return `<span title="${esc(c)}, ${a} : ${fr(v,1)} ha" style="background:color-mix(in srgb,#8fae6c ${p}%,#f6f8ee);color:#263a22">${v>=.5?fr(v):''}</span>`}).join('')).join('')})();
 (function(){const s=ARR.map(r=>r[3]).sort((a,b)=>b-a),S=s.reduce((a,b)=>a+b,0);let c=0;const cum=s.map(x=>(c+=x)/S*100),X=p=>44+p*4.3,Y=v=>250-v*2.3,pt=[10,20,50].map(p=>[p,cum[Math.ceil(p/100*s.length)-1]]);
  document.getElementById('courbe').innerHTML=`<svg class="courbe" viewBox="0 0 490 292" role="img" aria-label="${pt.map(([p,v])=>`${p} % des parcelles font ${fr(v)} % de la surface`).join(', ')}">${[0,50,100].map(v=>`<path d="M${X(0)} ${Y(v)}H${X(100)}" stroke="var(--line)"/><text x="36" y="${Y(v)+5}" text-anchor="end">${v} %</text>`).join('')}<path d="M${X(0)} ${Y(0)}${cum.filter((_,i)=>i%25===0||i===s.length-1).map((v,i,a)=>`L${X(Math.min(100,(i*25+1)/s.length*100)).toFixed(1)} ${Y(v).toFixed(1)}`).join('')}" fill="none" stroke="var(--vine)" stroke-width="2.5"/>${pt.map(([p,v])=>`<circle cx="${X(p)}" cy="${Y(v)}" r="5" fill="var(--vine)" stroke="var(--card)" stroke-width="2"/><text class="v" x="${X(p)+12}" y="${Y(v)+17}">${p} % font ${fr(v)} %</text>`).join('')}<text x="${X(100)}" y="280" text-anchor="end">part des parcelles</text></svg>`})();
 
@@ -671,7 +688,7 @@ const ARR=D.P.filter(r=>r[1]>=2);
  const m=v.m24;document.getElementById('valtxt').innerHTML=`Sur la photo de mai 2024, quand l’outil dit «&nbsp;vigne&nbsp;», il a raison <b>${m[0][0]} fois sur ${m[0][0]+m[1][0]}</b>&nbsp;; quand il dit «&nbsp;arrachée&nbsp;», <b>${m[1][1]} fois sur ${m[0][1]+m[1][1]}</b>. En 2026, l’accord tombe à ${Math.round((v.m26[0][0]+v.m26[1][1])/v.n26*100)}&nbsp;%, surtout à cause de ${v.m26[1][0]} vignes arrachées après la photo de 2024, que l’outil ne pouvait pas voir.`;
  const dd=M.ddtm,c=dd.cat;
  document.getElementById('ddtmk').innerHTML=[[pc(dd.rappel),`des surfaces DDTM analysées par l’outil, et déjà arrachées en mai 2024, sont bien classées arrachées [${pc(dd.ic[0])} à ${pc(dd.ic[1])}].`],[pc(dd.rappel_nd),`seulement sur les parcelles non déclarées à la PAC, la partie difficile [${pc(dd.ic_nd[0])} à ${pc(dd.ic_nd[1])}]. La cause principale est l’arrachage partiel (${dd.partiels} écarts dans l’échantillon vérifié).`],[fr(Math.round(c.v_sans))+' ha',`d’erreurs franches (vigne sans rangs vus sur une parcelle DDTM), moins de 1&nbsp;% de la surface DDTM.`]].map(([v,l])=>`<div><div class="chiffre" style="font-size:clamp(32px,3.2vw,46px)">${v}</div><p class="small muted" style="margin-top:6px">${l}</p></div>`).join('');
- const DC={a_decl:'#5d7a38',a_sat:'#a3bd78',v_rangs:'#9181c0',v_sans:'#c93f55',marge:'#e2dcd6',rpg_vigne:'#cbbfba',rpg_ancien:'#a8999a',hors:'#85747a'};
+ const DC={a_decl:'#55703a',a_sat:'#a9c472',v_rangs:'#e3c56d',v_sans:'#8a2a42',marge:'#d3dac4',rpg_vigne:'#b9c2a6',rpg_ancien:'#98a285',hors:'#727b60'};
  document.getElementById('est2').innerHTML=estBarres();
  const rows=[['a_decl','Arrachée, déclarée autre chose à la PAC','Bien vue, devenir connu.'],['a_sat','Arrachée, vue par satellite et orthophoto','Bien vue. Seule l’imagerie trouve cette partie.'],['v_rangs','Vigne en place, rangs vus en mai 2024','Souvent une vigne encore debout sur la photo et arrachée ensuite. La vérification de 39 parcelles le confirme dans '+pc(dd.part_oui)+' des cas.'],['v_sans','Vigne en place, sans rangs vus','Erreurs probables de l’outil.'],['marge','Marges cadastrales','Le contour cadastral déborde de la vigne (chemins, tournières). Aucun arrachage manqué ici.'],['rpg_vigne','Encore vigne au dernier RPG (2024)','Arrachée après la dernière déclaration, visible avec le prochain RPG.'],['rpg_ancien','Vigne dans un RPG plus ancien','Probablement écartée par la surface minimale ou un contour différent.'],['hors','Jamais déclarée en vigne au RPG','Hors du champ de l’outil, qui part de la PAC.']];
  document.getElementById('ddtmtab').innerHTML=rows.map(([k,l,t])=>`<tr><td><i class="c" style="background:${DC[k]}"></i>${l}</td><td class="num">${fr(c[k],1)}</td><td>${t}</td></tr>`).join('');
@@ -707,7 +724,7 @@ const RT=[
 const rt=document.getElementById('rtabs');RT.forEach((r,i)=>{const b=document.createElement('button');b.className='btn'+(i===0?' on':'');b.textContent=r[0];b.onclick=()=>{[...rt.children].forEach(x=>x.classList.toggle('on',x===b));showRule(i)};rt.appendChild(b)});
 function showRule(i){document.getElementById('rbox').innerHTML=RT[i][1]();if(RT[i][2])RT[i][2]()}
 /* simulateur biodiversité */
-const TYP=[['zonages','Zonage écologique','#9181c0',0.6],['humide','Milieux humides','#4e92c7',0.6],['especes','Espèces menacées','#b93e4a',0.8],['connectivite','Continuité forestière','#4b7436',0.6],['haies','Bocage et haies','#849e48',0.6],['paysage','Mosaïque semi-naturelle','#edc370',1.0],['succession','Végétation spontanée','#c4a37b',0.6]];
+const TYP=[['zonages','Zonage écologique','#7c74a8',0.6],['humide','Milieux humides','#4a88a6',0.6],['especes','Espèces menacées','#8a2a42',0.8],['connectivite','Continuité forestière','#4b7436',0.6],['haies','Bocage et haies','#849e48',0.6],['paysage','Mosaïque semi-naturelle','#edc370',1.0],['succession','Végétation spontanée','#c4a37b',0.6]];
 const BW={zonages:20,connectivite:15,humide:15,paysage:15,haies:10,especes:10,succession:10,heterogeneite:5};
 const BCTL=[{k:'zon',l:'Zonage',t:'sel',o:[['aucun',0],['ZNIEFF de type 2 seule',0.5],['Natura 2000, ZNIEFF 1 ou zone humide BCAE',1]]},{k:'hum',l:'Eau',t:'sel',o:[['rien de proche',0],["cours d’eau à moins de 50 m",0.7],['sol hydromorphe ou inondable',0.8],['zone humide BCAE',1]]},{k:'contact',l:"Au contact d’une forêt",t:'chk'},{k:'foret',l:'Forêt dans 250 m',t:'rng',min:0,max:60,st:1,u:' %'},{k:'semi',l:'Milieux semi-naturels dans 250 m',t:'rng',min:0,max:100,st:1,u:' %'},{k:'haies',l:'Haies par hectare',t:'rng',min:0,max:150,st:5,u:' m'},{k:'esp',l:'Rang de la maille (espèces)',t:'rng',min:0,max:100,st:1,u:' %'},{k:'gest',l:'Années sans gestion',t:'rng',min:0,max:5,st:0.1,u:' an'}];
 const BPRE=[['Bord de Dordogne',{zon:0,hum:0.8,contact:false,foret:5,semi:30,haies:10,esp:40,gest:0.5}],['Lisière de bois',{zon:0,hum:0,contact:true,foret:35,semi:45,haies:20,esp:55,gest:1}],['Friche ancienne',{zon:0.5,hum:0,contact:false,foret:10,semi:40,haies:30,esp:50,gest:3}],['Plateau viticole',{zon:0,hum:0,contact:false,foret:4,semi:12,haies:5,esp:30,gest:0.5}]];
@@ -722,8 +739,8 @@ function bioCalc(){const cl=x=>Math.max(0,Math.min(1,x));const C={zonages:BV.zon
  BCTL.filter(c=>c.t==='rng').forEach(c=>{document.getElementById('bl_'+c.k).textContent=fr(BV[c.k],c.st<1?1:0)+c.u});
  const idx=Object.entries(BW).reduce((a,[k,w])=>a+C[k]*w,0);document.getElementById('bidx').textContent=Math.round(idx)+' / 100';
  let best=null;TYP.forEach(t=>{if(C[t[0]]>=t[3]&&(!best||C[t[0]]-t[3]>C[best[0]]-best[3]))best=t});
- document.getElementById('benj').innerHTML=best?`${pastille(best[2],best[1])}`:`<span class="pill" style="background:#a89e9a;color:#33202a;font-size:14px;padding:8px 12px">Pas d’enjeu identifié</span>`;
- document.getElementById('bcomp').innerHTML=TYP.map(([k,l,c,s])=>`<div class="row ${best&&best[0]===k?'hl':''}"><span class="lbl">${l}</span><span style="position:relative;height:14px;background:var(--line);border-radius:4px"><span style="position:absolute;left:0;top:0;bottom:0;width:${C[k]*100}%;background:${c};opacity:${C[k]>=s?1:.45};border-radius:4px"></span><span style="position:absolute;left:calc(${s*100}% - 1px);top:-3px;width:2px;height:20px;background:var(--ink)"></span></span><span class="mono" style="text-align:right">${fr(C[k],2)}</span></div>`).join('')}
+ document.getElementById('benj').innerHTML=best?`${pastille(best[2],best[1])}`:`<span class="pill" style="background:var(--bg2);color:var(--ink)">Pas d’enjeu identifié</span>`;
+ document.getElementById('bcomp').innerHTML=TYP.map(([k,l,c,s])=>`<div class="row ${best&&best[0]===k?'hl':''}"><span class="lbl">${l}</span><span style="position:relative;height:14px;background:var(--line);border-radius:4px"><span style="position:absolute;left:0;top:0;bottom:0;width:${C[k]*100}%;background:${C[k]>=s?c:'var(--sauge)'};border-radius:4px"></span><span style="position:absolute;left:calc(${s*100}% - 1px);top:-3px;width:2px;height:20px;background:var(--ink)"></span></span><span class="mono" style="text-align:right">${fr(C[k],2)}</span></div>`).join('')}
 showRule(0);
 
 /* ---------- carte ---------- */
@@ -735,46 +752,64 @@ D.P.forEach(r=>{const [id,dev,com,ha,an,enj,ie,pr,rk,rv,rings,resc]=r;const [p,b
 D.C.forEach(([n,rings])=>{const [p,b]=mkPath(dec(rings));COM.push({n,p,b})});
 const byId=new Map(PAR.map(o=>[o.id,o]));
 let V={s:1,tx:0,ty:0},layer='dev',hidden=new Set(),sel=null,dpr=1;
-const panneau=()=>matchMedia('(min-width:961px)').matches?Math.min(440,cv.clientWidth*.4):0; // place prise à droite par la fiche
-function fit(b,pad=30){const w=cv.clientWidth-panneau(),h=cv.clientHeight;const s=Math.min((w-2*pad)/(b[2]-b[0]),(h-2*pad)/(b[3]-b[1]));V.s=s;V.tx=w/2-s*(b[0]+b[2])/2;V.ty=h/2-s*(b[1]+b[3])/2}
+const volet=document.getElementById('volet'),panneau=()=>volet.offsetWidth; // place prise à gauche par le volet, nulle sur mobile
+function fit(b,pad=30){const g=panneau(),w=cv.clientWidth-g,h=cv.clientHeight;const s=Math.min((w-2*pad)/(b[2]-b[0]),(h-2*pad)/(b[3]-b[1]));V.s=s;V.tx=g+w/2-s*(b[0]+b[2])/2;V.ty=h/2-s*(b[1]+b[3])/2}
 function resize(){dpr=window.devicePixelRatio||1;cv.width=cv.clientWidth*dpr;cv.height=cv.clientHeight*dpr}
 function colOf(o){
  if(layer==='dev')return DEVCOL[o.dev];
  if(o.dev<2)return null;
  if(layer==='enj')return o.enj>=0?ENJCOL[o.enj]:ENJCOL[7];
- const t=Math.max(0,Math.min(1,(o.pr-30)/60));const a=[232,176,150],b=[122,26,58];return `rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(',')})`}
+ const t=Math.max(0,Math.min(1,(o.pr-30)/60));const a=[240,214,130],b=[110,22,46];return `rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(',')})`}
 let raf=0;function redraw(){cancelAnimationFrame(raf);raf=requestAnimationFrame(draw);demanderPhoto()}
-/* fond : scène Sentinel-2 du 10 août 2024 (large à 80 m, zone à 20 m), puis photo aérienne IGN 2024 dès qu’un pixel d’écran fait moins de 11 m.
+/* fond : Sentinel-2 du 10 août 2024 en vert pâle (large à 80 m, zone à 20 m). De près, photo aérienne IGN 2024, gravée ou telle quelle.
    Une unité de la carte vaut M.res mètres, y vers le bas ; emprises en Lambert 93 [xmin, ymin, xmax, ymax]. */
 const cadre=b=>[(b[0]-M.x0)/M.res,(M.y0-b[3])/M.res,(b[2]-b[0])/M.res,(b[3]-b[1])/M.res];
-const fonds=[['img/fond_large.webp',[388000,6360000,520000,6460000]],['img/fond_carte.webp',[421000,6386000,473000,6437000]]].map(([u,b])=>({u,c:cadre(b),img:new Image()})),photo={c:null,img:null,t:0,n:0,attente:false};
-const assezPres=()=>V.s>M.res/11; // assez zoomé pour la photo aérienne
-function demanderPhoto(){clearTimeout(photo.t);if(!assezPres()||!cv.clientWidth)return;photo.t=setTimeout(()=>{const w=cv.clientWidth,h=cv.clientHeight,x=-V.tx/V.s,y=-V.ty/V.s,b=[M.x0+x*M.res,M.y0-(y+h/V.s)*M.res,M.x0+(x+w/V.s)*M.res,M.y0-y*M.res],n=++photo.n,im=new Image();let essais=2; // le service de l’IGN répond en 2 à 10 s et échoue parfois : un second essai, puis le fond Sentinel-2 reste
- im.onload=()=>{if(n!==photo.n)return;photo.img=im;photo.c=cadre(b);photo.attente=false;cancelAnimationFrame(raf);raf=requestAnimationFrame(draw)};
+const fonds=[['img/fond_large.webp',[388000,6360000,520000,6460000]],['img/fond_carte.webp',[421000,6386000,473000,6437000]]].map(([u,b])=>({u,c:cadre(b),img:new Image()})),photo={c:null,img:null,brute:null,m:1,t:0,n:0,attente:false};
+let vue='gravure';
+const assezPres=()=>V.s>M.res/(vue==='photo'?11:3.2); // mètres par pixel d’écran : les rangs se lisent sous 3,2 m, la photo sous 11 m
+/* gravure : on garde ce qui est plus sombre que son voisinage (rangs, haies, buissons), rapporté au contraste local, puis on l’encre en vert.
+   m = mètres par pixel de l’image. Moyennes glissantes, donc un coût qui ne dépend pas du rayon. */
+function moyenne(a,w,h,r){const t=new Float32Array(w*h),o=new Float32Array(w*h),n=2*r+1,bx=i=>i<0?0:i>=w?w-1:i,by=i=>i<0?0:i>=h?h-1:i;
+ for(let y=0;y<h;y++){const l=y*w;let s=0;for(let k=-r;k<=r;k++)s+=a[l+bx(k)];for(let x=0;x<w;x++){t[l+x]=s/n;s+=a[l+bx(x+r+1)]-a[l+bx(x-r)]}}
+ const s=new Float32Array(w);for(let k=-r;k<=r;k++){const l=by(k)*w;for(let x=0;x<w;x++)s[x]+=t[l+x]}
+ for(let y=0;y<h;y++){const l=y*w,p=by(y+r+1)*w,q=by(y-r)*w;for(let x=0;x<w;x++){o[l+x]=s[x]/n;s[x]+=t[p+x]-t[q+x]}}return o}
+function graver(im,m){const w=im.naturalWidth,h=im.naturalHeight,c=document.createElement('canvas'),g=c.getContext('2d',{willReadFrequently:true});c.width=w;c.height=h;g.drawImage(im,0,0);
+ const d=g.getImageData(0,0,w,h),p=d.data,N=w*h,L=new Float32Array(N),rayon=s=>Math.max(1,Math.round((Math.sqrt(12*s*s+1)-1)/2));for(let i=0;i<N;i++)L[i]=(p[4*i]*.299+p[4*i+1]*.587+p[4*i+2]*.114)/255;
+ const A=moyenne(L,w,h,rayon(Math.min(4,.52/m))),B=moyenne(L,w,h,Math.max(3,rayon(Math.min(14,1.8/m))));for(let i=0;i<N;i++){A[i]-=B[i];B[i]=A[i]*A[i]}
+ const E=moyenne(B,w,h,Math.round(Math.min(60,Math.max(16,20/m))));
+ for(let i=0;i<N;i++){const e=Math.max(0,Math.min(1,-A[i]/(Math.sqrt(E[i])+.01)*.8-.1))*.86,j=4*i;p[j]=236-182*e;p[j+1]=240-162*e;p[j+2]=226-182*e}
+ g.putImageData(d,0,0);return c}
+function preparer(){if(!photo.brute)return;photo.img=photo.brute;if(vue==='gravure')try{photo.img=graver(photo.brute,photo.m)}catch(e){}} // image non lisible par le script : on garde la photo
+function demanderPhoto(){clearTimeout(photo.t);if(!assezPres()||!cv.clientWidth)return;photo.t=setTimeout(()=>{const w=cv.clientWidth,h=cv.clientHeight,k=Math.min(2,Math.max(1.5,dpr),2200/w),x=-V.tx/V.s,y=-V.ty/V.s,b=[M.x0+x*M.res,M.y0-(y+h/V.s)*M.res,M.x0+(x+w/V.s)*M.res,M.y0-y*M.res],m=M.res/V.s/k,n=++photo.n,im=new Image();im.crossOrigin='anonymous';let essais=2; // le service de l’IGN répond en 2 à 10 s et échoue parfois : un second essai, puis le fond vert reste
+ im.onload=()=>{if(n!==photo.n)return;photo.brute=im;photo.m=m;photo.c=cadre(b);photo.attente=false;preparer();cancelAnimationFrame(raf);raf=requestAnimationFrame(draw)};
  im.onerror=()=>{if(n!==photo.n)return;if(--essais)setTimeout(()=>{im.src=u},1200);else{photo.attente=false;draw()}};
- const u='https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS2024&STYLES=&CRS=EPSG:2154&FORMAT=image/jpeg&WIDTH='+Math.round(w)+'&HEIGHT='+Math.round(h)+'&BBOX='+b.map(v=>v.toFixed(1)).join();photo.attente=true;im.src=u;if(!photoVisible())draw()},250)}
+ const u='https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS2024&STYLES=&CRS=EPSG:2154&FORMAT=image/jpeg&WIDTH='+Math.round(w*k)+'&HEIGHT='+Math.round(h*k)+'&BBOX='+b.map(v=>v.toFixed(1)).join();photo.attente=true;im.src=u;if(!photoVisible())draw()},250)}
+document.getElementById('vue').onclick=()=>{vue=vue==='gravure'?'photo':'gravure';preparer();redraw()};
 const photoVisible=()=>photo.img&&assezPres()&&(-V.tx/V.s)<photo.c[0]+photo.c[2]&&(cv.clientWidth-V.tx)/V.s>photo.c[0]&&(-V.ty/V.s)<photo.c[1]+photo.c[3]&&(cv.clientHeight-V.ty)/V.s>photo.c[1];
 function draw(){
- const aerien=photoVisible();
+ const aerien=photoVisible(),grave=aerien&&vue==='gravure';
  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);
  ctx.setTransform(dpr*V.s,0,0,dpr*V.s,dpr*V.tx,dpr*V.ty);
  const lw=1/V.s;ctx.lineJoin='round';
  for(const f of fonds)if(f.img.complete&&f.img.naturalWidth)ctx.drawImage(f.img,...f.c);
- if(aerien){ctx.drawImage(photo.img,...photo.c);ctx.fillStyle='rgba(247,248,242,.26)';ctx.fillRect(...photo.c)}
- ctx.strokeStyle=aerien?'rgba(255,255,255,.45)':'rgba(92,72,60,'+(V.s>.06?.3:.17)+')';ctx.lineWidth=lw;COM.forEach(c=>ctx.stroke(c.p));
- for(const o of PAR){if(hidden.has(layer==='dev'?o.dev:(o.dev<2?'v':(layer==='enj'?o.enj:'a'))))continue;
-  const c=colOf(o)||'#bfc2b0';ctx.fillStyle=ctx.strokeStyle=c;
-  ctx.globalAlpha=aerien?(V.s>.5?.22:.5):1;ctx.fill(o.p);ctx.globalAlpha=1;ctx.lineWidth=lw*(aerien?2.5:V.s>0.25?.6:1.1);ctx.stroke(o.p)}
- if(sel){ctx.strokeStyle='#fff';ctx.lineWidth=lw*7;ctx.stroke(sel.p);ctx.strokeStyle='#8a2b49';ctx.lineWidth=lw*3;ctx.stroke(sel.p)}
- if(V.s>0.12){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.font='600 12px "Mona Sans",sans-serif';ctx.textAlign='center';ctx.fillStyle='#33202a';ctx.strokeStyle='rgba(255,255,252,.85)';ctx.lineWidth=4;
+ if(aerien)ctx.drawImage(photo.img,...photo.c);
+ ctx.strokeStyle=aerien&&!grave?'rgba(255,255,255,.5)':'rgba(38,58,34,'+(V.s>.06?.34:.2)+')';ctx.lineWidth=lw;COM.forEach(c=>ctx.stroke(c.p));
+ for(const o of PAR){const place=o.dev<2;if(hidden.has(layer==='dev'?o.dev:(place?'v':(layer==='enj'?o.enj:'a'))))continue;
+  const c=colOf(o)||'#c3cdb0';ctx.fillStyle=ctx.strokeStyle=c;
+  if(grave){ // vigne en place : ses rangs se voient, un trait suffit. Arrachée : aplat qui laisse lire la gravure
+   if(place){ctx.strokeStyle='rgba(38,58,34,.6)';ctx.lineWidth=lw*1.2;ctx.stroke(o.p)}else{ctx.globalCompositeOperation='multiply';ctx.fill(o.p);ctx.globalCompositeOperation='source-over'}}
+  else{if(!aerien)ctx.fill(o.p);ctx.lineWidth=lw*(aerien?(place?1.4:3):V.s>0.25?.6:1.1);ctx.stroke(o.p)} /* sur la vraie photo, un contour de couleur et rien qui la teinte */}
+ if(sel){ctx.strokeStyle='#263a22';ctx.lineWidth=lw*6.5;ctx.stroke(sel.p);ctx.strokeStyle='#fff';ctx.lineWidth=lw*3.5;ctx.stroke(sel.p)}
+ if(V.s>0.12){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.font='600 13px "Mona Sans",sans-serif';ctx.textAlign='center';ctx.fillStyle='#263a22';ctx.strokeStyle='rgba(250,251,244,.9)';ctx.lineWidth=4;
   COM.forEach(c=>{const x=V.tx+V.s*(c.b[0]+c.b[2])/2,y=V.ty+V.s*(c.b[1]+c.b[3])/2;if(x>0&&y>0&&x<cv.clientWidth&&y<cv.clientHeight){ctx.strokeText(c.n,x,y);ctx.fillText(c.n,x,y)}})}
- document.getElementById('mapsrc').textContent=aerien?'Photo aérienne IGN 2024':assezPres()?(photo.attente?'La photo aérienne arrive…':'Photo aérienne indisponible pour le moment, image Sentinel-2 du 10 août 2024'):'Sentinel-2, 10 août 2024. Zoomez pour la photo aérienne';
+ document.getElementById('mapsrc').textContent=aerien?(grave?'Rangs gravés depuis la photo aérienne IGN 2024':'Photo aérienne IGN 2024'):assezPres()?(photo.attente?'La photo aérienne arrive…':'Photo aérienne indisponible pour le moment'):vue==='photo'?'Zoomez pour voir la photo aérienne':'Zoomez pour voir les rangs de vigne';
+ const bv=document.getElementById('vue');bv.hidden=!aerien;bv.textContent=vue==='gravure'?'Voir la vraie photo':'Revenir à la gravure';
 }
 function legend(){
  const el=document.getElementById('mleg');let items;
  if(layer==='dev')items=DEVS.map((l,i)=>[i,`${l}, ${fr(dh[i])} ha`,DEVCOL[i]]);
- else if(layer==='enj')items=D.ENJ.map((l,i)=>[i,l,ENJCOL[i]]).concat([['v','Vignes en place','#bfc2b0']]);
- else items=[['a','Priorité, du plus clair (faible) au plus foncé (élevée)','linear-gradient(90deg,rgb(232,176,150),rgb(122,26,58))'],['v','Vignes en place','#bfc2b0']];
+ else if(layer==='enj')items=D.ENJ.map((l,i)=>[i,l,ENJCOL[i]]).concat([['v','Vignes en place','#c3cdb0']]);
+ else items=[['a','Priorité, du plus clair (faible) au plus foncé (élevée)','linear-gradient(90deg,rgb(240,214,130),rgb(110,22,46))'],['v','Vignes en place','#c3cdb0']];
  el.innerHTML=items.map(([k,l,c])=>`<button data-k="${k}" class="${hidden.has(isNaN(k)?k:+k)?'off':''}"><i style="background:${c}"></i>${l}</button>`).join('');
  el.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=isNaN(b.dataset.k)?b.dataset.k:+b.dataset.k;hidden.has(k)?hidden.delete(k):hidden.add(k);legend();redraw()});
 }
@@ -788,15 +823,15 @@ const up=e=>{pts.delete(e.pointerId);cv.classList.remove('drag');if(pts.size===0
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 cv.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.offsetX,e.offsetY,Math.exp(-e.deltaY*0.0015))},{passive:false});
 function zoomAt(x,y,f){const s=Math.max(0.005,Math.min(8,V.s*f));f=s/V.s;V.tx=x-(x-V.tx)*f;V.ty=y-(y-V.ty)*f;V.s=s;redraw()}
-document.getElementById('zin').onclick=()=>zoomAt(cv.clientWidth/2,cv.clientHeight/2,1.6);
-document.getElementById('zout').onclick=()=>zoomAt(cv.clientWidth/2,cv.clientHeight/2,1/1.6);
+document.getElementById('zin').onclick=()=>zoomAt((panneau()+cv.clientWidth)/2,cv.clientHeight/2,1.6);
+document.getElementById('zout').onclick=()=>zoomAt((panneau()+cv.clientWidth)/2,cv.clientHeight/2,1/1.6);
 document.getElementById('zfit').onclick=()=>{fit(bbox);redraw()};
 function pick(px,py){const wx=(px-V.tx)/V.s,wy=(py-V.ty)/V.s;let best=null;
  ctx.setTransform(1,0,0,1,0,0); // draw() change l’échelle du contexte : on teste en coordonnées de la carte
  for(const o of PAR){if(wx<o.b[0]||wx>o.b[2]||wy<o.b[1]||wy>o.b[3])continue;if(ctx.isPointInPath(o.p,wx,wy)){best=o;break}}
  if(!best){const tol=6/V.s;let dmin=1e9;for(const o of PAR){const cx=(o.b[0]+o.b[2])/2,cy=(o.b[1]+o.b[3])/2,d=Math.hypot(cx-wx,cy-wy);if(d<dmin&&d<tol+Math.max(o.b[2]-o.b[0],o.b[3]-o.b[1])/2){dmin=d;best=o}}}
  if(best)showFiche(best.id)}
-const PRIOLIB=[['Grande surface','#9181c0'],['Enjeu écologique','#749c57'],['Années sans gestion','#e9c47b'],['Regroupable','#e16e79']];
+const PRIOLIB=[['Grande surface','#55703a'],['Enjeu écologique','#a9c472'],['Années sans gestion','#ad7c20'],['Regroupable','#8a2a42']];
 /* déclaration PAC 2025 (pac2025.js) : part de la surface déclarée en vigne, jachère, prairie, grandes cultures, autre.
    Ignorée si elle ne correspond plus à data.js. Comptée « non déclarée » sous 50 % de la surface. */
 const P25=window.PAC2025&&window.PAC2025.tot===F.exact.tot?window.PAC2025.p:null,CL25=['vigne','jachère','prairie ou fourrage','grandes cultures','autre culture'];
@@ -807,7 +842,7 @@ const lienIGN=f=>`https://cartes.gouv.fr/explorer-les-cartes/?c=${f[15]},${f[14]
 const lienFiche=id=>location.href.split('#')[0]+'#parcelle-'+id;
 function adresse(h){try{history.replaceState(null,'','#'+h)}catch(e){}}
 function showFiche(id,zoom){const o=byId.get(id),f=D.F[id];sel=o;adresse('parcelle-'+id);
- if(zoom){const b=o.b,w=Math.max(b[2]-b[0],b[3]-b[1]);fit([b[0]-w*3,b[1]-w*3,b[2]+w*3,b[3]+w*3],20)}
+ if(zoom){const b=o.b,w=Math.max(b[2]-b[0],b[3]-b[1]);fit([b[0]-w*1.3,b[1]-w*1.3,b[2]+w*1.3,b[3]+w*1.3],20)}
  redraw();const el=document.getElementById('fiche');const arr=o.dev>=2;
  let h=`${pastille(DEVCOL[o.dev],DEVS[o.dev])}<h3>Parcelle n°${o.id}</h3><p class="small muted" style="margin:0">${esc(tx(f[10]).replace(/;/g,', '))}</p>`;
  h+=`<div class="kv"><b>Surface</b><span>${fr(o.ha,1)} ha</span><b>Vigne déclarée</b><span>jusqu’en ${o.an}</span><b>Statut détaillé</b><span>${esc(tx(f[16]))}</span>`;
@@ -834,7 +869,7 @@ function showFiche(id,zoom){const o=byId.get(id),f=D.F[id];sel=o;adresse('parcel
  h+=`<p class="small"><a href="${esc(lienIGN(f))}" target="_blank" rel="noopener">Voir l’orthophoto IGN sur cartes.gouv.fr</a></p><button class="btn" id="copier">Copier le lien de la fiche</button>`;
  el.innerHTML=h;
  document.getElementById('copier').onclick=async e=>{const b=e.currentTarget,u=lienFiche(id);try{await navigator.clipboard.writeText(u);b.textContent='Lien copié'}catch(err){prompt('Lien de la fiche',u)}}}
-function ficheVide(){document.getElementById('fiche').innerHTML=`<h3 style="margin-top:0">Cliquez sur une parcelle</h3><p class="small muted">Ou cherchez une commune, ou partez des <a href="#toplst">20 parcelles prioritaires</a>.</p><p class="small">La couleur indique ce que la parcelle est devenue. Les vignes encore en place (en violet) sont les fausses pistes que la PAC seule aurait gardées.</p>`}
+function ficheVide(){document.getElementById('fiche').innerHTML=`<p>En vert, les parcelles arrachées et déclarées autrement à la PAC. En lie-de-vin, celles que seule l’image montre. En vert très pâle, les vignes encore en place, des fausses pistes que la PAC seule aurait gardées.</p><p>Pour commencer, ouvrez <a href="#parcelle-4193">un exemple à Espiet</a> ou les <a href="#toplst">20 parcelles prioritaires</a>.</p>`}
 const comStats={};PAR.forEach(o=>{if(!o.com)return;const c=comStats[o.com]||(comStats[o.com]={n:0,ha:0,arr:0,vig:0,b:[1e9,1e9,-1e9,-1e9],enj:{},best:null});c.n++;c.ha+=o.ha;if(o.dev>=2){c.arr+=o.ha;if(o.enj>=0)c.enj[o.enj]=(c.enj[o.enj]||0)+o.ha;if(!c.best||o.pr>c.best.pr)c.best=o}else c.vig+=o.ha;c.b=[Math.min(c.b[0],o.b[0]),Math.min(c.b[1],o.b[1]),Math.max(c.b[2],o.b[2]),Math.max(c.b[3],o.b[3])]});
 document.getElementById('communes').innerHTML=Object.keys(comStats).sort((a,b)=>a.localeCompare(b,'fr')).map(n=>`<option value="${esc(n)}">`).join('');
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z]/g,'');
@@ -889,13 +924,13 @@ const ctlm={rp:'periode',ra:'angle',rc:'contraste',rb:'bruit'};
 function sync(){for(const[id,k]of Object.entries(ctlm))document.getElementById(id).value=RP[k];lab()}
 function lab(){document.getElementById('lp').textContent=fr(RP.periode,1)+' m';document.getElementById('la').textContent=RP.angle+'°';document.getElementById('lc').textContent=fr(RP.contraste,2);document.getElementById('lb').textContent=fr(RP.bruit,1);['rp','rc'].forEach(id=>document.getElementById(id).disabled=RP.type!=='vigne')}
 for(const[id,k]of Object.entries(ctlm))document.getElementById(id).addEventListener('input',e=>{RP[k]=+e.target.value;lab();clearTimeout(rtm);rtm=setTimeout(runR,60)});
-function cmap(t){const st=[[250,247,238],[240,222,214],[222,176,181],[188,112,130],[138,58,84],[84,24,48]];t=Math.max(0,Math.min(1,t))*(st.length-1);const i=Math.min(st.length-2,Math.floor(t)),f=t-i;return st[i].map((v,k)=>v+(st[i+1][k]-v)*f)}
+function cmap(t){const st=[[38,58,34],[62,88,50],[128,140,76],[232,196,110],[255,240,192]];t=Math.max(0,Math.min(1,t))*(st.length-1);const i=Math.min(st.length-2,Math.floor(t)),f=t-i;return st[i].map((v,k)=>v+(st[i+1][k]-v)*f)}
 function runR(){const img=RG.scene(RP),r=RG.score(img);lastR=r;lastImg=img;drawR();const ok=r.score>=21;document.getElementById('sval').textContent=isNaN(r.score)?'n.d.':fr(r.score,r.score<100?1:0);const vd=document.getElementById('sverd');vd.className='verdict '+(ok?'ok':'no');vd.textContent=ok?'21 ou plus, rangs détectés':'moins de 21, pas de rangs';document.getElementById('sinfo').innerHTML=ok?`Pic à <b>${fr(r.periode,2)} m</b> d’écartement.`:'Aucun motif régulier.'}
 function drawR(){const r=lastR,img=lastImg,N=RG.N;if(!r)return;const c1=document.getElementById('cimg').getContext('2d'),id=c1.createImageData(N,N),lo=[47,74,34],hi=[219,203,160];for(let i=0;i<N*N;i++){const v=img[i];id.data[4*i]=lo[0]+(hi[0]-lo[0])*v;id.data[4*i+1]=lo[1]+(hi[1]-lo[1])*v;id.data[4*i+2]=lo[2]+(hi[2]-lo[2])*v;id.data[4*i+3]=255}c1.putImageData(id,0,0);
 const c2=document.getElementById('cfft').getContext('2d'),W=256,h=N/2,Z=80,id2=c2.createImageData(W,W);let mx=-1e9;const L=new Float64Array(N*N);for(let i=0;i<N*N;i++)L[i]=Math.log10(r.P[i]+1e-9);for(let y=h-Z;y<h+Z;y++)for(let x=h-Z;x<h+Z;x++)mx=Math.max(mx,L[y*N+x]);const mn=mx-5;
 for(let py=0;py<W;py++)for(let px=0;px<W;px++){const x=Math.floor(h-Z+px*2*Z/W),y=Math.floor(h-Z+py*2*Z/W),c=cmap((L[y*N+x]-mn)/(mx-mn)),k=4*(py*W+px);id2.data[k]=c[0];id2.data[k+1]=c[1];id2.data[k+2]=c[2];id2.data[k+3]=255}c2.putImageData(id2,0,0);
-const sc=W/(2*Z),df=1/(N*RG.RES);c2.strokeStyle='rgba(51,32,42,.5)';c2.setLineDash([4,4]);c2.lineWidth=1.5;[0.25,1].forEach(f=>{c2.beginPath();c2.arc(W/2,W/2,f/df*sc,0,2*Math.PI);c2.stroke()});c2.setLineDash([]);
-if(r.score>=21){const px=(r.peak%N-(h-Z))*sc,py=(Math.floor(r.peak/N)-(h-Z))*sc;c2.strokeStyle='#4d6a2a';c2.lineWidth=2.5;c2.beginPath();c2.arc(px,py,7,0,2*Math.PI);c2.stroke()}}
+const sc=W/(2*Z),df=1/(N*RG.RES);c2.strokeStyle='rgba(255,240,192,.6)';c2.setLineDash([4,4]);c2.lineWidth=1.5;[0.25,1].forEach(f=>{c2.beginPath();c2.arc(W/2,W/2,f/df*sc,0,2*Math.PI);c2.stroke()});c2.setLineDash([]);
+if(r.score>=21){const px=(r.peak%N-(h-Z))*sc,py=(Math.floor(r.peak/N)-(h-Z))*sc;c2.strokeStyle='#fff3cf';c2.lineWidth=2.5;c2.beginPath();c2.arc(px,py,7,0,2*Math.PI);c2.stroke()}}
 sync();
 let demoDone=false;const runOnce=()=>{if(demoDone)return;demoDone=true;runR()};const demoIO=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){demoIO.disconnect();setTimeout(runOnce,50)}},{rootMargin:'300px'});demoIO.observe(document.getElementById('demo'));setTimeout(runOnce,6000);
 
@@ -907,16 +942,10 @@ initMap();
 function ouvrirLien(){const m=/^#parcelle-(\d+)$/.exec(location.hash);if(!m||!byId.has(+m[1]))return;document.getElementById('carte').scrollIntoView({behavior:'instant'});showFiche(+m[1],true)}
 window.addEventListener('hashchange',ouvrirLien);ouvrirLien();
 let cw=cv.clientWidth,ch=cv.clientHeight;
-window.addEventListener('resize',()=>{const w=cv.clientWidth,h=cv.clientHeight;V.tx+=(w-cw)/2;V.ty+=(h-ch)/2;cw=w;ch=h;resize();redraw();semer()});
+window.addEventListener('resize',()=>{const w=cv.clientWidth,h=cv.clientHeight;V.tx+=(w-cw)/2;V.ty+=(h-ch)/2;cw=w;ch=h;resize();redraw()});
 /* le fond de carte ne se charge qu’à l’approche de la carte */
 const fio=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){fio.disconnect();fonds.forEach(f=>{f.img.onload=redraw;f.img.src=f.u})}},{rootMargin:'900px'});fio.observe(cv);
 
-/* ---------- accueil : un grain de raisin par parcelle arrachée, posée à sa vraie place sur la scène ---------- */
-function semer(){const c=document.getElementById('points'),w=c.clientWidth,h=c.clientHeight,d=Math.min(2,window.devicePixelRatio||1);if(!w)return;c.width=w*d;c.height=h*d;const g=c.getContext('2d'),k=w*d/105000*M.res; // la scène couvre 105 km de large
- const ox=(M.x0-372000)/M.res,oy=(6446000-M.y0)/M.res;
- for(const o of PAR){if(o.dev<2)continue;const x=(ox+(o.b[0]+o.b[2])/2)*k,y=(oy+(o.b[1]+o.b[3])/2)*k,r=Math.max(1.1*d,Math.sqrt(o.ha*1e4/Math.PI)/M.res*k*1.5);
-  g.fillStyle='rgba(125,36,66,.82)';g.beginPath();g.arc(x,y,r,0,7);g.fill()}}
-semer();
 document.getElementById('hform').onsubmit=e=>{e.preventDefault();const q=document.getElementById('q');q.value=document.getElementById('hq').value;document.getElementById('carte').scrollIntoView();q.dispatchEvent(new Event('change'))};
 </script>
 </body>
