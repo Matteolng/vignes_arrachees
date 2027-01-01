@@ -343,7 +343,7 @@ footer{padding:34px 0 60px;color:var(--muted);font-size:13.5px;border-top:1px so
       <table class="dtab">
         <thead><tr><th>Donnée</th><th>Producteur</th><th>Résolution, dates</th><th>Rôle dans l'outil</th></tr></thead>
         <tbody>
-          <tr><td>Registre parcellaire graphique (RPG)</td><td>IGN, ASP</td><td>Parcelles déclarées, 2018 à 2024</td><td>Repérer les parcelles déclarées en vigne puis plus en vigne&nbsp;; lire ce qui est déclaré à la place.</td></tr>
+          <tr><td>Registre parcellaire graphique (RPG)</td><td>IGN, ASP</td><td>Parcelles déclarées, 2018 à 2024, puis 2025</td><td>Repérer les parcelles déclarées en vigne puis plus en vigne&nbsp;; lire ce qui est déclaré à la place. La déclaration 2025 est affichée dans chaque fiche, sans modifier le classement.</td></tr>
           <tr><td>Sentinel-2 L2A</td><td>Copernicus, via Microsoft Planetary Computer</td><td>10&nbsp;m, 10 bandes, 2023 à 2025&nbsp;; scènes à moins de 70&nbsp;% de nuages&nbsp;; environ <span id="obs"></span> observations sans nuage par pixel</td><td>Carte d'occupation du sol, fauches, sol nu, évolution du NDVI.</td></tr>
           <tr><td>BD ORTHO</td><td>IGN</td><td>20&nbsp;cm (lue à 25&nbsp;cm par pixel), prise de vue du 11 mai 2024</td><td>Voir les rangs de vigne.</td></tr>
           <tr><td>BD TOPO, BD Forêt, OCS GE</td><td>IGN</td><td>Vecteur</td><td>Exemples d'apprentissage du modèle (forêt, eau, bâti, cultures), distance à la forêt.</td></tr>
@@ -662,6 +662,7 @@ fp.exporter_site()                 <span class="c"># données de ce site</span><
 <footer><div class="wrap">Site construit à partir des sorties réelles du pipeline (exécution du 12 octobre 2026). Les démos interactives utilisent des images simulées, signalées comme telles. Imagerie&nbsp;: IGN, Copernicus.</div></footer>
 
 <script src="data.js"></script>
+<script src="pac2025.js"></script>
 <script>
 const D=window.DATA, M=D.meta, F=D.fun, T=D.T;
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -877,6 +878,12 @@ function pick(px,py){const wx=(px-V.tx)/V.s,wy=(py-V.ty)/V.s;let best=null;
  if(!best){const tol=6/V.s;let dmin=1e9;for(const o of PAR){const cx=(o.b[0]+o.b[2])/2,cy=(o.b[1]+o.b[3])/2,d=Math.hypot(cx-wx,cy-wy);if(d<dmin&&d<tol+Math.max(o.b[2]-o.b[0],o.b[3]-o.b[1])/2){dmin=d;best=o}}}
  if(best)showFiche(best.id)}
 const PRIOLIB=[['Grande surface','#5550c0'],['Enjeu écologique','#1d9873'],['Années sans gestion','#b8761a'],['Regroupable','#d6527a']];
+/* déclaration PAC 2025 (pac2025.js) : part de la surface déclarée en vigne, jachère, prairie, grandes cultures, autre.
+   Ignorée si elle ne correspond plus à data.js. Comptée « non déclarée » sous 50 % de la surface. */
+const P25=window.PAC2025&&window.PAC2025.tot===F.exact.tot?window.PAC2025.p:null,CL25=['vigne','jachère','prairie ou fourrage','grandes cultures','autre culture'];
+function pac25(id){if(!P25)return null;const v=P25[id]||[0,0,0,0,0],decl=v.reduce((a,b)=>a+b,0)>=50;
+ const detail=v.map((x,i)=>[x,CL25[i]]).filter(([x])=>x>=10).sort((a,b)=>b[0]-a[0]).map(([x,l],i)=>`${l} sur ${x} %${i?'':' de la surface'}`).join(', ');
+ return {cl:decl?CL25[v.indexOf(Math.max(...v))]:'non déclarée',txt:decl?detail:'non déclarée'+(detail?` en majorité (${detail})`:'')}}
 const lienIGN=f=>`https://cartes.gouv.fr/explorer-les-cartes/?c=${f[15]},${f[14]}&z=17&l=ORTHOIMAGERY.ORTHOPHOTOS%24GEOPORTAIL%3AOGC%3AWMTS%281%3B1%3B1%3B0%29&permalink=yes`;
 const lienFiche=id=>location.href.split('#')[0]+'#parcelle-'+id;
 function adresse(h){try{history.replaceState(null,'','#'+h)}catch(e){}}
@@ -885,13 +892,16 @@ function showFiche(id,zoom){const o=byId.get(id),f=D.F[id];sel=o;adresse('parcel
  redraw();const el=document.getElementById('fiche');const arr=o.dev>=2;
  let h=`<span class="pill" style="background:${DEVCOL[o.dev]};color:#fff">${DEVS[o.dev]}</span><h3 style="margin-top:10px">Parcelle n°${o.id}</h3><p class="small muted" style="margin:0">${esc(tx(f[10]).replace(/;/g,', '))}</p>`;
  h+=`<div class="kv"><b>Surface</b><span>${fr(o.ha,1)} ha</span><b>Vigne déclarée</b><span>jusqu'en ${o.an}</span><b>Statut détaillé</b><span>${esc(tx(f[16]))}</span>`;
+ const q=pac25(id);if(q)h+=`<b>PAC 2025</b><span>${q.txt}</span>`;
  if(o.rv)h+=`<b>Rangs en mai 2024</b><span>${o.rv==='oui'?'oui, vigne vue sur l\'orthophoto':o.rv==='non'?'non':esc(o.rv)}${o.resc?' (repassée en vigne grâce aux rangs)':''}</span>`;
  if(f[5]>=0)h+=`<b>Zone PLU</b><span>${esc(tx(f[5]))}</span>`;
  if(f[6]!=null)h+=`<b>Pente</b><span>${fr(f[6],1)} %</span>`;
  if(f[7]!=null)h+=`<b>Sans gestion</b><span>${fr(f[7],1)} an(s)</span>`;
  if(f[12]!=null)h+=`<b>Cours d'eau</b><span>à ${fr(f[12])} m</span>`;
  h+=`</div>`;
- if(!arr){h+=`<div class="callout" style="margin:8px 0"><p class="small">En vigne en mai 2024&nbsp;: une des fausses pistes que l'outil écarte. Elle a pu être arrachée depuis, à vérifier sur une image récente.</p></div>`}
+ const alerte=(t,c='')=>`<div class="callout ${c}" style="margin:8px 0"><p class="small">${t}</p></div>`,muet=!q||q.cl==='non déclarée';
+ if(arr&&q&&q.cl==='vigne')h+=alerte('De nouveau déclarée en vigne en 2025&nbsp;: replantée, ou classée arrachée à tort. À vérifier avant tout projet.','amber');
+ if(!arr)h+=muet?alerte("En vigne en mai 2024&nbsp;: une des fausses pistes que l'outil écarte. Elle a pu être arrachée depuis, à vérifier sur une image récente."):q.cl==='vigne'?alerte("En vigne en mai 2024 et de nouveau déclarée en vigne en 2025&nbsp;: une des fausses pistes que l'outil écarte."):alerte(`En vigne en mai 2024 selon l'outil, mais déclarée autrement en 2025 (${q.cl})&nbsp;: arrachée depuis, ou erreur de l'outil. À vérifier sur une image récente.`,'amber');
  else{
   h+=`<p class="small" style="margin:10px 0 4px"><b>Enjeu principal&nbsp;:</b> ${o.enj>=0?D.ENJ[o.enj]:'non calculé'} · indice écologique ${o.ie>=0?o.ie+'/100':'n.d.'}</p>`;
   if(f[3]>=0)h+=`<p class="small muted" style="margin:0 0 8px">${esc(tx(f[3]))}</p>`;
@@ -920,7 +930,7 @@ document.querySelectorAll('#toplst button').forEach(b=>b.onclick=()=>{document.g
 function tableauCSV(){
  const num=x=>x==null?'':String(x).replace('.',','),cle=l=>l.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z]+/g,'_');
  const siArr=g=>(o,f)=>o.dev>=2?g(o,f):''; // comme dans la fiche : ni enjeu ni projet pour une vigne en place
- const cols=[['parcelle',o=>o.id],['commune',(o,f)=>tx(f[10])],['surface_ha',o=>num(o.ha)],['derniere_vigne_declaree',o=>o.an],['devenir',o=>DEVS[o.dev]],['statut_detaille',(o,f)=>tx(f[16])],['rangs_mai_2024',o=>o.rv],
+ const cols=[['parcelle',o=>o.id],['commune',(o,f)=>tx(f[10])],['surface_ha',o=>num(o.ha)],['derniere_vigne_declaree',o=>o.an],['devenir',o=>DEVS[o.dev]],['statut_detaille',(o,f)=>tx(f[16])],['pac_2025',o=>pac25(o.id)?.cl??''],['pac_2025_detail',o=>pac25(o.id)?.txt??''],['rangs_mai_2024',o=>o.rv],
   ['priorite_sur_100',siArr(o=>o.pr>=0?o.pr:'')],['rang_priorite',siArr(o=>o.rk>0?o.rk:'')],...PRIOLIB.map(([l],i)=>['points_'+cle(l),siArr((o,f)=>f[8]?num(f[8][i]):'')]),
   ['enjeu_principal',siArr(o=>o.enj>=0?D.ENJ[o.enj]:'')],['indice_ecologique',siArr(o=>o.ie>=0?o.ie:'')],['raisons_enjeu',siArr((o,f)=>tx(f[3]))],
   ...D.FAM.flatMap((k,i)=>[['projet_'+k,siArr((o,f)=>f[0][i]>=0?D.NIV[f[0][i]]:'')],['raisons_'+k,siArr((o,f)=>tx(f[1][i]))]]),

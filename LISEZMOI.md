@@ -8,6 +8,7 @@ Site du projet de Matteo Lannelongue : que deviennent les vignes arrachées, et 
 |---|---|
 | `index.html` | La page |
 | `data.js` | Les données des 8 501 parcelles (export du pipeline du 12 octobre 2026) |
+| `pac2025.js` | La déclaration PAC 2025 de chaque parcelle (RPG 2025 de l’IGN, croisé par surface). À recalculer si `data.js` change : sinon la page l’ignore |
 | `img/` | Les figures |
 | `img/partage.jpg` | L’image affichée quand on partage le lien du site (1200 × 630) |
 | `videos/vignes_arrachees.mp4` | La vidéo explicative (5 min, 13 Mo) |
