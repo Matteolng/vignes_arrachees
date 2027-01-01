@@ -23,26 +23,30 @@
 <style>
 /* Plan de vigne : photo aérienne en couverture, puis des rangs gravés en vert sur fond pâle.
    Vert plein = arrachée et déclarée à la PAC, lie-de-vin = arrachée et vue par l'image seule.
-   .alt porte les sections vert pâle, .nuit la section vert profond. */
+   Une photo de vignes reste fixe derrière la page. Les sections (--voile) et les encarts (--card, --bg2, --champ) sont des voiles transparents.
+   .alt laisse passer plus de photo, .nuit et le pied de page ont leur propre photo, sombre et dorée. */
 :root{
-  --bg:#f8faf2; --bg2:#ecf0e2; --card:#eff3e6; --champ:#fdfef9; --ink:#263a22; --muted:#566450; --line:#cfd8bd;
-  --vine:#7a2338; --leaf:#4f6a34; --leaf-soft:#dfe8cc; --amber:#6b4d0a; --amber-soft:#f5ebc8; --sauge:#a7b78f;
+  --bg:#f8faf2; --voile:rgba(251,252,246,.76); --bg2:rgba(92,122,66,.15); --card:rgba(255,255,252,.6); --arete:rgba(255,255,255,.85); --champ:rgba(255,255,255,.72); --ink:#22351f; --muted:#4b5946; --line:rgba(38,58,34,.19);
+  --vine:#7a2338; --leaf:#4f6a34; --leaf-soft:rgba(128,164,82,.24); --amber:#5f4408; --amber-soft:rgba(238,200,110,.3); --sauge:rgba(96,122,68,.38); --chaud:#4f6a34; --fond:url(img/vignes_clair.webp);
   --garde:'Cormorant Garamond','Ysabeau',serif; --titre:'Ysabeau','Mona Sans',system-ui,sans-serif; --sans:'Mona Sans',system-ui,-apple-system,'Segoe UI',sans-serif; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --pad:clamp(20px,4vw,56px); --bord:max(var(--pad),calc(50vw - 680px + var(--pad))); --vide:clamp(72px,8.4vw,128px); --rond:18px; color-scheme:light;
 }
-.alt{--bg:#ecf0e2; --bg2:#e0e8d0; --card:#fafbf4; --line:#c5d0b3}
+.alt{--voile:rgba(246,248,238,.52); --card:rgba(255,255,252,.66); --champ:rgba(255,255,255,.78)}
 .nuit,:root[data-theme="dark"]{
-  --bg:#263a22; --bg2:#33492c; --card:#2f4529; --champ:#2b4026; --ink:#f4f7ea; --muted:#cbd8b8; --line:#49633f;
-  --vine:#e9c47b; --leaf:#c4dba0; --leaf-soft:#3d5733; --amber:#f2d48f; --amber-soft:#4f4a25; --sauge:#8ea577;
+  --bg:#22351f; --voile:rgba(26,42,28,.8); --bg2:rgba(214,230,180,.13); --card:rgba(206,224,172,.1); --arete:rgba(233,240,214,.14); --champ:rgba(18,32,20,.45); --ink:#f4f7ea; --muted:#d0dcbe; --line:rgba(220,234,196,.22);
+  --vine:#e9c47b; --leaf:#c4dba0; --leaf-soft:rgba(196,219,160,.17); --amber:#f2d48f; --amber-soft:rgba(233,196,123,.18); --sauge:rgba(196,219,160,.42); --chaud:#6f8f4c; --fond:url(img/vignes_sombre.webp);
 }
-:root[data-theme="dark"]{--bg:#2b4026; --card:#344c2d; color-scheme:dark}
-:root[data-theme="dark"] .alt{--bg:#263a22; --bg2:#33492c; --card:#2f4529; --line:#49633f}
-:root[data-theme="dark"] .nuit{--bg:#203120}
+:root[data-theme="dark"]{--voile:rgba(24,39,26,.88); color-scheme:dark}
+:root[data-theme="dark"] .alt{--voile:rgba(24,39,26,.74); --card:rgba(206,224,172,.1); --champ:rgba(18,32,20,.45)}
 
 *{box-sizing:border-box;font-variant-numeric:lining-nums!important} /* chiffres alignés partout : le raccourci font: les remettrait en elzéviriens */
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:57px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);font-variant-numeric:lining-nums;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{background:var(--bg)}
+body::before,.nuit::before,footer::before{content:"";position:fixed;z-index:-1;left:0;top:0;width:100%;height:100lvh;background:var(--fond) center/cover}
+.nuit::before,footer::before{background:linear-gradient(97deg,rgba(28,46,30,.84),rgba(28,46,30,.56)),var(--fond) center/cover}
+.nuit,footer{position:relative;clip-path:inset(0)} /* la photo fixe est découpée par la section */
+body{margin:0;color:var(--ink);font:400 17px/1.6 var(--sans);font-variant-numeric:lining-nums;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:var(--vine);text-underline-offset:.18em}
 .wrap{max-width:1360px;margin:0 auto;padding:0 var(--pad)}
 h1,h2,h3,h4{margin:0;text-wrap:balance}
@@ -59,14 +63,14 @@ code,.code{font-family:var(--mono);font-size:.88em}
 :focus-visible{outline:2px solid var(--leaf);outline-offset:3px}
 
 /* barre du haut : posée sur la photo tant qu'on est en haut de la page */
-nav.top{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);transition:background .25s,border-color .25s}
+nav.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);transition:background .25s,border-color .25s}
 nav.top .wrap{display:flex;align-items:center;gap:28px;height:56px}
 .brand{display:flex;align-items:center;gap:11px;color:var(--ink);text-decoration:none;white-space:nowrap;font:600 23px/1 var(--garde)}
 .links{display:flex;gap:24px;overflow-x:auto;scrollbar-width:none;flex:1;justify-content:flex-end} .links::-webkit-scrollbar{display:none}
 .links a{font-size:15px;color:var(--muted);text-decoration:none;white-space:nowrap;padding:16px 0 14px;border-bottom:2px solid transparent}
 .links a:hover{color:var(--ink)} .links a.on{color:var(--ink);border-color:var(--vine)}
 .themebtn{border:0;background:none;color:var(--muted);width:32px;height:32px;cursor:pointer;flex:none;display:grid;place-items:center;border-radius:6px} .themebtn:hover{color:var(--ink)}
-.enhaut nav.top{--ink:#f3eedc;--muted:rgba(243,238,220,.9);--vine:#e9d9a6;--leaf:#b9cf8c;background:transparent;border-color:transparent}
+.enhaut nav.top{--ink:#f3eedc;--muted:rgba(243,238,220,.9);--vine:#e9d9a6;--leaf:#b9cf8c;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;border-color:transparent}
 
 /* page de garde : la parcelle 5398 à Capian, photo IGN assombrie et dorée */
 .hero{--h:max(640px,100svh);position:relative;min-height:var(--h);margin-top:-57px;padding-top:57px;display:flex;flex-direction:column;overflow:hidden;color:#f3eedc;background:#1c2c20}
@@ -88,15 +92,16 @@ nav.top .wrap{display:flex;align-items:center;gap:28px;height:56px}
 .chiffres b{display:block;font:500 clamp(46px,5.1vw,76px)/.9 var(--garde)} .chiffres b span{font-size:.4em;margin-left:.28em} .chiffres a>span{display:block;max-width:25em;margin-top:13px;font-size:16px;line-height:1.5;color:rgba(243,238,220,.92)}
 
 /* sections */
-section{padding:var(--vide) 0;background:var(--bg);color:var(--ink)}
+section{padding:var(--vide) 0;background:var(--voile);color:var(--ink)}
 .tete{max-width:920px;margin-bottom:clamp(32px,4.4vw,60px)} .tete p{max-width:42em;margin:20px 0 0;font-size:18px;color:var(--muted)}
 .sub{margin-top:clamp(56px,7vw,104px)} .wrap>.sub:first-child{margin-top:0} .intro{max-width:44em;color:var(--muted);margin-bottom:24px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,2.4vw,36px)} .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,2.4vw,36px)}
 .grid2>*,.grid3>*{min-width:0} .haut-20{margin-top:clamp(20px,2.4vw,36px)}
-.card{background:var(--card);border-radius:var(--rond);padding:clamp(18px,1.9vw,28px);min-width:0} .card p:last-child,.callout p:last-child{margin-bottom:0}
+.card,.pipe button{background:var(--card);box-shadow:inset 0 0 0 1px var(--arete),0 18px 40px -28px rgba(20,34,20,.35)}
+.card{border-radius:var(--rond);padding:clamp(18px,1.9vw,28px);min-width:0} .card p:last-child,.callout p:last-child{margin-bottom:0}
 .callout{background:var(--leaf-soft);padding:14px 18px;border-radius:10px;margin:16px 0} .callout.amber{background:var(--amber-soft)}
 .pill{display:inline-block;font:600 13px/1 var(--sans);padding:7px 12px;border-radius:14px} .pill i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:-1px}
-figure{margin:0} figure img{width:100%;height:auto;display:block} figcaption{font-size:14px;line-height:1.5;color:var(--muted);margin-top:10px;max-width:70em} figure.planche{background:#fdfef9;color:#263a22;border-radius:var(--rond);padding:18px} figure.planche figcaption{color:#566450}
+figure{margin:0} figure img{width:100%;height:auto;display:block} figcaption{font-size:14px;line-height:1.5;color:var(--muted);margin-top:10px;max-width:70em} figure.planche{background:var(--card);box-shadow:inset 0 0 0 1px var(--arete);border-radius:var(--rond);padding:18px} figure.planche img{mix-blend-mode:multiply} :root[data-theme="dark"] figure.planche img{mix-blend-mode:normal;border-radius:10px}
 img.px{image-rendering:pixelated}
 button{font:inherit}
 .btn{border:1px solid var(--line);background:var(--champ);color:var(--ink);padding:9px 17px;border-radius:22px;cursor:pointer;font-size:15px;font-weight:500}
@@ -120,15 +125,14 @@ details.plus>.dedans{padding:6px 0 36px}
 .mapwrap{position:relative;height:clamp(640px,calc(100svh - 57px),960px);overflow:hidden}
 .mapbox{position:absolute;inset:0;background:#e6ecd9;overflow:hidden;touch-action:none}
 #map{width:100%;height:100%;display:block;cursor:grab} #map.drag{cursor:grabbing}
-.volet{position:absolute;left:0;top:0;bottom:0;width:calc(var(--bord) + 404px);padding:clamp(22px,4.4vh,46px) 0 0 var(--bord);display:flex;flex-direction:column;background:var(--bg)}
-.volet::after{content:"";position:absolute;left:100%;top:0;bottom:0;width:120px;background:linear-gradient(90deg,var(--bg),color-mix(in srgb,var(--bg) 0%,transparent));pointer-events:none}
+.volet{position:absolute;left:0;top:0;bottom:0;width:calc(var(--bord) + 430px);padding:clamp(22px,4.4vh,46px) 26px 0 var(--bord);display:flex;flex-direction:column;background:linear-gradient(var(--voile),var(--voile)),var(--fond) 30% 50%/cover;border-right:1px solid var(--arete)}
 .volet h2{font-size:clamp(38px,3.9vw,58px)} .volet .tete{margin-bottom:20px} .volet .tete p{margin-top:12px;font-size:17px;color:var(--ink)}
 .maptools{display:grid;gap:10px}
 .maptools input[type=search]{width:100%;height:50px;padding:0 22px;border-radius:25px;border:1px solid var(--line);background:var(--champ);color:var(--ink);font:inherit;font-size:16px}
 .segment{display:flex;gap:4px;padding:3px;background:var(--bg2);border-radius:22px} .segment .btn{flex:1;border:0;height:38px;padding:0 8px;background:transparent} .segment .btn.on{background:var(--vine);color:var(--bg)}
-.mapctl{position:absolute;right:18px;top:18px;display:flex;flex-direction:column;border-radius:12px;overflow:hidden;background:#fafbf4;color:#263a22} .mapctl button{width:42px;height:42px;border:0;background:none;color:inherit;cursor:pointer;display:grid;place-items:center} .mapctl button:hover{background:#e0e8d0} .mapctl button+button{border-top:1px solid #cfd8bd}
-.maphint{position:absolute;right:74px;top:18px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:14px;line-height:1.4;color:#263a22;background:rgba(250,251,244,.94);padding:9px 16px;border-radius:20px;max-width:min(520px,calc(100% - var(--bord) - 540px))} .maphint button{border:0;padding:0;background:none;color:#7a2338;font-weight:600;text-decoration:underline;text-underline-offset:.18em;cursor:pointer}
-.maplegend{position:absolute;right:18px;bottom:18px;max-width:min(760px,calc(100% - var(--bord) - 470px));display:flex;flex-wrap:wrap;gap:2px 20px;padding:10px 20px;border-radius:20px;background:rgba(250,251,244,.95);color:#263a22} .maplegend button{display:flex;align-items:center;gap:8px;font-size:14px;padding:4px 0;border:0;background:none;color:inherit;cursor:pointer;text-align:left} .maplegend button i{width:13px;height:13px;border-radius:3px;display:inline-block;flex:none} .maplegend button.off{opacity:.4;text-decoration:line-through}
+.mapctl{position:absolute;right:18px;top:18px;display:flex;flex-direction:column;border-radius:12px;overflow:hidden;background:rgba(250,251,244,.91);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#263a22} .mapctl button{width:42px;height:42px;border:0;background:none;color:inherit;cursor:pointer;display:grid;place-items:center} .mapctl button:hover{background:#fff} .mapctl button+button{border-top:1px solid rgba(38,58,34,.16)}
+.maphint{position:absolute;right:74px;top:18px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:14px;line-height:1.4;color:#263a22;background:rgba(250,251,244,.91);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding:9px 16px;border-radius:20px;max-width:min(520px,calc(100% - var(--bord) - 566px))} .maphint button{border:0;padding:0;background:none;color:#7a2338;font-weight:600;text-decoration:underline;text-underline-offset:.18em;cursor:pointer}
+.maplegend{position:absolute;right:18px;bottom:18px;max-width:min(760px,calc(100% - var(--bord) - 496px));display:flex;flex-wrap:wrap;gap:2px 20px;padding:10px 20px;border-radius:20px;background:rgba(250,251,244,.91);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#263a22} .maplegend button{display:flex;align-items:center;gap:8px;font-size:14px;padding:4px 0;border:0;background:none;color:inherit;cursor:pointer;text-align:left} .maplegend button i{width:13px;height:13px;border-radius:3px;display:inline-block;flex:none} .maplegend button.off{opacity:.4;text-decoration:line-through}
 .fiche{flex:1;min-height:0;overflow:auto;margin-top:18px;padding:18px 14px 24px 0;border-top:1px solid var(--line);scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 .pied{padding:12px 0 16px;border-top:1px solid var(--line)}
 .fiche h3{margin:12px 0 2px;font-size:30px}
@@ -143,17 +147,17 @@ details.plus>.dedans{padding:6px 0 36px}
 .echelles{display:grid;grid-template-columns:minmax(130px,190px) repeat(3,1fr);gap:clamp(10px,1.2vw,18px)} .echelles .th h3{margin-bottom:6px} .echelles .th p{font-size:15px;line-height:1.5;color:var(--muted);margin:0 0 8px} .echelles img{border-radius:var(--rond);width:100%;aspect-ratio:1;display:block;height:auto} .echelles .lig{align-self:end;font-size:15px;line-height:1.45} .echelles .lig b{display:block;font:600 23px/1.15 var(--titre);margin-bottom:6px}
 
 /* étapes */
-.pipe{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:8px} .pipe button{border:0;background:var(--card);border-radius:12px;padding:14px 16px;cursor:pointer;text-align:left;color:var(--ink);min-height:86px;display:flex;flex-direction:column;justify-content:space-between} .pipe button:hover{background:var(--bg2)} .pipe .n{font-size:13px;color:var(--muted)} .pipe .t{font:600 19px/1.15 var(--titre)} .pipe button.on{background:var(--vine);color:var(--bg)} .pipe button.on .n{color:inherit}
+.pipe{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:8px} .pipe button{border:0;border-radius:12px;padding:14px 16px;cursor:pointer;text-align:left;color:var(--ink);min-height:86px;display:flex;flex-direction:column;justify-content:space-between} .pipe button:hover{background:var(--bg2)} .pipe .n{font-size:13px;color:var(--muted)} .pipe .t{font:600 19px/1.15 var(--titre)} .pipe button.on{background:var(--vine);color:var(--bg)} .pipe button.on .n{color:inherit}
 .stepbox{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(24px,3.4vw,60px)} .stepbox h3{font-size:30px} .stepbox ul{padding-left:18px;margin:8px 0} .stepbox li{margin-bottom:6px}
 .io{display:grid;gap:22px;align-content:start;font-size:15.5px;line-height:1.5} .io b{display:block;color:var(--leaf);font-weight:600;margin-bottom:3px}
 .rules{display:grid;gap:8px;counter-reset:r;margin:10px 0;padding:0!important;list-style:none} .rules li{counter-increment:r;display:grid;grid-template-columns:22px 1fr;gap:8px} .rules li::before{content:counter(r) ".";color:var(--leaf);font-weight:600}
 .demo{display:grid;grid-template-columns:1fr 1fr 290px;gap:clamp(14px,1.8vw,28px);align-items:start} .demo>*{min-width:0} .demo canvas{width:100%;aspect-ratio:1;display:block;border-radius:var(--rond);background:var(--card)}
 .score{font:600 66px/1 var(--titre);letter-spacing:-.02em}
-.verdict{display:inline-block;margin-top:10px;font-weight:600;font-size:15px;padding:7px 14px;border-radius:16px} .verdict.ok{background:var(--leaf-soft);color:var(--leaf)} .verdict.no{background:var(--amber-soft);color:var(--amber)}
+.verdict{display:inline-block;margin-top:10px;font-weight:600;font-size:15px;padding:7px 14px;border-radius:16px} .verdict.ok{background:var(--leaf-soft);color:var(--ink)} .verdict.no{background:var(--amber-soft);color:var(--amber)}
 
 /* graphiques */
 .fun{display:grid;gap:28px} .frow .fh{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;margin-bottom:10px} .frow .fk{font-size:15px;color:var(--muted)} .frow .fq{font:600 22px/1.2 var(--titre)}
-.fbar{display:flex;gap:3px;height:60px;border-radius:10px;overflow:hidden} .fbar>div{color:#fff;display:flex;flex-direction:column;justify-content:center;padding:0 12px;overflow:hidden;min-width:0;white-space:nowrap} .fbar>div b{font-size:18px;line-height:1.15} .fbar>div span{font-size:13px} .fbar>div.ghost{opacity:.16} .fbar>div.hid b,.fbar>div.hid span{visibility:hidden}
+.fbar{display:flex;gap:3px;height:60px;border-radius:10px;overflow:hidden} .fbar>div{color:#fff;display:flex;flex-direction:column;justify-content:center;padding:0 12px;overflow:hidden;min-width:0;white-space:nowrap} .fbar>div b{font-size:18px;line-height:1.15} .fbar>div span{font-size:13px} .fbar>div{background-image:repeating-linear-gradient(104deg,rgba(255,255,255,.07) 0 1.5px,transparent 1.5px 8px)!important} .fbar>div.ghost{opacity:.16} .fbar>div.hid b,.fbar>div.hid span{visibility:hidden}
 .fleg,.legend{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px;font-size:14px;color:var(--muted)} .fleg i,.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:7px;vertical-align:-1px}
 .fres{display:flex;gap:2px} .fres>div{border-top:5px solid;padding-top:12px;min-width:0} .fres b{display:block;font:600 clamp(22px,2.7vw,38px)/1.1 var(--titre);letter-spacing:-.014em} .fres span{font-size:15px;color:var(--muted)}
 .bars .b{display:grid;grid-template-columns:200px 1fr 82px;gap:14px;align-items:center;margin:11px 0;font-size:15px;line-height:1.3} .bars .t{display:flex;gap:2px;height:18px} .bars .t i{display:block;height:100%} .bars .t i:last-child{border-radius:0 3px 3px 0} .bars .b>span:last-child{text-align:right}
@@ -167,7 +171,7 @@ details.plus>.dedans{padding:6px 0 36px}
 .toplist{display:grid;max-height:690px;overflow:auto;margin-right:-10px;padding-right:10px} .toplist button{display:grid;grid-template-columns:34px 1fr 62px;gap:12px;align-items:baseline;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);padding:10px 4px;cursor:pointer;font-size:15px;line-height:1.4} .toplist button:hover{background:var(--bg2)} .toplist .rk{font-weight:600;color:var(--vine)}
 .ddtm{display:flex;gap:3px;height:44px;margin:20px 0 10px;border-radius:10px;overflow:hidden} .ddtm i{display:block;min-width:2px}
 .tablewrap{overflow-x:auto} table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5} th,td{padding:12px 18px 12px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top} th{font-weight:600;color:var(--muted);font-size:14px} td.num,th.num{text-align:right;white-space:nowrap} td i.c{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:9px} .dtab td:first-child{font-weight:600;min-width:170px}
-.mat{display:grid;grid-template-columns:auto 1fr 1fr;gap:4px;font-size:14px;margin:10px 0} .mat div{padding:14px 8px;text-align:center} .mat .h{color:var(--muted);padding:5px 8px 5px 0;align-self:center} .mat .c{font:600 36px/1 var(--titre);border-radius:8px} .mat .juste{background:var(--leaf);color:var(--card)} .mat .faux{background:var(--bg2)}
+.mat{display:grid;grid-template-columns:auto 1fr 1fr;gap:4px;font-size:14px;margin:10px 0} .mat div{padding:14px 8px;text-align:center} .mat .h{color:var(--muted);padding:5px 8px 5px 0;align-self:center} .mat .c{font:600 36px/1 var(--titre);border-radius:8px} .mat .juste{background:var(--leaf);color:var(--bg)} .mat .faux{background:var(--bg2)}
 ul.lim{padding-left:18px;margin-bottom:0} ul.lim:not(.haut-20){margin-top:0} ul.lim li{margin-bottom:12px}
 
 /* usages, vidéo, code */
@@ -179,7 +183,8 @@ ul.lim{padding-left:18px;margin-bottom:0} ul.lim:not(.haut-20){margin-top:0} ul.
 pre{background:var(--bg2);color:var(--ink);border-radius:10px;padding:18px;overflow-x:auto;font:13px/1.6 var(--mono);margin:0} pre .c{color:var(--muted)} pre .k{color:var(--vine)}
 .skills{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:15px}
 ol.sources{padding-left:20px;font-size:15px;max-width:60em} ol.sources li{margin-bottom:10px}
-footer{padding:52px 0 72px;font-size:14.5px;background:#263a22;color:#cbd8b8} footer p{max-width:60em;margin:0 0 8px} footer b{color:#f4f7ea;font:600 24px/1.3 var(--titre)}
+footer{--fond:url(img/vignes_sombre.webp);padding:64px 0 84px;font-size:14.5px;color:#d0dcbe}
+option{background:#fdfef9;color:#22351f} footer p{max-width:60em;margin:0 0 8px} footer b{color:#f4f7ea;font:600 24px/1.3 var(--titre)}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} nav.top{transition:none}}
 @media (max-width:1100px){.usages{grid-template-columns:1fr 1fr} .demo{grid-template-columns:1fr 1fr} .demo .ctrl{grid-column:1/-1}}
@@ -561,7 +566,7 @@ fp.exporter_site()                 <span class="c"># données de ce site</span><
   </div>
 </section>
 
-<footer><div class="wrap"><p><b>Matteo Lannelongue</b>, ingénieur agronome (ENSAT, Master SIGMA).</p><p>Chiffres issus de l’exécution du pipeline du 12 octobre 2026. La démonstration de détection des rangs utilise des images simulées. Imagerie IGN et Copernicus Sentinel-2 (données modifiées). La photo d’accueil est une photo aérienne IGN de 2024 aux couleurs retouchées.</p></div></footer>
+<footer><div class="wrap"><p><b>Matteo Lannelongue</b>, ingénieur agronome (ENSAT, Master SIGMA).</p><p>Chiffres issus de l’exécution du pipeline du 12 octobre 2026. La démonstration de détection des rangs utilise des images simulées. Imagerie IGN et Copernicus Sentinel-2 (données modifiées). La photo d’accueil et celles des fonds sont des photos aériennes IGN de 2024 aux couleurs retouchées.</p></div></footer>
 
 <script src="data.js"></script>
 <script src="pac2025.js"></script>
@@ -615,14 +620,14 @@ document.getElementById('obs').textContent=fr(M.obs_s2);
 /* ---------- entonnoir ---------- */
 const EX=(()=>{const e={tot:0,decl:0,nd:0,s2v:0,resc:0,arrnd:0};D.P.forEach(r=>{const dev=r[1],ha=r[3],resc=r[11];e.tot+=ha;if(dev>=2&&dev<=5)e.decl+=ha;else{e.nd+=ha;if(dev>=6)e.arrnd+=ha;else if(resc)e.resc+=ha;else e.s2v+=ha}});e.s2n=e.resc+e.arrnd;return e})();
 function funnel(){
- const C={vine:'#3d5236',taupe:'#6f694c',leaf:'#55703a',vio:'#c3cdb0',vio2:'#a7b78f',ora:'#e3c56d',red:'#8a2a42'},clair=new Set([C.vio,C.vio2,C.ora]);
+ const C={vine:'#3d5236',taupe:'#655e42',leaf:'#55703a',vio:'#c3cdb0',vio2:'#a7b78f',ora:'#e3c56d',red:'#8a2a42'},clair=new Set([C.vio,C.vio2,C.ora]);
  const rows=[
   {k:'Départ, RPG',q:'Parcelles sorties de la vigne dans la PAC, 2019 à 2024',s:[[EX.tot,C.vine,`${fr(F.tot)} ha`,`${fr(F.n)} parcelles`,`${fr(F.n)} parcelles déclarées en vigne puis plus en vigne`]]},
   {k:'Étape 1, PAC 2024',q:'Que dit la déclaration 2024 ?',s:[[EX.nd,C.taupe,`${fr(F.nd)} ha`,'plus déclarées',`${fr(F.n_nd)} parcelles plus déclarées du tout (${fr(F.nd)} ha), à trancher`],[EX.decl,C.leaf,`${fr(F.decl)} ha`,'déclarées autre chose',`${fr(F.n_decl)} parcelles déclarées autre chose (${fr(F.decl)} ha), devenir connu`]]},
   {k:'Étape 2, Sentinel-2',q:'Un signal de vigne à 10 m ?',s:[[EX.s2v,C.vio,`${fr(F.s2v)} ha`,'signal de vigne',`${fr(F.n_s2v)} parcelles avec un signal de vigne (${fr(F.s2v)} ha)`],[EX.s2n,C.ora,`${fr(F.s2n)} ha`,'pas de signal',`${fr(F.n_s2n)} parcelles sans signal de vigne (${fr(F.s2n)} ha)`],[EX.decl,C.leaf,'','',null]]},
   {k:'Étape 3, photo aérienne',q:'Des rangs visibles à 20 cm ?',s:[[EX.s2v,C.vio,'','',null],[EX.resc,C.vio2,`${fr(F.resc)} ha`,'rangs vus',`${fr(F.n_resc)} parcelles avec des rangs (${fr(F.resc)} ha), vigne en place`],[EX.arrnd,C.red,`${fr(F.arrnd)} ha`,'sans rangs',`${fr(F.n_arrnd)} parcelles sans rangs (${fr(F.arrnd)} ha), arrachées et hors PAC`],[EX.decl,C.leaf,'','',null]]}];
  const el=document.getElementById('fun');
- el.innerHTML=rows.map(r=>`<div class="frow"><div class="fh"><span class="fq">${r.q}</span><span class="fk">${r.k}</span></div><div class="fbar">${r.s.map(([v,c,a,b,l])=>`<div class="${l===null?'ghost':''}" style="flex:${v} 1 0;background:${c}${clair.has(c)?';color:#263a22':''}" title="${l||''}"><b>${a}</b><span>${b}</span></div>`).join('')}</div><div class="fleg">${r.s.filter(x=>x[4]).map(([v,c,a,b,l])=>`<span><i style="background:${c}"></i>${l}</span>`).join('')}</div></div>`).join('')+
+ el.innerHTML=rows.map(r=>`<div class="frow"><div class="fh"><span class="fq">${r.q}</span><span class="fk">${r.k}</span></div><div class="fbar">${r.s.map(([v,c,a,b,l])=>`<div class="${l===null?'ghost':''}" style="flex:${v} 1 0;background-color:${c}${clair.has(c)?';color:#263a22':''}" title="${l||''}"><b>${a}</b><span>${b}</span></div>`).join('')}</div><div class="fleg">${r.s.filter(x=>x[4]).map(([v,c,a,b,l])=>`<span><i style="background:${c}"></i>${l}</span>`).join('')}</div></div>`).join('')+
  `<div class="fres"><div style="flex:${EX.s2v+EX.resc} 1 0;border-color:${C.vio2}"><b>${fr(F.vigne)}&nbsp;ha en vigne en mai 2024</b><span>${F.pc_vigne}&nbsp;%, ${fr(F.n_vigne)} parcelles</span></div><div style="flex:${EX.arrnd+EX.decl} 1 0;border-color:${C.leaf}"><b>${fr(F.arr)}&nbsp;ha arrachés</b><span>${F.pc_arr}&nbsp;%, ${fr(F.n_arr)} parcelles</span></div></div>`;
  el.querySelectorAll('.fbar>div').forEach(d=>{if(d.scrollWidth>d.clientWidth+1)d.classList.add('hid')});
 }
@@ -661,7 +666,7 @@ function bioFig(i){const f=BIOF[i];document.getElementById('biofig').innerHTML=`
 
 /* ---------- projets ---------- */
 const FAMLIB={grandes_cultures:'Grandes cultures',prairie_elevage:'Prairie et élevage',arbo_maraichage:'Arboriculture, maraîchage',agroforesterie:'Agroforesterie',boisement_renaturation:'Boisement, renaturation'};
-(function(){const N=['favorable','possible','sous conditions','peu adapté'],Cc=['#55703a','#a9c472','#e3c56d','#d3d8c6'];
+(function(){const N=['favorable','possible','sous conditions','peu adapté'],Cc=['#55703a','#a9c472','#e3c56d','rgba(110,130,84,.3)'];
  const order=['prairie_elevage','agroforesterie','boisement_renaturation','arbo_maraichage','grandes_cultures'];
  document.getElementById('proj').innerHTML=order.map(k=>{const v=D.proj[k],s=v.reduce((a,b)=>a+b,0);return `<div class="b"><span>${FAMLIB[k]}</span><span class="t">${v.map((x,i)=>`<i title="${N[i]} : ${fr(x)} ha" style="width:${x/s*100}%;background:${Cc[i]}"></i>`).join('')}</span><span class="mono">${fr(v[0])} ha</span></div>`}).join('')+`<p class="xs muted" style="margin:4px 0 0">Le chiffre de droite donne les hectares «&nbsp;favorables&nbsp;».</p>`;
  document.getElementById('projleg').innerHTML=N.map((n,i)=>`<span><i style="background:${Cc[i]}"></i>${n}</span>`).join('');
@@ -678,7 +683,7 @@ const ARR=D.P.filter(r=>r[1]>=2);
  document.getElementById('freinsleg').innerHTML=`<span><i style="background:${L}"></i>peut se lever</span><span><i style="background:${S}"></i>difficile à lever</span>`})();
 (function(){const H={},an=[2019,2020,2021,2022,2023,2024];ARR.forEach(r=>{const c=tx(r[2]);if(!c)return;(H[c]??={t:0}).t+=r[3];H[c][r[4]+1]=(H[c][r[4]+1]||0)+r[3]});
  const top=Object.entries(H).sort((a,b)=>b[1].t-a[1].t).slice(0,20),mx=Math.max(...top.flatMap(([,h])=>an.map(a=>h[a]||0)));
- document.getElementById('chaleur').innerHTML='<span class="an nom">Commune</span>'+an.map(a=>`<span class="an">${a}</span>`).join('')+top.map(([c,h])=>`<span class="nom" title="${esc(c)}">${esc(c)}</span>`+an.map(a=>{const v=h[a]||0,p=Math.round(Math.sqrt(v/mx)*100);return `<span title="${esc(c)}, ${a} : ${fr(v,1)} ha" style="background:color-mix(in srgb,#8fae6c ${p}%,#f6f8ee);color:#263a22">${v>=.5?fr(v):''}</span>`}).join('')).join('')})();
+ document.getElementById('chaleur').innerHTML='<span class="an nom">Commune</span>'+an.map(a=>`<span class="an">${a}</span>`).join('')+top.map(([c,h])=>`<span class="nom" title="${esc(c)}">${esc(c)}</span>`+an.map(a=>{const v=h[a]||0,p=Math.round(Math.sqrt(v/mx)*100);return `<span title="${esc(c)}, ${a} : ${fr(v,1)} ha" style="background:color-mix(in srgb,var(--chaud) ${Math.round(p*.58)}%,transparent)">${v>=.5?fr(v):''}</span>`}).join('')).join('')})();
 (function(){const s=ARR.map(r=>r[3]).sort((a,b)=>b-a),S=s.reduce((a,b)=>a+b,0);let c=0;const cum=s.map(x=>(c+=x)/S*100),X=p=>44+p*4.3,Y=v=>250-v*2.3,pt=[10,20,50].map(p=>[p,cum[Math.ceil(p/100*s.length)-1]]);
  document.getElementById('courbe').innerHTML=`<svg class="courbe" viewBox="0 0 490 292" role="img" aria-label="${pt.map(([p,v])=>`${p} % des parcelles font ${fr(v)} % de la surface`).join(', ')}">${[0,50,100].map(v=>`<path d="M${X(0)} ${Y(v)}H${X(100)}" stroke="var(--line)"/><text x="36" y="${Y(v)+5}" text-anchor="end">${v} %</text>`).join('')}<path d="M${X(0)} ${Y(0)}${cum.filter((_,i)=>i%25===0||i===s.length-1).map((v,i,a)=>`L${X(Math.min(100,(i*25+1)/s.length*100)).toFixed(1)} ${Y(v).toFixed(1)}`).join('')}" fill="none" stroke="var(--vine)" stroke-width="2.5"/>${pt.map(([p,v])=>`<circle cx="${X(p)}" cy="${Y(v)}" r="5" fill="var(--vine)" stroke="var(--card)" stroke-width="2"/><text class="v" x="${X(p)+12}" y="${Y(v)+17}">${p} % font ${fr(v)} %</text>`).join('')}<text x="${X(100)}" y="280" text-anchor="end">part des parcelles</text></svg>`})();
 
@@ -767,7 +772,8 @@ const cadre=b=>[(b[0]-M.x0)/M.res,(M.y0-b[3])/M.res,(b[2]-b[0])/M.res,(b[3]-b[1]
 const fonds=[['img/fond_large.webp',[388000,6360000,520000,6460000]],['img/fond_carte.webp',[421000,6386000,473000,6437000]]].map(([u,b])=>({u,c:cadre(b),img:new Image()})),photo={c:null,img:null,brute:null,m:1,t:0,n:0,attente:false};
 let vue='gravure';
 const assezPres=()=>V.s>M.res/(vue==='photo'?11:3.2); // mètres par pixel d’écran : les rangs se lisent sous 3,2 m, la photo sous 11 m
-/* gravure : on garde ce qui est plus sombre que son voisinage (rangs, haies, buissons), rapporté au contraste local, puis on l’encre en vert.
+/* gravure : on garde ce qui est plus sombre que son voisinage (rangs, haies, buissons), rapporté au contraste local, puis on l’encre en vert
+   sur un lavis qui garde les masses de la photo (bois plus foncés, parcelles plus claires).
    m = mètres par pixel de l’image. Moyennes glissantes, donc un coût qui ne dépend pas du rayon. */
 function moyenne(a,w,h,r){const t=new Float32Array(w*h),o=new Float32Array(w*h),n=2*r+1,bx=i=>i<0?0:i>=w?w-1:i,by=i=>i<0?0:i>=h?h-1:i;
  for(let y=0;y<h;y++){const l=y*w;let s=0;for(let k=-r;k<=r;k++)s+=a[l+bx(k)];for(let x=0;x<w;x++){t[l+x]=s/n;s+=a[l+bx(x+r+1)]-a[l+bx(x-r)]}}
@@ -775,10 +781,10 @@ function moyenne(a,w,h,r){const t=new Float32Array(w*h),o=new Float32Array(w*h),
  for(let y=0;y<h;y++){const l=y*w,p=by(y+r+1)*w,q=by(y-r)*w;for(let x=0;x<w;x++){o[l+x]=s[x]/n;s[x]+=t[p+x]-t[q+x]}}return o}
 function graver(im,m){const w=im.naturalWidth,h=im.naturalHeight,c=document.createElement('canvas'),g=c.getContext('2d',{willReadFrequently:true});c.width=w;c.height=h;g.drawImage(im,0,0);
  const d=g.getImageData(0,0,w,h),p=d.data,N=w*h,L=new Float32Array(N),rayon=s=>Math.max(1,Math.round((Math.sqrt(12*s*s+1)-1)/2));for(let i=0;i<N;i++)L[i]=(p[4*i]*.299+p[4*i+1]*.587+p[4*i+2]*.114)/255;
- const A=moyenne(L,w,h,rayon(Math.min(4,.52/m))),B=moyenne(L,w,h,Math.max(3,rayon(Math.min(14,1.8/m))));for(let i=0;i<N;i++){A[i]-=B[i];B[i]=A[i]*A[i]}
- const E=moyenne(B,w,h,Math.round(Math.min(60,Math.max(16,20/m))));
- for(let i=0;i<N;i++){const e=Math.max(0,Math.min(1,-A[i]/(Math.sqrt(E[i])+.01)*.8-.1))*.86,j=4*i;p[j]=236-182*e;p[j+1]=240-162*e;p[j+2]=226-182*e}
- g.putImageData(d,0,0);return c}
+ const A=moyenne(L,w,h,rayon(Math.min(4,.52/m))),B=moyenne(L,w,h,Math.max(3,rayon(Math.min(14,1.8/m))));for(let i=0;i<N;i++){L[i]=Math.max(0,Math.min(1,(B[i]-.2)/.42));A[i]-=B[i];B[i]=A[i]*A[i]}
+ const E=moyenne(B,w,h,Math.round(Math.min(60,Math.max(16,20/m)))),r=c.relief=document.createElement('canvas'),k=g.createImageData(w,h),R=new Uint32Array(k.data.buffer); // relief : la même photo en gris clair, à colorer dans les parcelles
+ for(let i=0;i<N;i++){const e=Math.max(0,Math.min(1,-A[i]/(Math.sqrt(E[i])+.01)*.8-.1))*.86,v=L[i],f=1-e,j=4*i;p[j]=(198+46*v)*f+58*e;p[j+1]=(213+34*v)*f+82*e;p[j+2]=(180+55*v)*f+48*e;const n=Math.max(0,Math.min(255,255*(.68+.24*v+.17*Math.max(-1.6,Math.min(1.6,A[i]/(Math.sqrt(E[i])+.01))))));R[i]=0xff000000|n<<16|n<<8|n}
+ g.putImageData(d,0,0);r.width=w;r.height=h;r.getContext('2d').putImageData(k,0,0);return c}
 function preparer(){if(!photo.brute)return;photo.img=photo.brute;if(vue==='gravure')try{photo.img=graver(photo.brute,photo.m)}catch(e){}} // image non lisible par le script : on garde la photo
 function demanderPhoto(){clearTimeout(photo.t);if(!assezPres()||!cv.clientWidth)return;photo.t=setTimeout(()=>{const w=cv.clientWidth,h=cv.clientHeight,k=Math.min(2,Math.max(1.5,dpr),2200/w),x=-V.tx/V.s,y=-V.ty/V.s,b=[M.x0+x*M.res,M.y0-(y+h/V.s)*M.res,M.x0+(x+w/V.s)*M.res,M.y0-y*M.res],m=M.res/V.s/k,n=++photo.n,im=new Image();im.crossOrigin='anonymous';let essais=2; // le service de l’IGN répond en 2 à 10 s et échoue parfois : un second essai, puis le fond vert reste
  im.onload=()=>{if(n!==photo.n)return;photo.brute=im;photo.m=m;photo.c=cadre(b);photo.attente=false;preparer();cancelAnimationFrame(raf);raf=requestAnimationFrame(draw)};
@@ -794,10 +800,12 @@ function draw(){
  for(const f of fonds)if(f.img.complete&&f.img.naturalWidth)ctx.drawImage(f.img,...f.c);
  if(aerien)ctx.drawImage(photo.img,...photo.c);
  ctx.strokeStyle=aerien&&!grave?'rgba(255,255,255,.5)':'rgba(38,58,34,'+(V.s>.06?.34:.2)+')';ctx.lineWidth=lw;COM.forEach(c=>ctx.stroke(c.p));
- for(const o of PAR){const place=o.dev<2;if(hidden.has(layer==='dev'?o.dev:(place?'v':(layer==='enj'?o.enj:'a'))))continue;
+ const cache=o=>hidden.has(layer==='dev'?o.dev:(o.dev<2?'v':(layer==='enj'?o.enj:'a')));
+ if(grave&&photo.img.relief){const P=new Path2D();for(const o of PAR)if(o.dev>1&&!cache(o)&&o.b[2]*V.s+V.tx>0&&o.b[0]*V.s+V.tx<cv.clientWidth&&o.b[3]*V.s+V.ty>0&&o.b[1]*V.s+V.ty<cv.clientHeight)P.addPath(o.p);ctx.save();ctx.clip(P);ctx.drawImage(photo.img.relief,...photo.c);ctx.restore()}
+ for(const o of PAR){const place=o.dev<2;if(cache(o))continue;
   const c=colOf(o)||'#c3cdb0';ctx.fillStyle=ctx.strokeStyle=c;
-  if(grave){ // vigne en place : ses rangs se voient, un trait suffit. Arrachée : aplat qui laisse lire la gravure
-   if(place){ctx.strokeStyle='rgba(38,58,34,.6)';ctx.lineWidth=lw*1.2;ctx.stroke(o.p)}else{ctx.globalCompositeOperation='multiply';ctx.fill(o.p);ctx.globalCompositeOperation='source-over'}}
+  if(grave){ // vigne en place : ses rangs se voient, un trait suffit. Arrachée : la photo, vue à travers la couleur
+   if(place){ctx.strokeStyle='rgba(38,58,34,.6)';ctx.lineWidth=lw*1.2;ctx.stroke(o.p)}else{ctx.globalCompositeOperation='multiply';ctx.fill(o.p);ctx.globalCompositeOperation='source-over';ctx.lineWidth=lw*1.6;ctx.stroke(o.p)}}
   else{if(!aerien)ctx.fill(o.p);ctx.lineWidth=lw*(aerien?(place?1.4:3):V.s>0.25?.6:1.1);ctx.stroke(o.p)} /* sur la vraie photo, un contour de couleur et rien qui la teinte */}
  if(sel){ctx.strokeStyle='#263a22';ctx.lineWidth=lw*6.5;ctx.stroke(sel.p);ctx.strokeStyle='#fff';ctx.lineWidth=lw*3.5;ctx.stroke(sel.p)}
  if(V.s>0.12){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.font='600 13px "Mona Sans",sans-serif';ctx.textAlign='center';ctx.fillStyle='#263a22';ctx.strokeStyle='rgba(250,251,244,.9)';ctx.lineWidth=4;

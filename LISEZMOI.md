@@ -11,6 +11,7 @@ Site du projet de Matteo Lannelongue : que deviennent les vignes arrachées, et 
 | `pac2025.js` | La déclaration PAC 2025 de chaque parcelle (RPG 2025 de l’IGN, croisé par surface). À recalculer si `data.js` change : sinon la page l’ignore |
 | `img/` | Les figures et les images de la page |
 | `img/couverture.webp`, `img/couverture_1080.webp` | La page de garde : photo aérienne IGN 2024 autour de la parcelle 5398 à Capian, couleurs retouchées. Le contour de la parcelle est écrit dans `index.html` : ne pas recadrer l’image |
+| `img/vignes_clair.webp`, `img/vignes_sombre.webp` | Les fonds des sections, en transparence : photos aériennes IGN 2024 à Mourens et à Targon, couleurs retouchées |
 | `img/fond_large.webp`, `img/fond_carte.webp` | Le fond de la carte, même image. Leurs emprises sont écrites dans `index.html` : ne pas les recadrer |
 | `img/cas_*.webp`, `img/vigne_*`, `img/arrachee_*` | Les parcelles 5265, 6619 et 5522 (gravure et photo IGN 2024, Sentinel-2 et spectre) |
 | `img/partage.jpg` | L’image affichée quand on partage le lien du site (1200 × 630) |
