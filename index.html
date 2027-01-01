@@ -107,6 +107,7 @@ label.ctl{display:block;font-size:13.5px;color:var(--muted);margin:10px 0 2px} l
 .answers .card{display:flex;flex-direction:column}
 .answers .q{font:600 13px/1.3 var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 .answers .big{margin:10px 0 6px;color:var(--vine)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:10px} .duo .big{font-size:clamp(27px,3vw,36px);margin-bottom:2px;white-space:nowrap} .duo>div+div{border-left:1px solid var(--line);padding-left:14px}
 .answers a.go{margin-top:auto;padding-top:10px;font-weight:600;font-size:14px;text-decoration:none}
 /* cas */
 .case svg{width:100%;height:auto;display:block;border-radius:10px;margin-bottom:12px} .case .verdict{font-size:14px;font-weight:600;margin-top:8px}
@@ -697,11 +698,12 @@ const CHAPTERS=[["Ouverture",0],["01 · Le problème",6.5],["02 · Les données"
 
 /* ---------- réponses ---------- */
 const dh=F.dev_ha;
+const part=e=>{const [m,a,b]=e.map(x=>Math.round(x/F.exact.tot*100));return `${m}&nbsp;% (${a} à ${b}&nbsp;%)`};
 document.getElementById('answers').innerHTML=[
- ['Question 1 · Lesquelles sont vraiment arrachées ?',`${fr(F.arr)} <span>ha</span>`,`sur ${fr(F.tot)}&nbsp;ha sortis de la vigne PAC entre 2019 et 2024. Les ${fr(F.vigne)}&nbsp;ha restants (${F.pc_vigne}&nbsp;%) sont toujours des vignes, simplement plus déclarées. Estimation corrigée des erreurs&nbsp;: ${fr(M.est24[0])}&nbsp;ha (${fr(M.est24[1])} à ${fr(M.est24[2])}).`,'#r1','Voir l’entonnoir'],
- ['Question 2 · Que sont-elles devenues ?',`${fr(F.arrnd)} <span>ha hors PAC</span>`,`arrachés que la PAC ne suit plus, en plus des ${fr(F.decl)}&nbsp;ha déclarés autre chose (jachère, prairie, cultures). Surtout des parcelles fauchées ou entretenues, dont ${fr(dh[7])}&nbsp;ha sans entretien visible ou en friche.`,'#r2','Voir le devenir'],
- ['Question 3 · Qu’en faire, et par où commencer ?',`${fr(F.n_arr)} <span>fiches</span>`,`une par parcelle arrachée&nbsp;: enjeu de biodiversité, cinq familles de projets évaluées avec leurs raisons, score de priorité. Pistes et priorités à discuter sur le terrain.`,'#r3','Voir les pistes']
-].map(([q,v,t,h,l])=>`<div class="card reveal in"><span class="q">${q}</span><div class="big">${v}</div><p class="small">${t}</p><a class="go" href="${h}">${l} →</a></div>`).join('');
+ ['Question 1 · Lesquelles sont vraiment arrachées ?',`<div class="duo">${[['En mai 2024',M.est24],['En 2026',M.est26]].map(([d,e])=>`<div><div class="big">${fr(e[0])} <span>ha</span></div><span class="small muted">${d}</span></div>`).join('')}</div>`,`arrachés sur les ${fr(F.tot)}&nbsp;ha sortis de la vigne PAC entre 2019 et 2024, soit ${part(M.est24)} puis ${part(M.est26)}. Le reste est encore en vigne, simplement plus déclaré. Ces estimations sont corrigées des erreurs de l’outil. La carte, arrêtée à mai 2024, en montre ${fr(F.arr)}&nbsp;ha.`,'#r1','Voir l’entonnoir'],
+ ['Question 2 · Que sont-elles devenues ?',`<div class="big">${fr(F.arrnd)} <span>ha hors PAC</span></div>`,`arrachés que la PAC ne suit plus, en plus des ${fr(F.decl)}&nbsp;ha déclarés autre chose (jachère, prairie, cultures). Surtout des parcelles fauchées ou entretenues, dont ${fr(dh[7])}&nbsp;ha sans entretien visible ou en friche.`,'#r2','Voir le devenir'],
+ ['Question 3 · Qu’en faire, et par où commencer ?',`<div class="big">${fr(F.n_arr)} <span>fiches</span></div>`,`une par parcelle arrachée&nbsp;: enjeu de biodiversité, cinq familles de projets évaluées avec leurs raisons, score de priorité. Pistes et priorités à discuter sur le terrain.`,'#r3','Voir les pistes']
+].map(([q,v,t,h,l])=>`<div class="card reveal in"><span class="q">${q}</span>${v}<p class="small">${t}</p><a class="go" href="${h}">${l} →</a></div>`).join('');
 document.getElementById('whyn').textContent=`${fr(F.n_vigne)} parcelles sur ${fr(F.n)}`;
 document.getElementById('zonetxt').innerHTML=`${fr(F.n)} parcelles sorties de la vigne PAC entre 2019 et 2024, soit ${fr(F.tot)}&nbsp;ha.`;
 document.getElementById('obs').textContent=fr(M.obs_s2);
@@ -717,12 +719,12 @@ function funnel(){
   {k:'Étape 3 · orthophoto',q:'Des rangs visibles à 20 cm ?',s:[[EX.s2v,C.vio,'','',null],[EX.resc,C.vio2,`${fr(F.resc)} ha`,'rangs vus',`${fr(F.n_resc)} parcelles avec des rangs (${fr(F.resc)} ha) : vigne en place`],[EX.arrnd,C.red,`${fr(F.arrnd)} ha`,'sans rangs',`${fr(F.n_arrnd)} parcelles sans rangs (${fr(F.arrnd)} ha) : arrachées, hors PAC`],[EX.decl,C.leaf,'','',null]]}];
  const el=document.getElementById('fun');
  el.innerHTML=rows.map(r=>`<div class="frow"><div class="fh"><span class="fk">${r.k}</span><span class="fq">${r.q}</span></div><div class="fbar">${r.s.map(([v,c,a,b,l])=>`<div class="${l===null?'ghost':''}" style="flex:${v} 1 0;background:${c}" title="${l||''}"><b>${a}</b><span>${b}</span></div>`).join('')}</div><div class="fleg">${r.s.filter(x=>x[4]).map(([v,c,a,b,l])=>`<span><i style="background:${c}"></i>${l}</span>`).join('')}</div></div>`).join('')+
- `<div class="fres"><div style="flex:${EX.s2v+EX.resc} 1 0;border-color:${C.vio}"><b style="color:${C.vio}">${fr(F.vigne)}&nbsp;ha toujours en vigne</b><span>${F.pc_vigne}&nbsp;% · ${fr(F.n_vigne)} parcelles</span></div><div style="flex:${EX.arrnd+EX.decl} 1 0;border-color:${C.leaf}"><b style="color:${C.leaf}">${fr(F.arr)}&nbsp;ha arrachés</b><span>${F.pc_arr}&nbsp;% · ${fr(F.n_arr)} parcelles</span></div></div>`;
+ `<div class="fres"><div style="flex:${EX.s2v+EX.resc} 1 0;border-color:${C.vio}"><b style="color:${C.vio}">${fr(F.vigne)}&nbsp;ha en vigne en mai 2024</b><span>${F.pc_vigne}&nbsp;% · ${fr(F.n_vigne)} parcelles</span></div><div style="flex:${EX.arrnd+EX.decl} 1 0;border-color:${C.leaf}"><b style="color:${C.leaf}">${fr(F.arr)}&nbsp;ha arrachés</b><span>${F.pc_arr}&nbsp;% · ${fr(F.n_arr)} parcelles</span></div></div>`;
  el.querySelectorAll('.fbar>div').forEach(d=>{if(d.scrollWidth>d.clientWidth+1)d.classList.add('hid')});
 }
 funnel();window.addEventListener('resize',()=>{clearTimeout(window._ft);window._ft=setTimeout(funnel,150)});
 document.getElementById('esttxt').innerHTML=`La carte compte <b>${fr(F.arr)}&nbsp;ha</b> arrachés. Mais l'outil se trompe parfois dans les deux sens&nbsp;: les contrôles à l'œil montrent qu'il garde en vigne des parcelles déjà arrachées plus souvent qu'il ne fait l'inverse. Corrigée de ces erreurs mesurées, l'estimation donne <b>${fr(M.est24[0])}&nbsp;ha arrachés en mai 2024</b> (intervalle à 95&nbsp;%&nbsp;: ${fr(M.est24[1])} à ${fr(M.est24[2])}), dont ${fr(M.est24_nd)}&nbsp;ha non déclarés. Avec les images de 2026, l'estimation passe à <b>${fr(M.est26[0])}&nbsp;ha</b> (${fr(M.est26[1])} à ${fr(M.est26[2])})&nbsp;: un minimum, car les vignes encore déclarées en 2024 et arrachées depuis n'entrent pas dans le calcul.`;
-document.getElementById('restxt').innerHTML=`Sur les ${fr(F.tot)}&nbsp;ha sortis de la vigne dans la PAC, <b>${F.pc_vigne}&nbsp;% sont toujours des vignes</b>. Les ${fr(F.arr)}&nbsp;ha vraiment arrachés reçoivent chacun un devenir, un enjeu de biodiversité, des pistes de projets et une priorité.`;
+document.getElementById('restxt').innerHTML=`Sur les ${fr(F.tot)}&nbsp;ha sortis de la vigne dans la PAC, <b>${F.pc_vigne}&nbsp;% étaient encore des vignes en mai 2024</b> selon la carte. Les ${fr(F.arr)}&nbsp;ha déjà arrachés à cette date reçoivent chacun un devenir, un enjeu de biodiversité, des pistes de projets et une priorité.`;
 
 /* ---------- devenir ---------- */
 (function(){const ix=[2,3,4,5,6,7],tot=ix.reduce((a,i)=>a+dh[i],0),mx=Math.max(...ix.map(i=>dh[i]));
@@ -889,7 +891,7 @@ function showFiche(id,zoom){const o=byId.get(id),f=D.F[id];sel=o;adresse('parcel
  if(f[7]!=null)h+=`<b>Sans gestion</b><span>${fr(f[7],1)} an(s)</span>`;
  if(f[12]!=null)h+=`<b>Cours d'eau</b><span>à ${fr(f[12])} m</span>`;
  h+=`</div>`;
- if(!arr){h+=`<div class="callout" style="margin:8px 0"><p class="small">Toujours en vigne&nbsp;: pas de projet à monter ici. C'est une des fausses pistes que l'outil écarte.</p></div>`}
+ if(!arr){h+=`<div class="callout" style="margin:8px 0"><p class="small">En vigne en mai 2024&nbsp;: une des fausses pistes que l'outil écarte. Elle a pu être arrachée depuis, à vérifier sur une image récente.</p></div>`}
  else{
   h+=`<p class="small" style="margin:10px 0 4px"><b>Enjeu principal&nbsp;:</b> ${o.enj>=0?D.ENJ[o.enj]:'non calculé'} · indice écologique ${o.ie>=0?o.ie+'/100':'n.d.'}</p>`;
   if(f[3]>=0)h+=`<p class="small muted" style="margin:0 0 8px">${esc(tx(f[3]))}</p>`;
@@ -909,7 +911,7 @@ document.getElementById('communes').innerHTML=Object.keys(comStats).sort((a,b)=>
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z]/g,'');
 document.getElementById('q').addEventListener('change',e=>{const v=norm(e.target.value);if(!v)return;const n=Object.keys(comStats).find(k=>norm(k)===v)||Object.keys(comStats).find(k=>norm(k).startsWith(v));if(!n)return;const c=comStats[n];fit(c.b,40);sel=null;adresse('carte');redraw();
  const top=Object.entries(c.enj).sort((a,b)=>b[1]-a[1])[0];
- document.getElementById('fiche').innerHTML=`<span class="eyebrow">Commune</span><h3 style="margin-top:10px">${esc(n)}</h3><div class="kv"><b>Sorties de la vigne</b><span>${fr(c.ha)} ha, ${c.n} parcelles</span><b>Toujours en vigne</b><span>${fr(c.vig)} ha</span><b>Vraiment arrachées</b><span>${fr(c.arr)} ha</span><b>Enjeu dominant</b><span>${top?D.ENJ[top[0]]:'n.d.'}</span></div>${c.best?`<button class="btn" id="cbest">Voir sa parcelle la plus prioritaire (${c.best.pr}/100)</button>`:''}`;
+ document.getElementById('fiche').innerHTML=`<span class="eyebrow">Commune</span><h3 style="margin-top:10px">${esc(n)}</h3><div class="kv"><b>Sorties de la vigne</b><span>${fr(c.ha)} ha, ${c.n} parcelles</span><b>En vigne en mai 2024</b><span>${fr(c.vig)} ha</span><b>Déjà arrachées</b><span>${fr(c.arr)} ha</span><b>Enjeu dominant</b><span>${top?D.ENJ[top[0]]:'n.d.'}</span></div>${c.best?`<button class="btn" id="cbest">Voir sa parcelle la plus prioritaire (${c.best.pr}/100)</button>`:''}`;
  if(c.best)document.getElementById('cbest').onclick=()=>showFiche(c.best.id,true)});
 document.getElementById('toplst').innerHTML=D.top.map(id=>{const o=byId.get(id);return `<button data-id="${id}"><span class="rk">${o.rk}</span><span><b>n°${id}</b> · ${esc(o.com)} · ${fr(o.ha,1)} ha<br><span class="muted xs">${DEVS[o.dev]} · ${o.enj>=0?D.ENJ[o.enj]:''}</span></span><span class="mono" style="text-align:right">${o.pr}/100</span></button>`}).join('');
 document.querySelectorAll('#toplst button').forEach(b=>b.onclick=()=>{document.getElementById('carte').scrollIntoView();setTimeout(()=>showFiche(+b.dataset.id,true),400)});
