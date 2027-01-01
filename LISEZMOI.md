@@ -9,6 +9,7 @@ Site du projet de Matteo Lannelongue : que deviennent les vignes arrachées, et 
 | `index.html` | La page |
 | `data.js` | Les données des 8 501 parcelles (export du pipeline du 12 octobre 2026) |
 | `img/` | Les figures |
+| `img/partage.jpg` | L’image affichée quand on partage le lien du site (1200 × 630) |
 | `videos/vignes_arrachees.mp4` | La vidéo explicative (5 min, 13 Mo) |
 | `videos/vignes_arrachees.jpg` | L'image affichée avant la lecture |
 
@@ -23,6 +24,12 @@ Garde exactement cette arborescence : la page cherche la vidéo dans `videos/` �
 5. Après une à deux minutes, le site est en ligne à l'adresse `https://<ton-identifiant>.github.io/vignes-arrachees/`.
 
 Par le navigateur, GitHub accepte des fichiers de 25 Mo au plus : la vidéo fait 13 Mo, elle passe.
+
+## Partager et exporter
+
+* Chaque fiche a son lien, par exemple `https://matteolng.github.io/vignes_arrachees/#parcelle-5160`. Le bouton « Copier le lien de la fiche » le copie.
+* Le bouton « Télécharger le tableau (CSV) » de la carte exporte toutes les parcelles. Le séparateur est le point-virgule et les décimales ont une virgule. Dans QGIS, ajoute une couche de texte délimité, coche la virgule comme séparateur décimal, puis choisis `longitude` et `latitude` (WGS 84).
+* Si l’adresse du site change, corrige les balises `og:url` et `og:image` en haut de `index.html`, sinon l’aperçu de partage disparaît.
 
 ## Si la vidéo ne s'affiche pas
 
