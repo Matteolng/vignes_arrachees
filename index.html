@@ -17,6 +17,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1c2c20">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3 -3 28 28'%3E%3Crect x='-3' y='-3' width='28' height='28' rx='7' fill='%23ffffff'/%3E%3Cg fill='%237a2338'%3E%3Ccircle cx='3.2' cy='3.2' r='3'/%3E%3Ccircle cx='11' cy='3.2' r='3'/%3E%3Ccircle cx='18.8' cy='3.2' r='3'/%3E%3Ccircle cx='3.2' cy='11' r='3'/%3E%3Ccircle cx='18.8' cy='11' r='3'/%3E%3Ccircle cx='3.2' cy='18.8' r='3'/%3E%3Ccircle cx='11' cy='18.8' r='3'/%3E%3Ccircle cx='18.8' cy='18.8' r='3'/%3E%3C/g%3E%3Ccircle cx='11' cy='11' r='2.3' fill='none' stroke='%2355703a' stroke-width='1.5'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://matteolng.github.io/vignes_arrachees/">
+<link rel="alternate" hreflang="fr" href="https://matteolng.github.io/vignes_arrachees/">
+<link rel="alternate" hreflang="en" href="https://matteolng.github.io/vignes_arrachees/en.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Mona+Sans:wght@400..700&family=Ysabeau:wght@500..700&display=swap" rel="stylesheet">
@@ -68,6 +71,7 @@ nav.top .wrap{display:flex;align-items:center;gap:28px;height:56px}
 .links{display:flex;gap:24px;overflow-x:auto;scrollbar-width:none;flex:1;justify-content:flex-end} .links::-webkit-scrollbar{display:none}
 .links a{font-size:16.5px;color:var(--muted);text-decoration:none;white-space:nowrap;padding:16px 0 14px;border-bottom:2px solid transparent}
 .links a:hover{color:var(--ink)} .links a.on{color:var(--ink);border-color:var(--vine)}
+.langue{display:flex;flex:none;overflow:hidden;border:1px solid color-mix(in srgb,var(--ink) 34%,transparent);border-radius:99px;color:var(--muted);font-size:14.5px;line-height:30px;text-decoration:none} .langue>*{padding:0 10px;font-weight:600} .langue b{background:color-mix(in srgb,var(--ink) 15%,transparent);color:var(--ink)} .langue:hover{color:var(--ink);border-color:var(--ink)} .links+.langue{margin-right:-14px}
 .themebtn{border:0;background:none;color:var(--muted);width:32px;height:32px;cursor:pointer;flex:none;display:grid;place-items:center;border-radius:6px} .themebtn:hover{color:var(--ink)}
 .enhaut nav.top{--ink:#f3eedc;--muted:rgba(243,238,220,.9);--vine:#e9d9a6;--leaf:#b9cf8c;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;border-color:transparent}
 
@@ -155,7 +159,7 @@ details.plus>.dedans{padding:6px 0 36px}
 .verdict{display:inline-block;margin-top:10px;font-weight:600;font-size:16.5px;padding:7px 14px;border-radius:16px} .verdict.ok{background:var(--leaf-soft);color:var(--ink)} .verdict.no{background:var(--amber-soft);color:var(--amber)}
 
 /* graphiques */
-.fun{display:grid;gap:28px} .frow .fh{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;margin-bottom:10px} .frow .fk{font-size:16.5px;color:var(--muted)} .frow .fq{font:600 24px/1.2 var(--titre)}
+.fun{display:grid;grid-template-columns:minmax(0,1fr);gap:28px} .frow .fh{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;margin-bottom:10px} .frow .fk{font-size:16.5px;color:var(--muted)} .frow .fq{font:600 24px/1.2 var(--titre)}
 .fbar{display:flex;gap:3px;height:60px;border-radius:10px;overflow:hidden} .fbar>div{color:#fff;display:flex;flex-direction:column;justify-content:center;padding:0 12px;overflow:hidden;min-width:0;white-space:nowrap} .fbar>div b{font-size:20px;line-height:1.15} .fbar>div span{font-size:14.5px} .fbar>div{background-image:repeating-linear-gradient(104deg,rgba(255,255,255,.07) 0 1.5px,transparent 1.5px 8px)!important} .fbar>div.ghost{opacity:.16} .fbar>div.hid b,.fbar>div.hid span{visibility:hidden}
 .fleg,.legend{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px;font-size:15.5px;color:var(--muted)} .fleg i,.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:7px;vertical-align:-1px}
 .fres{display:flex;gap:2px} .fres>div{border-top:5px solid;padding-top:12px;min-width:0} .fres b{display:block;font:600 clamp(23.5px,2.89vw,40.5px)/1.1 var(--titre);letter-spacing:-.014em} .fres span{font-size:16.5px;color:var(--muted)}
@@ -221,6 +225,7 @@ option{background:#fdfef9;color:#101d0d} footer p{max-width:60em;margin:0 0 8px}
     <div class="links" id="navlinks">
       <a href="#carte">Carte</a><a href="#probleme">Problème</a><a href="#methode">Méthode</a><a href="#resultats">Résultats</a><a href="#fiabilite">Fiabilité</a><a href="#usages">Usages</a>
     </div>
+    <a class="langue" id="langue" href="en.html" hreflang="en" lang="en" aria-label="Read this page in English"><b>FR</b><span>EN</span></a>
     <button class="themebtn" id="theme" aria-label="Changer de thème"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
   </div>
 </nav>
@@ -559,6 +564,11 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 /* thème */
 (function(){const b=document.getElementById('theme'),r=document.documentElement;let s=null;try{s=localStorage.getItem('theme')}catch(e){}if(s)r.dataset.theme=s;
 b.onclick=()=>{const dark=r.dataset.theme==='dark';r.dataset.theme=dark?'light':'dark';try{localStorage.setItem('theme',r.dataset.theme)}catch(e){}legend();redraw();funnel()}})();
+/* langue : l’autre version s’ouvre au même endroit de la page, avec la même fiche */
+const blocs=[...document.querySelectorAll('header,section,footer')];
+document.getElementById('langue').onclick=e=>{const i=blocs.findIndex(b=>b.getBoundingClientRect().bottom>80),c=blocs[i].getBoundingClientRect();if(scrollY>80)try{sessionStorage.setItem('place',JSON.stringify([i,(80-c.top)/c.height]))}catch(err){}
+ e.currentTarget.href=e.currentTarget.getAttribute('href').split('#')[0]+(location.hash.startsWith('#parcelle-')?location.hash:'')};
+function memePlace(){let p=null;try{p=JSON.parse(sessionStorage.getItem('place'));sessionStorage.removeItem('place')}catch(e){}if(!p||!blocs[p[0]])return;const aller=()=>{const c=blocs[p[0]].getBoundingClientRect();scrollTo({top:scrollY+c.top+p[1]*c.height-80,behavior:'instant'})};aller();document.fonts?.ready.then(aller)}
 const links=[...document.querySelectorAll('#navlinks a')];
 const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
 document.querySelectorAll('section[id]').forEach(s=>so.observe(s));
@@ -638,7 +648,7 @@ let ejSel=0;function drawEJ(){const arr=D.ENJ.map((l,i)=>[l,ENJCOL[i],D.enj[l]||
  document.querySelectorAll('#ej button').forEach(b=>b.onclick=()=>{ejSel=+b.dataset.i;drawEJ()});
  document.getElementById('ejdef').innerHTML=`<p class="small"><b>${arr[ejSel][0]}</b><br>${arr[ejSel][3]}</p>`}
 drawEJ();
-const BIOF=[['Carte des enjeux','enjeux',1454,1183,"Chaque parcelle arrachée colorée par son enjeu principal, sur fond de forêts, eau, communes et zonages."],['Zooms','zooms',1800,525,"Trois secteurs vus de près, parcelle par parcelle."],['Par commune','communes',1800,727,"Surfaces arrachées, part à enjeu fort et enjeu dominant de chaque commune."],['Robustesse','robustesse',1322,1157,"L’indice écologique dépend de poids choisis à la main (20 % zonages, 15 % continuité forestière…). Pour le tester, le script tire 500 jeux de poids au hasard autour de ces valeurs et regarde où chaque parcelle de plus de 1 ha se classe à chaque fois. Avec une barre courte, la parcelle garde son rang quels que soient les poids. Avec une barre longue, son rang dépend surtout des poids."]];
+const BIOF=[['Carte des enjeux','enjeux',1454,1183,"Chaque parcelle arrachée colorée par son enjeu principal, sur fond de forêts, eau, communes et zonages."],['Zooms','zooms',1800,525,"Quatre secteurs vus de près, parcelle par parcelle."],['Par commune','communes',1800,727,"Surfaces arrachées, part à enjeu fort et enjeu dominant de chaque commune."],['Robustesse','robustesse',1322,1157,"L’indice écologique dépend de poids choisis à la main (20 % zonages, 15 % continuité forestière…). Pour le tester, le script tire 500 jeux de poids au hasard autour de ces valeurs et regarde où chaque parcelle de plus de 1 ha se classe à chaque fois. Avec une barre courte, la parcelle garde son rang quels que soient les poids. Avec une barre longue, son rang dépend surtout des poids."]];
 const bt=document.getElementById('biotabs');BIOF.forEach((f,i)=>{const b=document.createElement('button');b.className='btn'+(i===0?' on':'');b.textContent=f[0];b.onclick=()=>{[...bt.children].forEach(x=>x.classList.toggle('on',x===b));bioFig(i)};bt.appendChild(b)});
 const imgsrc=n=>(window.IMGS&&window.IMGS[n])||('img/'+n+'.webp');
 function bioFig(i){const f=BIOF[i];document.getElementById('biofig').innerHTML=`<img src="${imgsrc(f[1])}" width="${f[2]}" height="${f[3]}" alt="${esc(f[4])}" loading="lazy"><figcaption>${f[4]} Figure produite par le pipeline.</figcaption>`}bioFig(0);
@@ -657,7 +667,7 @@ const ARR=D.P.filter(r=>r[1]>=2);
 (function(){const nb=(s,re)=>{const m=re.exec(s);return m?parseFloat(m[1].replace(',','.')):0},L='#7d9a52',S='#8a2a42';
  const fam=[['Grandes cultures',0,[['moins de 3 ha',L,r=>r[3]<3],['pente de 5 % ou plus',S,(r,f)=>f[6]>=5],['sol parfois gorgé d’eau',L,(r,f,s)=>s.includes('hydromorphie possible')],['forme irrégulière',L,(r,f,s)=>nb(s,/compacité ([\d.,]+)/)<.3],['sol engorgé',S,(r,f,s)=>s.includes('hydromorphie forte')]]],
   ['Arboriculture et maraîchage',2,[['eau à plus de 300 m',L,(r,f,s)=>nb(s,/à ([\d.,]+) m/)>300],['sol parfois gorgé d’eau',L,(r,f,s)=>s.includes('hydromorphie possible')],['pente de 8 % ou plus',S,(r,f)=>f[6]>=8],['sol engorgé',S,(r,f,s)=>s.includes('hydromorphie forte')],['zone inondable',S,(r,f,s)=>nb(s,/inondable ([\d.,]+)/)>=10]]]];
- document.getElementById('freins').innerHTML=fam.map(([n,k,cr])=>{const P=ARR.filter(r=>D.F[r[0]][0][k]!==0),v=cr.map(([l,c,t])=>[l,c,P.reduce((a,r)=>a+(t(r,D.F[r[0]],tx(D.F[r[0]][1][k]))?r[3]:0),0)]).sort((a,b)=>b[2]-a[2]);
+ document.getElementById('freins').innerHTML=fam.map(([n,k,cr])=>{const P=ARR.filter(r=>D.F[r[0]][0][k]!==0),v=cr.map(([l,c,t])=>[l,c,P.reduce((a,r)=>a+(t(r,D.F[r[0]],T[D.F[r[0]][1][k]])?r[3]:0),0)]).sort((a,b)=>b[2]-a[2]);
   return `<div><h4>${n}, ${fr(P.reduce((a,r)=>a+r[3],0))} ha non favorables</h4><div class="bars">${v.map(([l,c,h])=>`<div class="b"><span>${l}</span><span class="t"><i style="width:${h/v[0][2]*100}%;background:${c}"></i></span><span>${fr(h)} ha</span></div>`).join('')}</div></div>`}).join('');
  document.getElementById('freinsleg').innerHTML=`<span><i style="background:${L}"></i>peut se lever</span><span><i style="background:${S}"></i>difficile à lever</span>`})();
 (function(){const H={},an=[2019,2020,2021,2022,2023,2024];ARR.forEach(r=>{const c=tx(r[2]);if(!c)return;(H[c]??={t:0}).t+=r[3];H[c][r[4]+1]=(H[c][r[4]+1]||0)+r[3]});
@@ -927,7 +937,7 @@ function initMap(){resize();fit(bbox);draw()}
 initMap();
 /* lien direct vers une fiche : #parcelle-5160 */
 function ouvrirLien(){const m=/^#parcelle-(\d+)$/.exec(location.hash);if(!m||!byId.has(+m[1]))return;document.getElementById('carte').scrollIntoView({behavior:'instant'});showFiche(+m[1],true)}
-window.addEventListener('hashchange',ouvrirLien);ouvrirLien();
+window.addEventListener('hashchange',ouvrirLien);ouvrirLien();memePlace();
 let cw=cv.clientWidth,ch=cv.clientHeight;
 window.addEventListener('resize',()=>{const w=cv.clientWidth,h=cv.clientHeight;V.tx+=(w-cw)/2;V.ty+=(h-ch)/2;cw=w;ch=h;resize();redraw()});
 /* le fond de carte ne se charge qu’à l’approche de la carte */

@@ -1,0 +1,947 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Uprooted vineyards, Entre-deux-Mers</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="What becomes of uprooted vineyards? A reproducible method based on satellite and aerial images, tested on 8,501 plots in the Entre-deux-Mers, near Bordeaux (Gironde, France).">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://matteolng.github.io/vignes_arrachees/en.html">
+<meta property="og:title" content="What becomes of uprooted vineyards? Entre-deux-Mers, near Bordeaux">
+<meta property="og:description" content="A method based on satellite and aerial images, tested on 8,501 plots, with a map and a record for each plot.">
+<meta property="og:image" content="https://matteolng.github.io/vignes_arrachees/img/en/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hillsides at Capian seen from the air, an uprooted vineyard plot in wine red among the vine rows">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1c2c20">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3 -3 28 28'%3E%3Crect x='-3' y='-3' width='28' height='28' rx='7' fill='%23ffffff'/%3E%3Cg fill='%237a2338'%3E%3Ccircle cx='3.2' cy='3.2' r='3'/%3E%3Ccircle cx='11' cy='3.2' r='3'/%3E%3Ccircle cx='18.8' cy='3.2' r='3'/%3E%3Ccircle cx='3.2' cy='11' r='3'/%3E%3Ccircle cx='18.8' cy='11' r='3'/%3E%3Ccircle cx='3.2' cy='18.8' r='3'/%3E%3Ccircle cx='11' cy='18.8' r='3'/%3E%3Ccircle cx='18.8' cy='18.8' r='3'/%3E%3C/g%3E%3Ccircle cx='11' cy='11' r='2.3' fill='none' stroke='%2355703a' stroke-width='1.5'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://matteolng.github.io/vignes_arrachees/en.html">
+<link rel="alternate" hreflang="fr" href="https://matteolng.github.io/vignes_arrachees/">
+<link rel="alternate" hreflang="en" href="https://matteolng.github.io/vignes_arrachees/en.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Mona+Sans:wght@400..700&family=Ysabeau:wght@500..700&display=swap" rel="stylesheet">
+<style>
+/* Plan de vigne : photo aérienne en couverture, puis des sections blanches et des sections vert profond en alternance.
+   Vert plein = arrachée et déclarée à la PAC, lie-de-vin = arrachée et vue par l'image seule.
+   Une photo de vignes reste fixe derrière la page. Les sections (--voile) et les encarts (--card, --bg2, --champ) sont des voiles transparents.
+   Les sections claires sont blanches. Les sections .nuit (carte, méthode, fiabilité, vidéo) et le pied de page sont vert profond, avec leur propre photo sombre et dorée. */
+:root{
+  --bg:#ffffff; --voile:rgba(250,251,250,.74); --bg2:rgba(48,92,56,.11); --card:rgba(255,255,255,.7); --arete:rgba(24,54,32,.13); --champ:#ffffff; --ink:#101d0d; --muted:#25352a; --graisse:450; --line:rgba(24,54,32,.2);
+  --vine:#7a2338; --leaf:#2a5233; --leaf-soft:rgba(76,140,88,.2); --amber:#5f4408; --amber-soft:rgba(238,200,110,.3); --sauge:rgba(56,100,64,.34); --chaud:#356641; --fond:url(img/vignes_clair.webp);
+  --garde:'Cormorant Garamond','Ysabeau',serif; --titre:'Ysabeau','Mona Sans',system-ui,sans-serif; --sans:'Mona Sans',system-ui,-apple-system,'Segoe UI',sans-serif; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --pad:clamp(20px,4vw,56px); --bord:max(var(--pad),calc(50vw - 680px + var(--pad))); --vide:clamp(72px,8.4vw,128px); --rond:18px; color-scheme:light;
+}
+.nuit,:root[data-theme="dark"]{
+  --bg:#22351f; --voile:rgba(26,42,28,.8); --bg2:rgba(214,230,180,.13); --card:rgba(206,224,172,.1); --arete:rgba(233,240,214,.14); --champ:rgba(18,32,20,.45); --ink:#fafcf3; --muted:#dfe8d0; --graisse:400; --line:rgba(220,234,196,.22);
+  --vine:#e9c47b; --leaf:#c4dba0; --leaf-soft:rgba(196,219,160,.17); --amber:#f2d48f; --amber-soft:rgba(233,196,123,.18); --sauge:rgba(196,219,160,.42); --chaud:#6f8f4c; --fond:url(img/vignes_sombre.webp); color-scheme:dark;
+}
+:root[data-theme="dark"]{--voile:rgba(24,39,26,.88)}
+:root[data-theme="dark"] .alt{--voile:rgba(24,39,26,.74); --card:rgba(206,224,172,.1); --champ:rgba(18,32,20,.45)}
+
+*{box-sizing:border-box;font-variant-numeric:lining-nums!important} /* chiffres alignés partout : le raccourci font: les remettrait en elzéviriens */
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:57px;-webkit-text-size-adjust:100%}
+html{background:var(--bg)}
+body::before,.nuit::before,footer::before{content:"";position:fixed;z-index:-1;left:0;top:0;width:100%;height:100lvh;background:var(--fond) center/cover}
+.nuit::before,footer::before{background:linear-gradient(97deg,rgba(28,46,30,.84),rgba(28,46,30,.64)),var(--fond) center/cover}
+.nuit,footer{position:relative;clip-path:inset(0)} /* la photo fixe est découpée par la section */
+body{margin:0;color:var(--ink);font:var(--graisse) 18.5px/1.6 var(--sans);font-variant-numeric:lining-nums;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--vine);text-underline-offset:.18em}
+.wrap{max-width:1360px;margin:0 auto;padding:0 var(--pad)}
+h1,h2,h3,h4{margin:0;text-wrap:balance}
+h1{font:600 clamp(46px,7vw,106px)/.98 var(--titre);letter-spacing:-.022em}
+h2{font:600 clamp(38.5px,5.24vw,75px)/1.02 var(--titre);letter-spacing:-.018em}
+h3{font:600 27.5px/1.2 var(--titre);letter-spacing:-.006em;margin-bottom:10px}
+h3.q{font-size:clamp(31px,3.32vw,47px);line-height:1.08;letter-spacing:-.014em;margin-bottom:14px}
+.sub>h3.q+.grid2{margin-top:26px}
+h4{font:600 16.5px/1.35 var(--sans);margin:0 0 6px}
+p{margin:0 0 1em}
+.small{font-size:16.5px;line-height:1.55} .xs{font-size:14.5px;line-height:1.5} .muted{color:var(--muted)}
+code,.code{font-family:var(--mono);font-size:.88em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+:focus-visible{outline:2px solid var(--leaf);outline-offset:3px}
+
+/* barre du haut : posée sur la photo tant qu'on est en haut de la page */
+nav.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 84%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);transition:background .25s,border-color .25s}
+nav.top .wrap{display:flex;align-items:center;gap:28px;height:56px}
+.brand{display:flex;align-items:center;gap:11px;color:var(--ink);text-decoration:none;white-space:nowrap;font:600 25.5px/1 var(--garde)}
+.links{display:flex;gap:24px;overflow-x:auto;scrollbar-width:none;flex:1;justify-content:flex-end} .links::-webkit-scrollbar{display:none}
+.links a{font-size:16.5px;color:var(--muted);text-decoration:none;white-space:nowrap;padding:16px 0 14px;border-bottom:2px solid transparent}
+.links a:hover{color:var(--ink)} .links a.on{color:var(--ink);border-color:var(--vine)}
+.langue{display:flex;flex:none;overflow:hidden;border:1px solid color-mix(in srgb,var(--ink) 34%,transparent);border-radius:99px;color:var(--muted);font-size:14.5px;line-height:30px;text-decoration:none} .langue>*{padding:0 10px;font-weight:600} .langue b{background:color-mix(in srgb,var(--ink) 15%,transparent);color:var(--ink)} .langue:hover{color:var(--ink);border-color:var(--ink)} .links+.langue{margin-right:-14px}
+.themebtn{border:0;background:none;color:var(--muted);width:32px;height:32px;cursor:pointer;flex:none;display:grid;place-items:center;border-radius:6px} .themebtn:hover{color:var(--ink)}
+.enhaut nav.top{--ink:#f3eedc;--muted:rgba(243,238,220,.9);--vine:#e9d9a6;--leaf:#b9cf8c;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;border-color:transparent}
+
+/* page de garde : la parcelle 5398 à Capian, photo IGN assombrie et dorée */
+.hero{--h:max(640px,100svh);position:relative;min-height:var(--h);margin-top:-57px;padding-top:57px;display:flex;flex-direction:column;overflow:hidden;color:#f3eedc;background:#1c2c20}
+.scene{position:absolute;inset:0;overflow:hidden}
+.cadre{position:absolute;right:0;top:50%;transform:translateY(-50%);container-type:inline-size;aspect-ratio:1440/1040;width:max(100%,calc(var(--h)*1.3847))}
+.cadre img,.cadre svg{position:absolute;inset:0;width:100%;height:100%;display:block} .cadre polygon{fill:rgba(122,35,56,.5);stroke:#f3eedc;stroke-width:2.5;stroke-linejoin:round}
+.voile{position:absolute;inset:0;pointer-events:none;background:linear-gradient(96deg,rgba(28,44,32,.93) 0%,rgba(28,44,32,.82) 32%,rgba(28,44,32,.24) 62%,rgba(28,44,32,.06) 100%),linear-gradient(180deg,rgba(28,44,32,.82) 0%,rgba(28,44,32,.66) 9%,rgba(28,44,32,0) 21%)}
+.etiquette{position:absolute;left:62.5%;top:55.2%;color:#f3eedc;text-decoration:none;font-size:clamp(11px,1.04cqw,18px);line-height:1.45;z-index:1} .etiquette b{display:block;font:600 clamp(16px,1.875cqw,36px)/1.1 var(--garde)} .etiquette:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.14em}
+.hero .wrap{position:relative;width:100%} .hero .haut{flex:1;padding-top:clamp(20px,4.4vh,60px);padding-bottom:36px;pointer-events:none} .hero .haut>*{pointer-events:auto}
+.hero h1{font:500 clamp(52px,min(7.8vw,12.6vh),128px)/.92 var(--garde);letter-spacing:-.015em;max-width:6.6em}
+.hero .lead{max-width:28.5em;margin:clamp(18px,3vh,30px) 0 0;font-size:clamp(17.5px,1.38vw,21px);line-height:1.58}
+.cherche{display:flex;gap:10px;max-width:470px;margin-top:clamp(18px,3.4vh,34px)}
+.cherche input{flex:1;min-width:0;height:54px;padding:0 24px;border:1px solid rgba(243,238,220,.5);border-radius:27px;background:rgba(28,44,32,.55);color:#f3eedc;font:inherit;font-size:17.5px} .cherche input::placeholder{color:rgba(243,238,220,.85)}
+.cherche button{height:54px;padding:0 26px;border:0;border-radius:27px;background:#f3eedc;color:#1c2c20;font:600 17.5px var(--sans);cursor:pointer;white-space:nowrap} .cherche button:hover{background:#fff}
+.hero :focus-visible,.enhaut nav.top :focus-visible{outline-color:#e9d9a6}
+.chiffres{position:relative;background:rgba(28,44,32,.5);-webkit-backdrop-filter:blur(18px) saturate(130%);backdrop-filter:blur(18px) saturate(130%);border-top:1px solid rgba(243,238,220,.26)}
+.chiffres .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+.chiffres a{color:inherit;text-decoration:none;padding:clamp(18px,2.8vh,28px) 30px clamp(18px,3vh,30px) 36px;border-left:1px solid rgba(243,238,220,.24)} .chiffres a:first-child{padding-left:0;border-left:0} .chiffres a:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.12em}
+.chiffres b{display:block;font:500 clamp(46px,5.1vw,76px)/.9 var(--garde)} .chiffres b span{font-size:.4em;margin-left:.28em} .chiffres a>span{display:block;max-width:25em;margin-top:13px;font-size:17.5px;line-height:1.5;color:rgba(243,238,220,.92)}
+
+/* sections */
+section{padding:var(--vide) 0;background:var(--voile);color:var(--ink)}
+.tete{max-width:920px;margin-bottom:clamp(32px,4.4vw,60px)} .tete p{max-width:42em;margin:20px 0 0;font-size:20px;color:var(--muted)}
+.sub{margin-top:clamp(56px,7vw,104px)} .wrap>.sub:first-child{margin-top:0} .intro{max-width:44em;color:var(--muted);margin-bottom:24px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,2.4vw,36px)} .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,2.4vw,36px)}
+.grid2>*,.grid3>*{min-width:0} .haut-20{margin-top:clamp(20px,2.4vw,36px)}
+.card,.pipe button{background:var(--card);box-shadow:inset 0 0 0 1px var(--arete),0 18px 40px -28px rgba(20,34,20,.35)}
+.card{border-radius:var(--rond);padding:clamp(18px,1.9vw,28px);min-width:0} .card p:last-child,.callout p:last-child{margin-bottom:0}
+.callout{background:var(--leaf-soft);padding:14px 18px;border-radius:10px;margin:16px 0} .callout.amber{background:var(--amber-soft)}
+.pill{display:inline-block;font:600 14.5px/1 var(--sans);padding:7px 12px;border-radius:14px} .pill i{box-shadow:0 0 0 1px rgba(255,255,255,.45);display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+figure{margin:0} figure img{width:100%;height:auto;display:block} figcaption{font-size:15.5px;line-height:1.5;color:var(--muted);margin-top:10px;max-width:70em} figure.planche{background:var(--card);box-shadow:inset 0 0 0 1px var(--arete);border-radius:var(--rond);padding:18px} figure.planche img{mix-blend-mode:multiply} .nuit figure.planche img,:root[data-theme="dark"] figure.planche img{mix-blend-mode:normal;border-radius:10px}
+img.px{image-rendering:pixelated}
+button{font:inherit}
+.btn{border:1px solid var(--line);background:var(--champ);color:var(--ink);padding:9px 17px;border-radius:22px;cursor:pointer;font-size:16.5px;font-weight:500}
+.btn:hover:not(:disabled){border-color:var(--vine)} .btn.on{background:var(--vine);border-color:var(--vine);color:var(--bg)} .btn:disabled{opacity:.4;cursor:default}
+.btns{display:flex;flex-wrap:wrap;gap:8px} .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+input[type=range]{width:100%;accent-color:var(--vine)}
+label.ctl{display:block;font-size:15.5px;color:var(--muted);margin:12px 0 2px} label.ctl b{color:var(--ink);font-weight:600}
+.chiffre{font:600 clamp(45px,5.14vw,75px)/1 var(--titre);letter-spacing:-.02em;white-space:nowrap} .chiffre span{font-size:.42em;letter-spacing:-.01em;word-spacing:0;color:var(--muted);margin-left:.28em}
+details.plus{border-top:1px solid var(--line)} details.plus:last-of-type{border-bottom:1px solid var(--line)}
+details.plus>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:20px 0;font:600 26.5px/1.25 var(--titre);} details.plus>summary::-webkit-details-marker{display:none}
+details.plus>summary::after{content:"";width:11px;height:11px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translate(-3px,-3px);flex:none;transition:transform .2s} details.plus[open]>summary::after{transform:rotate(225deg) translate(-3px,-3px)}
+details.plus>.dedans{padding:6px 0 36px}
+
+/* estimation */
+.est{display:grid;gap:18px;width:100%} .est .l{display:flex;align-items:baseline;gap:12px;margin-bottom:8px} .est .l>span:last-child{color:var(--muted);font-size:17.5px}
+.est .rail{position:relative;height:14px;background:var(--sauge);border-radius:7px} .est .rail b{position:absolute;left:0;top:0;bottom:0;background:var(--vine);border-radius:7px 0 0 7px} .est .rail i{position:absolute;top:-5px;bottom:-5px;border:solid var(--ink);border-width:0 2px} .est .rail i::after{content:"";position:absolute;left:0;right:0;top:calc(50% - 1px);height:2px;background:var(--ink)}
+.cle{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15.5px;color:var(--muted)} .cle i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:7px;vertical-align:-1px} .cle i.ic{width:14px;height:10px;border:solid var(--ink);border-width:0 2px;border-radius:0;background:linear-gradient(var(--ink),var(--ink)) center/100% 2px no-repeat}
+
+/* carte : volet à gauche, gravure plein cadre à droite */
+#carte{padding:0}
+.mapwrap{position:relative;height:clamp(640px,calc(100svh - 57px),960px);overflow:hidden}
+.mapbox{position:absolute;inset:0;background:#e6ecd9;overflow:hidden;touch-action:none}
+#map{width:100%;height:100%;display:block;cursor:grab} #map.drag{cursor:grabbing}
+.volet{position:absolute;left:0;top:0;bottom:0;width:calc(var(--bord) + 462px);padding:clamp(22px,4.4vh,46px) 26px 0 var(--bord);display:flex;flex-direction:column;background:linear-gradient(var(--voile),var(--voile)),var(--fond) 30% 50%/cover;border-right:1px solid var(--arete)}
+.volet h2{font-size:clamp(40.5px,4.17vw,62px)} .volet .tete{margin-bottom:16px} .volet .tete p{margin-top:10px;font-size:18.5px;color:var(--ink)}
+.maptools{display:grid;gap:10px}
+.maptools input::placeholder{color:var(--muted);opacity:1} .maptools input[type=search]{width:100%;height:50px;padding:0 22px;border-radius:25px;border:1px solid var(--line);background:var(--champ);color:var(--ink);font:inherit;font-size:17.5px}
+.segment{display:flex;gap:4px;padding:3px;background:var(--bg2);border-radius:22px} .segment .btn{flex:1;border:0;height:38px;padding:0 8px;background:transparent} .segment .btn.on{background:var(--vine);color:var(--bg)}
+.mapctl{position:absolute;right:18px;top:18px;display:flex;flex-direction:column;border-radius:12px;overflow:hidden;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#101d0d} .mapctl button{width:42px;height:42px;border:0;background:none;color:inherit;cursor:pointer;display:grid;place-items:center} .mapctl button:hover{background:#fff} .mapctl button+button{border-top:1px solid rgba(38,58,34,.16)}
+.maphint{position:absolute;right:74px;top:18px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:15.5px;line-height:1.4;color:#101d0d;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding:9px 16px;border-radius:20px;max-width:min(620px,calc(100% - var(--bord) - 598px))} .maphint button{border:0;padding:0;background:none;color:#7a2338;font-weight:600;text-decoration:underline;text-underline-offset:.18em;cursor:pointer}
+.maplegend{position:absolute;right:18px;bottom:18px;max-width:min(860px,calc(100% - var(--bord) - 498px));display:flex;flex-wrap:wrap;gap:1px 18px;padding:10px 20px;border-radius:20px;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#101d0d} .maplegend button{display:flex;align-items:center;gap:8px;font-size:15.5px;padding:4px 0;border:0;background:none;color:inherit;cursor:pointer;text-align:left} .maplegend button i{box-shadow:0 0 0 1px rgba(255,255,255,.4);width:13px;height:13px;border-radius:3px;display:inline-block;flex:none} .maplegend button.off{opacity:.4;text-decoration:line-through}
+.fiche{flex:1;min-height:0;overflow:auto;margin-top:14px;padding:14px 14px 18px 0;border-top:1px solid var(--line);scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.pied{padding:12px 0 16px;border-top:1px solid var(--line)}
+.fiche h3{margin:12px 0 2px;font-size:31.5px}
+.fiche .kv{display:grid;grid-template-columns:146px 1fr;gap:4px 12px;font-size:16px;line-height:1.38;margin:12px 0} .fiche .kv b{color:var(--muted);font-weight:inherit}
+.proj .p{border-top:1px solid var(--line);padding:10px 0;font-size:15px;line-height:1.45} .proj .hd{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:16px;margin-bottom:3px}
+.niv{display:flex;align-items:center;gap:6px;font-weight:500;white-space:nowrap} .niv::before{content:"";width:9px;height:9px;border-radius:50%} .n0::before{background:#55703a} .n1::before{background:#8ba95a} .n2::before{background:#d9b04a} .n3::before{background:#a3a790}
+.prio{display:flex;gap:2px;height:10px;background:var(--line);margin:8px 0;border-radius:5px;overflow:hidden} .prio i{height:100%}
+
+/* trois cas et trois échelles */
+.cas img{border-radius:var(--rond);aspect-ratio:900/954;object-fit:cover;width:100%;height:auto;display:block;margin-bottom:16px} .cas h3{font-size:30.5px;margin-bottom:6px} .cas .ou{font-size:15.5px;color:var(--muted);margin:0 0 10px}
+.faits{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,52px);margin:clamp(48px,6vw,88px) 0 0} .faits p{margin:12px 0 6px;font-size:17.5px} .src{font-size:14.5px;color:var(--muted)!important}
+.echelles{display:grid;grid-template-columns:minmax(130px,190px) repeat(3,1fr);gap:clamp(10px,1.2vw,18px)} .echelles .th h3{margin-bottom:6px} .echelles .th p{font-size:16.5px;line-height:1.5;color:var(--muted);margin:0 0 8px} .echelles img{border-radius:var(--rond);width:100%;aspect-ratio:1;display:block;height:auto} .echelles .lig{align-self:end;font-size:16.5px;line-height:1.45} .echelles .lig b{display:block;font:600 25.5px/1.15 var(--titre);margin-bottom:6px}
+
+/* étapes */
+.pipe{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:8px} .pipe button{border:0;border-radius:12px;padding:14px 16px;cursor:pointer;text-align:left;color:var(--ink);min-height:86px;display:flex;flex-direction:column;justify-content:space-between} .pipe button:hover{background:var(--bg2)} .pipe .n{font-size:14.5px;color:var(--muted)} .pipe .t{font:600 21px/1.15 var(--titre)} .pipe button.on{background:var(--vine);color:var(--bg)} .pipe button.on .n{color:inherit}
+.stepbox{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(24px,3.4vw,60px)} .stepbox h3{font-size:31.5px} .stepbox ul{padding-left:18px;margin:8px 0} .stepbox li{margin-bottom:6px}
+.io{display:grid;gap:22px;align-content:start;font-size:17px;line-height:1.5} .io b{display:block;color:var(--leaf);font-weight:600;margin-bottom:3px}
+.rules{display:grid;gap:8px;counter-reset:r;margin:10px 0;padding:0!important;list-style:none} .rules li{counter-increment:r;display:grid;grid-template-columns:22px 1fr;gap:8px} .rules li::before{content:counter(r) ".";color:var(--leaf);font-weight:600}
+.demo{display:grid;grid-template-columns:1fr 1fr 310px;gap:clamp(14px,1.8vw,28px);align-items:start} .demo>*{min-width:0} .demo canvas{width:100%;aspect-ratio:1;display:block;border-radius:var(--rond);background:var(--card)}
+.score{font:600 69.5px/1 var(--titre);letter-spacing:-.02em}
+.verdict{display:inline-block;margin-top:10px;font-weight:600;font-size:16.5px;padding:7px 14px;border-radius:16px} .verdict.ok{background:var(--leaf-soft);color:var(--ink)} .verdict.no{background:var(--amber-soft);color:var(--amber)}
+
+/* graphiques */
+.fun{display:grid;grid-template-columns:minmax(0,1fr);gap:28px} .frow .fh{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;margin-bottom:10px} .frow .fk{font-size:16.5px;color:var(--muted)} .frow .fq{font:600 24px/1.2 var(--titre)}
+.fbar{display:flex;gap:3px;height:60px;border-radius:10px;overflow:hidden} .fbar>div{color:#fff;display:flex;flex-direction:column;justify-content:center;padding:0 12px;overflow:hidden;min-width:0;white-space:nowrap} .fbar>div b{font-size:20px;line-height:1.15} .fbar>div span{font-size:14.5px} .fbar>div{background-image:repeating-linear-gradient(104deg,rgba(255,255,255,.07) 0 1.5px,transparent 1.5px 8px)!important} .fbar>div.ghost{opacity:.16} .fbar>div.hid b,.fbar>div.hid span{visibility:hidden}
+.fleg,.legend{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px;font-size:15.5px;color:var(--muted)} .fleg i,.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:7px;vertical-align:-1px}
+.fres{display:flex;gap:2px} .fres>div{border-top:5px solid;padding-top:12px;min-width:0} .fres b{display:block;font:600 clamp(23.5px,2.89vw,40.5px)/1.1 var(--titre);letter-spacing:-.014em} .fres span{font-size:16.5px;color:var(--muted)}
+.bars .b{display:grid;grid-template-columns:218px 1fr 90px;gap:14px;align-items:center;margin:11px 0;font-size:16.5px;line-height:1.3} .bars .t{display:flex;gap:2px;height:18px} .bars .t i{display:block;height:100%} .bars .t i:last-child{border-radius:0 3px 3px 0} .bars .b>span:last-child{text-align:right}
+/* un trait par tranche d'hectares, comme des rangs vus du ciel */
+.rangs{display:grid;gap:clamp(12px,1.7vw,24px)} .rangs .b{display:grid;grid-template-columns:256px 1fr 104px;gap:22px;align-items:center;font-size:18.5px;line-height:1.3} .rangs svg{display:block;width:100%;height:clamp(28px,3vw,42px);overflow:visible} .rangs path{fill:none;stroke:var(--leaf);stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke} .rangs .img path{stroke:var(--vine)} .rangs .b>span:last-child{text-align:right;font-weight:600;white-space:nowrap}
+.tps .row{display:grid;grid-template-columns:106px 1fr 84px;gap:14px;align-items:center;margin:9px 0;font-size:16.5px} .tps .bar{display:flex;gap:2px;height:24px} .tps .bar i{display:block;height:100%} .tps .row>span:last-child{text-align:right}
+.ej{display:grid} .ej button{display:grid;grid-template-columns:272px 1fr 90px;gap:14px;align-items:center;border:0;background:none;color:var(--ink);text-align:left;padding:8px 10px;margin:0 -10px;border-radius:10px;cursor:pointer;font-size:16.5px} .ej button:hover,.ej button.on{background:var(--bg2)} .ej .t{height:18px;border-radius:0 3px 3px 0} .ej .h{text-align:right}
+.statbar{display:grid;gap:8px;font-size:15.5px} .statbar .row{display:grid;grid-template-columns:198px 1fr 54px;gap:10px;align-items:center} .statbar .row.hl .lbl{font-weight:600;color:var(--ink)} .statbar .lbl{color:var(--muted)}
+.chaleur{display:grid;grid-template-columns:minmax(176px,2.9fr) repeat(6,minmax(0,1fr));gap:2px;font-size:15px} .chaleur>*{padding:5px 6px;text-align:center} .chaleur .nom{text-align:left;padding-left:0;line-height:1.25;align-self:center} .chaleur .an{color:var(--muted)}
+.courbe{width:100%;height:auto;display:block;overflow:visible} .courbe text{font:15.5px var(--sans);fill:var(--muted)} .courbe .v{fill:var(--ink);font-weight:600}
+.toplist{display:grid;max-height:690px;overflow:auto;margin-right:-10px;padding-right:10px} .toplist button{display:grid;grid-template-columns:36px 1fr 70px;gap:12px;align-items:baseline;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);padding:10px 4px;cursor:pointer;font-size:16.5px;line-height:1.4} .toplist button:hover{background:var(--bg2)} .toplist .rk{font-weight:600;color:var(--vine)}
+.ddtm{display:flex;gap:3px;height:44px;margin:20px 0 10px;border-radius:10px;overflow:hidden} .ddtm i{display:block;min-width:2px}
+.tablewrap{overflow-x:auto} table{border-collapse:collapse;width:100%;font-size:16.5px;line-height:1.5} th,td{padding:12px 18px 12px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top} th{font-weight:600;color:var(--muted);font-size:15.5px} td.num,th.num{text-align:right;white-space:nowrap} td i.c{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:9px} .dtab td:first-child{font-weight:600;min-width:170px}
+.mat{display:grid;grid-template-columns:auto 1fr 1fr;gap:4px;font-size:15.5px;margin:10px 0} .mat div{padding:14px 8px;text-align:center} .mat .h{color:var(--muted);padding:5px 8px 5px 0;align-self:center} .mat .c{font:600 38px/1 var(--titre);border-radius:8px} .mat .juste{background:var(--leaf);color:var(--bg)} .mat .faux{background:var(--bg2)}
+ul.lim{padding-left:18px;margin-bottom:0} ul.lim:not(.haut-20){margin-top:0} ul.lim li{margin-bottom:12px}
+
+/* usages, vidéo */
+.usages{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,2.6vw,44px)} .usages ul{padding-left:17px;margin:12px 0 0;font-size:17px;line-height:1.5} .usages li{margin-bottom:8px} .usages p{font-size:16.5px;color:var(--muted);margin:0}
+.howto{counter-reset:h;list-style:none;padding:0;margin:0;display:grid;gap:14px} .howto li{counter-increment:h;display:grid;grid-template-columns:26px 1fr;gap:10px} .howto li::before{content:counter(h) ".";font-weight:600;color:var(--vine)}
+.vbox{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:clamp(24px,4vw,72px);align-items:center} .vbox video{width:100%;aspect-ratio:4/5;display:block;border-radius:var(--rond);background:var(--bg2)}
+.vfail{display:grid;aspect-ratio:4/5;border:1px solid var(--line);padding:24px;align-content:center;text-align:center;color:var(--muted)} .vfail b{color:var(--ink)}
+.chap{margin:26px 0 0;padding:0;list-style:none} .chap button{width:100%;display:grid;grid-template-columns:54px 1fr;gap:12px;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);padding:12px 4px;cursor:pointer;font-size:17.5px} .chap button:hover{background:var(--bg2)} .chap button.on{font-weight:600} .chap .t{color:var(--vine)}
+.skills{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:16.5px}
+ol.sources{padding-left:20px;font-size:16.5px;max-width:60em} ol.sources li{margin-bottom:10px}
+footer{--fond:url(img/vignes_sombre.webp);padding:64px 0 84px;font-size:16px;color:#d0dcbe}
+option{background:#fdfef9;color:#101d0d} footer p{max-width:60em;margin:0 0 8px} footer b{color:#f4f7ea;font:600 26.5px/1.3 var(--titre)}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} nav.top{transition:none}}
+@media (max-width:1280px){.maplegend button{font-size:14.5px}}
+@media (max-width:1100px){.usages{grid-template-columns:1fr 1fr} .demo{grid-template-columns:1fr 1fr} .demo .ctrl{grid-column:1/-1}}
+@media (max-width:960px){
+  .mapwrap{height:auto;display:flex;flex-direction:column} .volet{display:contents} .volet>.tete{order:1;padding:52px var(--pad) 0} .volet>.maptools{order:2;padding:0 var(--pad) 18px} .mapbox{order:3;position:relative;height:68svh;min-height:420px} .maplegend{order:4;position:static;max-width:none;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;color:var(--ink);padding:12px var(--pad)} .fiche{order:5;overflow:visible;margin:0;padding:24px var(--pad) 28px} .pied{order:6;padding:14px var(--pad) 28px}
+  .mapctl{right:14px;top:14px} .maphint{left:14px;right:70px;top:14px;max-width:none;width:fit-content;font-size:14.5px}
+  .grid2,.stepbox,.vbox,.faits{grid-template-columns:1fr} .vbox>div:first-child{max-width:430px} .pipe{grid-template-columns:repeat(3,1fr)}
+  .cas3{grid-template-columns:1fr} .echelles{grid-template-columns:repeat(3,1fr)} .echelles .vide{display:none} .echelles .lig{grid-column:1/-1;margin-top:18px}
+}
+@media (max-width:1100px){.voile{background:linear-gradient(96deg,rgba(28,44,32,.93) 0%,rgba(28,44,32,.84) 40%,rgba(28,44,32,.24) 66%,rgba(28,44,32,.06) 100%),linear-gradient(180deg,rgba(28,44,32,.82) 0%,rgba(28,44,32,.66) 9%,rgba(28,44,32,0) 21%)}}
+@media (max-width:860px){ /* page de garde empilée : texte, photo, chiffres */
+  .brand span{display:none} .links{gap:18px;justify-content:flex-start}
+  .hero{min-height:0} .hero .haut{flex:none;order:1;padding-top:26px;padding-bottom:26px} .chiffres{order:3;background:#1c2c20}
+  .scene{position:relative;inset:auto;order:2;height:68vw} .cadre{width:150vw;top:-5vw;transform:none} .voile{background:linear-gradient(180deg,#1c2c20 0%,rgba(28,44,32,.1) 26%,rgba(28,44,32,0) 100%)}
+}
+@media (max-width:640px){
+  body{font-size:17.5px} nav.top .wrap{gap:18px}
+  .hero h1{font-size:clamp(50px,15vw,72px)}
+  .scene{height:92vw} .cadre{width:200vw;top:-15vw}
+  .etiquette{left:61%} .cherche input{padding:0 4px 0 18px} .cherche input::-webkit-calendar-picker-indicator{display:none!important} .chiffres .wrap{grid-template-columns:1fr} .chiffres a,.chiffres a:first-child{padding:18px 0 20px;border:0} .chiffres a+a{border-top:1px solid rgba(243,238,220,.2)} .chiffres b{font-size:56.5px} .chiffres a>span{margin-top:8px}
+  .usages,.grid3,.demo{grid-template-columns:1fr} .pipe{grid-template-columns:1fr 1fr}
+  .echelles .th p{display:none} .echelles .th h3{font-size:15.5px;line-height:1.25}
+  .rangs .b{grid-template-columns:1fr auto;gap:5px 14px;font-size:17px} .rangs svg{grid-column:1/-1;grid-row:2;height:26px}
+  .bars .b{grid-template-columns:118px 1fr 72px;gap:10px;font-size:15.5px} .ej button{grid-template-columns:1fr 76px} .ej .t{grid-column:1/-1;grid-row:2;height:10px} .tps .row{grid-template-columns:80px 1fr 68px;gap:8px;font-size:14.5px} .statbar .row{grid-template-columns:130px 1fr 46px}
+  .courbe text{font-size:22px} .cherche button{padding:0 14px}
+  .chaleur{font-size:13px;grid-template-columns:minmax(84px,1.5fr) repeat(6,minmax(0,1fr))} .chaleur>*{padding:4px 0}
+  .fbar{height:54px} .fbar>div{padding:0 7px} .fbar>div b{font-size:15.5px} .fiche .kv{grid-template-columns:128px 1fr}
+}
+</style>
+</head>
+<body class="enhaut">
+<nav class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Uprooted vineyards, top of page"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><g fill="var(--vine)"><circle cx="3.2" cy="3.2" r="3"/><circle cx="11" cy="3.2" r="3"/><circle cx="18.8" cy="3.2" r="3"/><circle cx="3.2" cy="11" r="3"/><circle cx="18.8" cy="11" r="3"/><circle cx="3.2" cy="18.8" r="3"/><circle cx="11" cy="18.8" r="3"/><circle cx="18.8" cy="18.8" r="3"/></g><circle cx="11" cy="11" r="2.3" fill="none" stroke="var(--leaf)" stroke-width="1.5"/></svg><span>Uprooted vineyards</span></a>
+    <div class="links" id="navlinks">
+      <a href="#carte">Map</a><a href="#probleme">Problem</a><a href="#methode">Method</a><a href="#resultats">Results</a><a href="#fiabilite">Reliability</a><a href="#usages">Uses</a>
+    </div>
+    <a class="langue" id="langue" href="index.html" hreflang="fr" lang="fr" aria-label="Lire cette page en français"><span>FR</span><b>EN</b></a>
+    <button class="themebtn" id="theme" aria-label="Change theme"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="scene"><div class="cadre">
+    <img src="img/couverture.webp" srcset="img/couverture_1080.webp 1080w, img/couverture.webp 2160w" sizes="(max-width:860px) 100vw, max(100vw,139svh)" width="2160" height="1560" alt="Hillsides at Capian seen from the air, golden vine rows around an uprooted plot" fetchpriority="high">
+    <svg viewBox="0 0 1440 1040" aria-hidden="true"><polygon points="1257,243 1261,246 1300,249 1300,352 1292,355 1279,398 1236,465 1235,494 1196,505 1193,509 1202,624 1183,625 1150,667 1121,668 1114,679 890,700 879,627 857,613 858,561 1049,507 1062,463 1082,453 1106,376 1137,334 1139,302 1146,300 1160,257 1181,236 1204,160 1235,161 1236,231 1239,235 1256,236"/></svg>
+  </div><div class="voile"></div><div class="cadre" style="pointer-events:none"><a class="etiquette" style="pointer-events:auto" href="#parcelle-5398"><b>Plot no. 5398, Capian</b>8.6&nbsp;ha, under vine until 2020</a></div></div>
+  <div class="wrap haut">
+    <h1>What becomes of uprooted vineyards?</h1>
+    <p class="lead">Between 2019 and 2024, 8,501 plots in the Entre-deux-Mers, near Bordeaux, stopped being declared as vineyard under the CAP, the EU’s farm policy. Satellite and aerial images show which ones were really uprooted, what they have become and where to start.</p>
+    <form class="cherche" id="hform"><label class="sr" for="hq">Commune</label><input id="hq" list="communes" placeholder="Your commune" autocomplete="off"><button>See on the map</button></form>
+  </div>
+  <div class="chiffres"><div class="wrap" id="answers"></div></div>
+</header>
+
+<section id="carte" class="nuit">
+  <div class="mapwrap">
+    <div class="mapbox"><canvas id="map" aria-label="Map of the plots"></canvas>
+      <div class="mapctl">
+        <button id="zin" aria-label="Zoom in"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <button id="zout" aria-label="Zoom out"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <button id="zfit" aria-label="Full view"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg></button>
+      </div>
+      <div class="maphint"><span id="mapsrc"></span><button id="vue" hidden></button></div>
+    </div>
+    <div class="volet" id="volet">
+      <div class="tete"><h2>Every plot has its&nbsp;own&nbsp;record</h2><p>Search for a commune or click on a plot.</p></div>
+      <div class="maptools">
+        <input type="search" id="q" list="communes" placeholder="Targon, Créon, Saint-Émilion…" aria-label="Search for a commune"><datalist id="communes"></datalist>
+        <div class="segment" id="layers" role="group" aria-label="Map layer"><button class="btn on" data-l="dev">Status</button><button class="btn" data-l="enj">Biodiversity</button><button class="btn" data-l="prio">Priority</button></div>
+      </div>
+      <aside class="fiche" id="fiche" aria-live="polite"></aside>
+      <div class="pied"><button class="btn" id="csv">Download the table (CSV)</button></div>
+    </div>
+    <div class="maplegend" id="mleg"></div>
+  </div>
+</section>
+
+<section id="probleme">
+  <div class="wrap">
+    <div class="tete"><h2>Leaving the CAP does not mean uprooted</h2>
+      <p>The CAP declaration is the most complete open source on farm plots. When a vineyard disappears from it, three situations are possible, and the declaration only explains one of them. The three plots below were all last declared as vineyard in 2022.</p></div>
+    <div class="grid3 cas3">
+      <div class="cas"><img src="img/cas_prairie.webp" width="900" height="954" alt="Engraving of a plot without rows, in solid green, surrounded by vines and woodland" loading="lazy"><h3>Converted and declared</h3><p class="ou"><a href="#parcelle-5265">Plot 5265</a>, Targon, grassland</p><p class="small">The declaration is enough to know that it became fallow, grassland or a crop.</p></div>
+      <div class="cas"><img src="img/cas_vigne.webp" width="900" height="954" alt="Engraving of a plot striped with regular vine rows" loading="lazy"><h3>Still under vine</h3><p class="ou"><a href="#parcelle-6619">Plot 6619</a>, Rimons, no longer declared</p><p class="small">The rows are there. Counting it as uprooted would send someone into the field for nothing.</p></div>
+      <div class="cas"><img src="img/cas_friche.webp" width="900" height="954" alt="Engraving of a plot without rows, in solid wine red, dotted with bushes" loading="lazy"><h3>Uprooted, nothing declared since</h3><p class="ou"><a href="#parcelle-5522">Plot 5522</a>, Cazaugitat, overgrown</p><p class="small">Bushes are moving in and the CAP no longer says anything. This is the blind spot the tool sheds light on.</p></div>
+    </div>
+    <p class="src" style="margin-top:14px">Engravings computed from IGN aerial photos of May 2024, each line follows a row, a hedge or a bush. The plot number opens its record and the real photo.</p>
+    <div class="faits">
+      <div><div class="chiffre">≈&nbsp;21,000<span>ha</span></div><p>of vineyards uprooted in Gironde from August 2023 to May 2026, including 12,284&nbsp;ha with public aid and about 8,700&nbsp;ha without.</p><p class="src">Agreste Nouvelle-Aquitaine, <i>Essentiel</i> no. 80, June 2026 (in French).</p></div>
+      <div><div class="chiffre">34.9<span>%</span></div><p>of the plots declared as vineyard in 2022 are no longer declared at all in 2025. 53.5% are still vineyard and 11.6% are declared as something else.</p><p class="src">Agreste Nouvelle-Aquitaine, <i>Essentiel</i> no. 80, June 2026 (2025 CAP data, in French).</p></div>
+      <div><div class="chiffre">≈&nbsp;4,400<span>ha</span></div><p>offered to Foncière d’avenir en Gironde (430 applications, more than 6,500 parcels), which is looking for land freed up by uprooting.</p><p class="src">Préfecture de Nouvelle-Aquitaine, 19 June 2026; R. Lecocq, Pleinchamp, 15 July 2026 (in French).</p></div>
+    </div>
+    <div class="grid2 sub" style="align-items:center">
+      <div>
+        <h3 class="q">1,600&nbsp;km² between the Garonne and the Dordogne</h3>
+        <p>The area is a square with 40&nbsp;km sides centred on the Entre-deux-Mers (0.20° west, 44.75° north). It extends into the Libourne area north of the Dordogne and into the Graves west of the Garonne.</p>
+        <p><b id="zonetxt"></b></p>
+        <p class="muted">The method can be applied to another area by changing its centre and size.</p>
+      </div>
+      <figure><img class="px" src="img/occupation_sol.webp" width="475" height="475" alt="Land cover map of the study area at 10 m" loading="lazy" style="max-width:560px"><figcaption>Land cover read by the model on Sentinel-2 images. Vineyards and orchards in ochre, forest in dark green, grassland in light green, crops in pale gold, buildings in grey, water in blue.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="methode" class="nuit">
+  <div class="wrap">
+    <div class="tete"><h2>From 786&nbsp;km up to the vine rows</h2>
+      <p>No single image is enough. The satellite comes back every five days but its pixels are 10&nbsp;m wide. The aerial photo shows every row but was taken on one day only, 11 May 2024. The tool combines the two over the same 80&nbsp;m window.</p></div>
+    <div class="echelles">
+      <div class="vide"></div>
+      <div class="th"><h3>Sentinel-2, 10&nbsp;m per pixel</h3><p>A row is impossible to see. How the colour changes over three years tells us about the crop and its upkeep.</p></div>
+      <div class="th"><h3>Aerial photo, 20&nbsp;cm per pixel</h3><p>The rows appear, with the grass strips between them.</p></div>
+      <div class="th"><h3>Fourier spectrum</h3><p>A regular pattern comes down to a few sharp dots. Without rows, everything blurs.</p></div>
+      <div class="lig"><b>Vines still standing</b><a href="#parcelle-6619">Plot 6619</a>, Rimons</div>
+      <img class="px" src="img/vigne_10m.png" width="8" height="8" alt="Eight by eight pixels, almost uniform in colour" loading="lazy"><img src="img/vigne_20cm.webp" width="560" height="560" alt="Parallel vine rows" loading="lazy"><img src="img/vigne_spectre.webp" width="560" height="560" alt="Dark spectrum with bright aligned dots, the strongest one circled" loading="lazy">
+      <div class="lig"><b>Uprooted, overgrown</b><a href="#parcelle-5522">Plot 5522</a>, Cazaugitat</div>
+      <img class="px" src="img/arrachee_10m.png" width="8" height="8" alt="Eight by eight pixels, with one greener patch" loading="lazy"><img src="img/arrachee_20cm.webp" width="560" height="560" alt="Uneven ground with bushes, no rows" loading="lazy"><img src="img/arrachee_spectre.webp" width="560" height="560" alt="Diffuse spectrum, no sharp dot" loading="lazy">
+    </div>
+    <p class="src" style="margin-top:14px">Sentinel-2 image of 10 August 2024 and IGN aerial photo of May 2024, colours softened. Spectrum computed on the original photo, with the tool’s settings.</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="sub">
+      <h3 class="q">A starting point, then five steps</h3>
+      <p class="intro">Click on a step to see what it does, its settings and why it exists.</p>
+      <div class="pipe" id="pipe"></div>
+      <div class="card stepbox" id="stepbox"></div>
+    </div>
+
+    <div class="sub" id="demo">
+      <h3 class="q">Try the row detection</h3>
+      <p class="intro">This page runs the tool’s calculation live on a simulated image with 64&nbsp;m sides. Change the spacing, the contrast or the noise and watch the score react.</p>
+      <div class="btns" id="presets" style="margin-bottom:18px"></div>
+      <div class="demo">
+        <div><canvas id="cimg" width="256" height="256"></canvas><p class="xs muted" style="margin-top:8px">Simulated image, 64 × 64&nbsp;m</p></div>
+        <div><canvas id="cfft" width="256" height="256"></canvas><p class="xs muted" style="margin-top:8px">Spectrum. The rings mark the 4&nbsp;m and 1&nbsp;m periods, the small circle marks the peak selected.</p></div>
+        <div class="ctrl">
+          <div class="small muted">Row score</div><div class="score" id="sval">…</div><div class="verdict" id="sverd">…</div>
+          <p class="small muted" id="sinfo" style="margin-top:10px"></p>
+          <label class="ctl" for="rp">Row spacing <b id="lp">2.0 m</b></label><input type="range" id="rp" min="1.4" max="3.2" step="0.1" value="2">
+          <label class="ctl" for="ra">Direction <b id="la">30°</b></label><input type="range" id="ra" min="0" max="175" step="5" value="30">
+          <label class="ctl" for="rc">Foliage contrast <b id="lc">1.0</b></label><input type="range" id="rc" min="0.1" max="1.2" step="0.05" value="1">
+          <label class="ctl" for="rb">Noise, shadows <b id="lb">0.5</b></label><input type="range" id="rb" min="0" max="2" step="0.1" value="0.5">
+        </div>
+      </div>
+    </div>
+
+    <div class="sub" id="regles">
+      <h3 class="q">Readable rules, open to discussion</h3>
+      <p class="intro">Conservation interests, projects and priority follow expert rules, with every threshold shown. They are not calibrated on field data and still need to be validated with farm advisers.</p>
+      <div class="tabs" id="rtabs"></div>
+      <div id="rbox"></div>
+    </div>
+  </div>
+</section>
+
+<section id="resultats">
+  <div class="wrap">
+    <div class="tete"><h2 id="restit"></h2><p id="restxt"></p></div>
+
+    <div id="r1">
+      <h3 class="q">Which ones were really uprooted?</h3>
+      <p class="intro">Each bar shows the whole area no longer declared as vineyard, split a little more finely at each step.</p>
+      <div class="card"><div class="fun" id="fun"></div><p class="xs muted" style="margin:18px 0 0">Hectares rounded to the nearest unit, so a sum may differ from the total by one hectare.</p></div>
+      <div class="grid2 haut-20">
+        <div><h3>What the map counts, and what we estimate</h3><p id="esttxt"></p></div>
+        <div><h3>Why so many “missing” vineyards are still there</h3><p>A plot can leave the CAP without being uprooted, for example if it is simply no longer declared. The tool does not say why. It finds that these plots show clear rows or a perennial crop signal on the images. Without this sorting, more than half of a list of “uprooted vineyards” drawn from the CAP would be false leads (<span id="whyn"></span>).</p></div>
+      </div>
+    </div>
+
+    <div class="sub" id="r2">
+      <h3 class="q">What have they become?</h3>
+      <p class="intro" id="devtitle"></p>
+      <div class="rangs" id="dev"></div>
+      <div class="legend" id="devleg" style="margin-top:26px;font-size:16.5px"></div>
+      <p class="small muted" id="devnote" style="margin:18px 0 0;max-width:62em"></p>
+      <div class="grid2" style="margin-top:clamp(40px,5vw,72px)">
+        <div class="card tps"><h3>Over time, plots drop out of the CAP</h3><p class="small muted">Status of the uprooted area by number of years since it was last declared as vineyard, as read in 2024.</p><div id="tps"></div><div class="legend" id="tpsleg"></div><ul class="lim small" id="tpstxt" style="margin-top:24px"></ul></div>
+        <div><h3>The twenty most affected communes</h3><p class="small muted">Hectares uprooted by commune and by first year without declared vines. The year 2024 is underestimated, because a vineyard dropped from the latest RPG is counted as standing until the images show it was uprooted.</p><div class="chaleur" id="chaleur"></div></div>
+      </div>
+    </div>
+
+    <div class="sub" id="r3">
+      <h3 class="q">What can be done with them, and where to start?</h3>
+      <div class="grid2">
+        <div class="card">
+          <h3 id="ejtitle"></h3>
+          <p class="small muted">Click on a row to see the exact rule.</p>
+          <div class="ej" id="ej"></div>
+          <div class="callout" id="ejdef" style="margin-bottom:0"></div>
+        </div>
+        <div class="card"><h3>What is realistic, by type of project</h3><div class="bars" id="proj"></div><div class="legend" id="projleg"></div>
+          <div class="callout amber" style="margin-top:22px"><p class="small"><b>Before any project on a former vineyard</b>, each record recommends soil tests, including copper left by vine treatments, and an auger sample to check for waterlogging.</p></div></div>
+      </div>
+      <div class="card haut-20"><h3>What stands in the way</h3><p class="small muted" style="max-width:52em">Uprooted area affected by each obstacle. A small plot can be merged with its neighbours, a waterlogged soil can be drained, water can be brought in. A steep slope or a permanently saturated soil is hard to work around. One plot can have several obstacles.</p>
+        <div class="grid2" id="freins"></div><div class="legend" id="freinsleg"></div></div>
+      <div class="grid2 haut-20">
+        <div class="card"><h3>The 20 plots to look at first</h3><p class="small muted">Score out of 100, made up of area (35%), ecological value (25%), years without management (25%) and the possibility of merging with neighbouring plots (15%). Click to see the plot on the map.</p><div class="toplist" id="toplst"></div></div>
+        <div>
+          <div class="card"><h3>Half of the plots make up 80% of the area</h3><p class="small muted">Cumulative share of the uprooted area, from the largest plots to the smallest.</p><div id="courbe"></div></div>
+          <ul class="lim haut-20" id="projtxt"></ul>
+        </div>
+      </div>
+      <div class="haut-20">
+        <details class="plus"><summary>Detailed conservation maps and robustness test</summary><div class="dedans"><div class="tabs" id="biotabs"></div><figure class="planche" id="biofig"></figure></div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="fiabilite" class="nuit">
+  <div class="wrap">
+    <div class="tete"><h2>Two checks, measured limits</h2>
+      <p>The first check compares the tool with my own eye, on the same images. The second compares it with uprootings recorded independently.</p></div>
+    <div class="grid2">
+      <div class="card">
+        <h3>Visual check, on two dates</h3>
+        <p class="small">On a sample of plots, I note what the image shows (vines or uprooted) and compare it with the tool’s verdict.</p>
+        <div class="grid2" id="mats" style="gap:20px"></div>
+        <p class="small" id="valtxt" style="margin-top:16px"></p>
+      </div>
+      <div>
+        <h3>An area corrected for the map’s errors</h3>
+        <p>Candidate plots are sorted into four groups, depending on whether rows are detected and whether the satellite sees a perennial crop. In each group, the share really uprooted, measured by eye, is applied to the whole area. This is the method of Olofsson et al. (2014), widely used in remote sensing.</p>
+        <p>The margin of error comes from a <i>bootstrap</i>. The calculation is repeated 2,000 times by resampling the checked plots, and the middle 95% of results are kept.</p>
+        <div id="est2"></div>
+      </div>
+    </div>
+    <figure class="planche haut-20"><img src="img/en/avant_apres.webp" width="1429" height="1107" alt="Three typical plots seen on four dates" loading="lazy"><figcaption>Three typical plots on four dates (SPOT 2023, SPOT 2024, aerial photo of May 2024, SPOT 2025). The first was uprooted and became fallow, the second was dropped from the latest RPG with rows still clear, the third is no longer declared but still under vine. IGN imagery.</figcaption></figure>
+    <div class="card haut-20">
+      <h3>Test on the uprootings recorded by the DDTM</h3>
+      <p class="small" style="max-width:56em">The DDTM, the State’s local office for agriculture in Gironde, publishes the cadastral parcels uprooted with plant-health aid (first wave, applications from 20 November to 20 December 2023, against the vine disease flavescence dorée). These uprootings are certain and were recorded without the tool.</p>
+      <div class="ddtm" id="ddtmbar"></div>
+      <div class="grid3" style="margin:26px 0 20px" id="ddtmk"></div>
+      <div class="tablewrap"><table><thead><tr><th>What the tool says</th><th class="num">ha</th><th>Reading</th></tr></thead><tbody id="ddtmtab"></tbody></table></div>
+    </div>
+    <div class="grid2 sub">
+      <div><h3 class="q">What the tool does well</h3><ul class="lim" id="okl"></ul></div>
+      <div><h3 class="q">Its limits</h3><ul class="lim" id="kol"></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="usages">
+  <div class="wrap">
+    <div class="tete"><h2>Knowing where to look before going into the field</h2>
+      <p>The tool says what is likely, what stands in the way and what still needs checking. The decision belongs to the people on the ground.</p></div>
+    <div class="usages">
+      <div><h3>Farm advisers</h3><p>Chambers of agriculture, consultancies</p><ul><li>Prepare a diversification assessment with the plot’s slope, soil, water and obstacles.</li><li>Find plots that could be merged for a joint project (livestock, market gardening).</li></ul></div>
+      <div><h3>Local authorities</h3><p>Communes and groups of communes</p><ul><li>Keep track of unmanaged plots and abandoned vineyards in their area.</li><li>Inform a local zoning plan (PLU) or a land strategy with a map updated every year.</li></ul></div>
+      <div><h3>Land agencies</h3><p>SAFER, Foncière d’avenir en Gironde</p><ul><li>Find land freed up by uprooting, including land that no longer appears in the CAP.</li><li>Rule out vineyards that are still standing from the start.</li></ul></div>
+      <div><h3>Naturalists</h3><p>Conservation bodies, associations, site managers</p><ul><li>Target wetlands, woodland edges and the spontaneous vegetation that is settling in.</li><li>Prioritise field visits.</li></ul></div>
+    </div>
+    <div class="grid2 sub">
+      <div><h3 class="q">How to use it</h3>
+        <ol class="howto">
+          <li><span><b>Open the map</b> and search for your commune.</span></li>
+          <li><span><b>Read the record</b> of each plot, with the reasons behind each verdict.</span></li>
+          <li><span><b>Export</b> the CSV table of all plots, ranked by priority, with their coordinates for a spreadsheet or QGIS.</span></li>
+          <li><span><b>Check in the field</b> and talk to the farmers before any decision.</span></li>
+          <li><span><b>Update</b> every year with the new RPG and new images.</span></li>
+        </ol>
+      </div>
+      <div><h3 class="q">What comes next</h3>
+        <ul class="lim">
+          <li><b>See partial uprootings</b> by measuring rows in 30&nbsp;m windows inside each plot.</li>
+          <li><b>Estimate by points</b> rather than by plots, to correct for partial uprootings too.</li>
+          <li><b>Follow changes over time</b> by reading the rows again on each new aerial photo.</li>
+          <li><b>Validate the rules</b> for projects and conservation interests with advisers and naturalists, then recalibrate them.</li>
+          <li><b>Extend</b> to the whole of Gironde, the script also works by département.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="video" class="nuit">
+  <div class="wrap vbox">
+    <div>
+      <video id="vid" controls playsinline preload="metadata" poster="videos/vignes_arrachees.jpg"><source id="vsrc" src="videos/vignes_arrachees.mp4" type="video/mp4"></video>
+      <div class="vfail" id="vfail" hidden><p><b>The video could not be loaded.</b></p><p class="small">The file <code>videos/vignes_arrachees.mp4</code> is missing or your browser cannot play this format. The rest of the site works without it.</p></div>
+    </div>
+    <div><h2>The project in a 5-minute video</h2><p class="muted" style="margin:18px 0 0">No sound, on-screen text in French. Click on a chapter to go straight to it.</p><ul class="chap" id="chap"></ul></div>
+  </div>
+</section>
+
+<section id="technique">
+  <div class="wrap">
+    <div class="tete"><h2>Data and processing</h2><p>All the data are open and combined plot by plot. The checks are done by photo-interpretation.</p></div>
+    <details class="plus" id="donnees"><summary>The data used</summary><div class="dedans">
+      <div class="tablewrap"><table class="dtab">
+        <thead><tr><th>Data</th><th>Producer</th><th>Resolution, dates</th><th>Role in the tool</th></tr></thead>
+        <tbody>
+          <tr><td>French land parcel register (RPG)</td><td>IGN, ASP</td><td>Declared plots, 2018 to 2024, then 2025</td><td>Find the plots declared as vineyard, then no longer; read what is declared instead. The 2025 declaration is shown in each record, without changing the classification.</td></tr>
+          <tr><td>Sentinel-2 L2A</td><td>Copernicus, via Microsoft Planetary Computer</td><td>10&nbsp;m, 10 bands, 2023 to 2025; scenes with less than 70% cloud; about <span id="obs"></span> cloud-free observations per pixel</td><td>Land cover map, mowing, bare soil, NDVI trend.</td></tr>
+          <tr><td>BD ORTHO</td><td>IGN</td><td>20&nbsp;cm (read at 25&nbsp;cm per pixel), taken on 11 May 2024</td><td>See the vine rows.</td></tr>
+          <tr><td>BD TOPO, BD Forêt, OCS GE</td><td>IGN</td><td>Vector</td><td>Training examples for the model (forest, water, buildings, crops), distance to forest.</td></tr>
+          <tr><td>Protected sites and habitats</td><td>INPN (PatriNat), IGN</td><td>ZNIEFF 1 and 2, Natura 2000, biotope protection orders, reserves, wetlands and sensitive grassland under CAP rules (GAEC), hedges</td><td>Ecological index and main conservation interest.</td></tr>
+          <tr><td>Species observed</td><td>GBIF, OpenObs (MNHN)</td><td>2&nbsp;km grid cells, observations from 2000 to 2026; species from near threatened to critically endangered (IUCN)</td><td>“Threatened species” component of the index.</td></tr>
+          <tr><td>Water, soils, hazards</td><td>BD TOPO, INRAE soil map, SoilGrids (ISRIC), Géorisques</td><td>Streams, waterlogging, modelled pH and carbon, flood zones, clay, cavities</td><td>Project constraints, recommended soil tests.</td></tr>
+          <tr><td>Planning</td><td>Géoportail de l’urbanisme</td><td>Local zoning plans (PLU), easements</td><td>Planning context in each record.</td></tr>
+          <tr><td>Visual checks</td><td>Photo-interpretation</td><td>138 plots on the May 2024 aerial photo, 131 on images from 2026</td><td>Tune the model, correct the area estimate.</td></tr>
+          <tr><td>Plant-health uprooting, first wave</td><td>DDTM of Gironde (data.gouv.fr)</td><td>Cadastral parcels, applications of late 2023, Licence Ouverte 2.0</td><td>Independent validation.</td></tr>
+        </tbody>
+      </table></div>
+      <figure class="planche haut-20"><img src="img/en/dalle.webp" width="1172" height="830" alt="Six Sentinel-2 variables over a 5 km tile" loading="lazy"><figcaption>A 5&nbsp;km tile seen by Sentinel-2, with six of the model’s 108 variables.</figcaption></figure>
+    </div></details>
+    <details class="plus" id="code"><summary>The processing, step by step</summary><div class="dedans">
+      <p style="max-width:52em">A single Python file (7,795 lines, 256 functions) and a commented notebook that calls it step by step. It runs on Onyxia (SSP Cloud), resumes where it stopped and can be applied to another area by changing two parameters.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Step</th><th>What it does</th><th>What it writes</th></tr></thead>
+        <tbody>
+          <tr><td>1. Area</td><td>Study square split into 81 tiles of 5&nbsp;km, processed one by one</td><td class="code">0_zone/</td></tr>
+          <tr><td>2. Databases</td><td>Downloads RPG 2018 to 2024, BD TOPO, BD Forêt, OCS GE, protected sites, soils, hazards, hedges, PLU</td><td class="code">1_references/</td></tr>
+          <tr><td>3. Sentinel-2</td><td>Searches for images from 2023 to 2025 (STAC catalogue) and computes seasonal composites, indices, series and mowing per pixel</td><td class="code">2_sentinel2/</td></tr>
+          <tr><td>4. Examples</td><td>Turns the databases into training examples (9 classes), eroding the edges</td><td class="code">3_apprentissage/</td></tr>
+          <tr><td>5. Model</td><td>Random forest of 300 trees, cleaning of doubtful examples, block cross-validation</td><td class="code">modele/</td></tr>
+          <tr><td>6. Map</td><td>Predicts each tile, then assembles the 10&nbsp;m mosaic</td><td class="code">4_cartes/</td></tr>
+          <tr><td>7. Plots</td><td>Finds the vineyards dropped from the RPG, splits the blocks, computes status, conservation interests, projects and priority</td><td class="code">parcelles_arrachees.gpkg</td></tr>
+          <tr><td>7b. Correction</td><td>Measures the rows on the aerial photo, tunes the model, corrects, estimates the area</td><td class="code">chiffre_cle.json</td></tr>
+          <tr><td>8. Report</td><td>QGIS checking layers, web map, figures, HTML report</td><td class="code">5_resultats/</td></tr>
+          <tr><td>Validation</td><td>Compares the tool with the DDTM uprootings and corrects recall with the checks</td><td class="code">validation/</td></tr>
+          <tr><td>Export</td><td>Gathers the data for this site</td><td class="code">site_donnees.zip</td></tr>
+        </tbody>
+      </table></div>
+<div class="grid2 haut-20"><div><h3>Engineering choices</h3>
+        <ul class="lim small">
+          <li><b>Resuming.</b> Any step already computed is read back instead of being redone, and the row scores are kept plot by plot.</li>
+          <li><b>Unreliable network.</b> Each request is retried up to 6 times with a doubling delay. A WFS request that returns the maximum number of objects is split into four, recursively, until it is complete.</li>
+          <li><b>Memory.</b> The mosaic is stored as 16-bit integers and read strip by strip; the tiles free their images as they go.</li>
+          <li><b>Speed.</b> Aerial photos downloaded in parallel (4 threads), calculations vectorised with NumPy and SciPy.</li>
+          <li><b>Validation.</b> Cross-validation by spatial blocks (2.5&nbsp;km for the map, 2&nbsp;km for the vine model), so as never to test on the neighbours of a training example.</li>
+          <li><b>Tests.</b> An automatic test runs the correction, the indices, the estimate and the report on a small fictional area, offline.</li>
+          <li><b>Traceability.</b> Each run adds a line to the log (threshold, method, key figures).</li>
+        </ul></div><div><h3>Skills involved</h3><div class="skills" style="margin-top:12px">
+        <span><b>Remote sensing</b>, Sentinel-2 series, indices, composites</span> <span><b>Machine learning</b>, random forest, logistic regression, spatial cross-validation</span> <span><b>Signal processing</b>, 2D Fourier transform</span> <span><b>Statistics</b>, area estimation, bootstrap</span> <span><b>GIS</b>, GeoPandas, Rasterio, WFS and WMS services, QGIS</span> <span><b>Agronomy</b>, soils, water, project constraints</span> <span><b>Decision support</b>, conservation interests, obstacles, priorities</span>
+      </div><p class="small muted" style="margin-top:18px">Libraries: GeoPandas, Shapely, Rasterio, odc-stac and pystac, scikit-learn, SciPy, NumPy, pandas, Matplotlib. Run on Onyxia, MinIO storage.</p></div></div>
+    </div></details>
+    <details class="plus" id="sources"><summary>Sources of the figures</summary><div class="dedans">
+      <ol class="sources">
+      <li>Agreste Nouvelle-Aquitaine, <i>Essentiel</i> no. 80, “La filière viticole girondine: chiffres clés”, June 2026 (in French). <a href="https://draaf.nouvelle-aquitaine.agriculture.gouv.fr/IMG/pdf/essentiel_no80_-_la_filiere_viticole_girondine___chiffres_cles.pdf" target="_blank" rel="noopener">PDF</a></li>
+      <li>Préfecture de Nouvelle-Aquitaine, “Ouverture du dispositif d’arrachage sanitaire en Gironde”, November 2023 (in French). <a href="https://www.prefectures-regions.gouv.fr/nouvelle-aquitaine/Actualites/Ouverture-du-dispositif-d-arrachage-sanitaire-en-Gironde" target="_blank" rel="noopener">Link</a></li>
+      <li>Préfecture de Nouvelle-Aquitaine, “Foncière d’avenir en Gironde: avec 430 dossiers déposés, l’appel à manifestation d’intérêt…”, 19 June 2026 (in French). <a href="https://www.prefectures-regions.gouv.fr/nouvelle-aquitaine/Actualites/Fonciere-d-avenir-en-Gironde-Avec-430-dossiers-deposes-l-appel-a-manifestation-d-interet" target="_blank" rel="noopener">Link</a></li>
+      <li>R. Lecocq, “Foncière d’avenir en Gironde: 4400 ha potentiellement concernés”, Pleinchamp, 15 July 2026 (in French). <a href="https://www.pleinchamp.com/actualite/fonciere-d-avenir-en-gironde-4400-ha-potentiellement-concernes" target="_blank" rel="noopener">Link</a></li>
+      <li>DDTM de la Gironde, “Dispositif d’arrachage sanitaire des vignes en Gironde en renaturation et diversification, première vague”, data.gouv.fr, Licence Ouverte 2.0, updated 4 June 2026 (in French). <a href="https://www.data.gouv.fr/datasets/dispositif-darrachage-sanitaire-des-vignes-en-gironde-en-renaturation-et-diversification-premiere-vague-1" target="_blank" rel="noopener">data.gouv.fr</a></li>
+      <li>Olofsson P. et al. (2014), <i>Good practices for estimating area and assessing accuracy of land change</i>, Remote Sensing of Environment 148, pp. 42 to 57. <a href="https://doi.org/10.1016/j.rse.2014.02.015" target="_blank" rel="noopener">doi</a></li>
+      <li>Data behind the tool: IGN Géoplateforme (RPG, BD TOPO, BD Forêt, OCS GE, BD ORTHO, hedges, GAEC layers, cadastre), Copernicus Sentinel-2 via Microsoft Planetary Computer, INPN (PatriNat), GBIF, OpenObs, ISRIC SoilGrids, Géorisques, Géoportail de l’urbanisme.</li>
+      <li>European Space Agency, <i>Sentinel-2, Facts and figures</i> (786&nbsp;km orbit, revisit every 5 days with two satellites, 10&nbsp;m pixels). <a href="https://www.esa.int/Applications/Observing_the_Earth/Copernicus/Sentinel-2/Facts_and_figures" target="_blank" rel="noopener">ESA</a></li>
+    </ol>
+    </div></details>
+  </div>
+</section>
+
+<footer><div class="wrap"><p><b>Matteo Lannelongue</b>, agronomist (<span lang="fr">ingénieur agronome</span>, ENSAT, SIGMA Master’s degree).</p><p>Figures from the pipeline run of 12 October 2026. The row detection demo uses simulated images. IGN and Copernicus Sentinel-2 imagery (modified data). The cover photo and the background photos are IGN aerial photos from 2024 with retouched colours.</p></div></footer>
+
+<script src="data.js"></script>
+<script src="pac2025.js"></script>
+<script>
+const D=window.DATA, M=D.meta, F=D.fun, T=D.T;
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const fr=(x,d=0)=>Number(x).toLocaleString('en-GB',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pc=x=>(x>0&&x<0.01?'less than 1':Math.round(x*100))+'%';
+/* vocabulaire des fiches : data.js reste en français, chaque terme est traduit à l’affichage */
+const DICO={"Vigne en place, plus déclarée":"Vines still standing, no longer declared","Vigne en place, sortie du dernier RPG":"Vines still standing, dropped from the latest RPG","Jachère déclarée":"Declared fallow","Prairie ou fourrage":"Grassland or fodder","Grandes cultures":"Arable crops","Autre culture":"Other crop","Non déclarée, entretenue":"Not declared, maintained","Sans entretien ou friche":"Unmanaged or overgrown","Milieux humides et cours d'eau":"Wetlands and streams","Continuité forestière":"Forest connectivity","Végétation spontanée en évolution":"Natural regrowth under way","Espèces menacées connues":"Known threatened species","Zonage écologique (Natura 2000, ZNIEFF)":"Listed nature site (Natura 2000, ZNIEFF)","Mosaïque de milieux semi-naturels":"Mosaic of semi-natural habitats","Bocage et haies":"Hedgerows","Pas d'enjeu identifié":"None identified","favorable":"favourable","sous conditions":"with conditions","peu adapté":"poorly suited","non déclarée":"not declared","vigne probablement en place":"vines probably still standing","vigne en place":"vines still standing","sortie du dernier RPG":"dropped from the latest RPG","entretenue":"maintained","sans entretien visible":"no visible upkeep","en enfrichement":"scrub growing in","sol nu":"bare soil","jachère déclarée":"declared fallow","diversification":"diversification","autre culture":"other crop","grandes cultures":"arable crops","prairie ou fourrage":"grassland or fodder","pente # %":"slope #%","compacité #":"compactness #","hydromorphie nulle":"no waterlogging","hydromorphie possible":"possible waterlogging","hydromorphie forte":"severe waterlogging","lit majeur":"floodplain","suppose un éleveur":"requires a livestock farmer","clôtures et point d'eau":"fencing and a water point","couvert permanent contre l'érosion":"permanent cover against erosion","eau permanente la plus proche à # m":"nearest permanent water # m away","droit de prélèvement à vérifier":"water rights to be checked","inondable #%":"#% in a flood zone","pH modélisé #":"modelled pH #","sol sableux":"sandy soil","irrigation":"irrigation needed","intérêt anti-érosion":"helps against erosion","# m de haies existantes":"# m of existing hedges","# m de haies":"# m of hedges","indice écologique #/#":"ecological index #/#","enjeu écologique":"ecological value","inondable":"flood zone","aléa moyen":"medium hazard","cavités à proximité":"underground cavities nearby","zone urbaine ou à urbaniser au PLU":"urban or future urban zone in the PLU","zonage écologique":"listed nature site","milieu humide ou cours d'eau proche":"wetland or stream nearby","paysage semi-naturel":"semi-natural landscape","paysage varié":"varied landscape","espèces menacées connues":"known threatened species","végétation spontanée installée":"established spontaneous vegetation","proche d'une forêt ou d'un corridor":"close to a forest or wildlife corridor","haies":"hedges","faible intérêt des deux côtés":"low potential on both counts","vocation plutôt agricole":"better suited to farming","vocation plutôt écologique":"better suited to nature","arbitrage à faire":"a choice to be made","double intérêt":"strong potential on both counts","matière organique":"organic matter","base":"baseline","cuivre":"copper","ancienne vigne":"former vineyard","traitements viticoles":"vine treatments","réserve utile":"available water capacity","qualité et disponibilité de l'eau d'irrigation":"quality and availability of irrigation water","sondage à la tarière":"auger sample","traces d'hydromorphie":"signs of waterlogging","profondeur utile":"rooting depth","calcaire actif":"active lime","risque de chlorose en arboriculture":"risk of chlorosis in orchards","sol souvent nu":"often bare soil","risque d'érosion fort":"high erosion risk"};
+const trad=s=>{if(DICO[s])return DICO[s];const n=[];return s.replace(/\d+(?:[.,]\d+)?/g,x=>(n.push(x),'#')).replace(/[^,;:()]+/g,p=>{const k=p.trim();return DICO[k]?p.replace(k,DICO[k]):p}).replace(/\s*([;:])\s*/g,'$1 ').replace(/#/g,()=>n.shift())};
+['DEV','ENJ','NIV'].forEach(k=>D[k]=D[k].map(trad));D.enj=Object.fromEntries(Object.entries(D.enj).map(([k,v])=>[trad(k),v]));
+const tx=i=>i>=0?trad(T[i]):'';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* thème */
+(function(){const b=document.getElementById('theme'),r=document.documentElement;let s=null;try{s=localStorage.getItem('theme')}catch(e){}if(s)r.dataset.theme=s;
+b.onclick=()=>{const dark=r.dataset.theme==='dark';r.dataset.theme=dark?'light':'dark';try{localStorage.setItem('theme',r.dataset.theme)}catch(e){}legend();redraw();funnel()}})();
+/* langue : l’autre version s’ouvre au même endroit de la page, avec la même fiche */
+const blocs=[...document.querySelectorAll('header,section,footer')];
+document.getElementById('langue').onclick=e=>{const i=blocs.findIndex(b=>b.getBoundingClientRect().bottom>80),c=blocs[i].getBoundingClientRect();if(scrollY>80)try{sessionStorage.setItem('place',JSON.stringify([i,(80-c.top)/c.height]))}catch(err){}
+ e.currentTarget.href=e.currentTarget.getAttribute('href').split('#')[0]+(location.hash.startsWith('#parcelle-')?location.hash:'')};
+function memePlace(){let p=null;try{p=JSON.parse(sessionStorage.getItem('place'));sessionStorage.removeItem('place')}catch(e){}if(!p||!blocs[p[0]])return;const aller=()=>{const c=blocs[p[0]].getBoundingClientRect();scrollTo({top:scrollY+c.top+p[1]*c.height-80,behavior:'instant'})};aller();document.fonts?.ready.then(aller)}
+const links=[...document.querySelectorAll('#navlinks a')];
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>so.observe(s));
+
+/* ---------- couleurs ---------- */
+// teintes choisies par calcul : deux voisines d’une barre restent distinctes pour un daltonien
+const pastille=(c,l)=>`<span class="pill" style="background:var(--bg2);color:var(--ink)"><i style="background:${c}"></i>${l}</span>`;
+const DEVCOL=['#c3cdb0','#a7b78f','#679140','#b4d078','#c98a1f','#ecd37f','#a62f4d','#3a0d1b'];
+const ENJCOL=['#4f97b9','#5c9140','#c4a37b','#a62f4d','#8d84bd','#edc370','#a5bf55','#a3a790'];
+const DEVS=D.DEV;
+
+/* ---------- vidéo ---------- */
+const CHAPTERS=[["Opening",0],["The problem",6.5],["The data",49],["The method",68.5],["The results",152.5],["Reliability and limits",241],["What it is for",277.5],["Conclusion",294.5]];
+(function(){const v=document.getElementById('vid'),src=document.getElementById('vsrc'),fail=document.getElementById('vfail'),ul=document.getElementById('chap');
+ const mmss=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
+ ul.innerHTML=CHAPTERS.map(([n,t],i)=>`<li><button data-i="${i}"><span class="t">${mmss(t)}</span><span>${n}</span></button></li>`).join('');
+ const bts=[...ul.querySelectorAll('button')];
+ bts.forEach(b=>b.onclick=()=>{const t=CHAPTERS[+b.dataset.i][1];try{v.currentTime=t+0.05;v.play()}catch(e){}});
+ v.addEventListener('timeupdate',()=>{let k=0;CHAPTERS.forEach(([n,t],i)=>{if(v.currentTime>=t-0.01)k=i});bts.forEach((b,i)=>b.classList.toggle('on',i===k))});
+ const ko=()=>{v.hidden=true;fail.hidden=false};
+ src.addEventListener('error',ko);v.addEventListener('error',ko);
+ setTimeout(()=>{if(v.error||v.networkState===3)ko()},1500);
+})();
+
+/* ---------- réponses ---------- */
+const dh=F.dev_ha;
+const estBarres=()=>`<div class="est">${[['by May 2024',M.est24],['by 2026',M.est26]].map(([d,e])=>{const p=x=>x/F.exact.tot*100;return `<div><div class="l"><span class="chiffre">${fr(e[0])}<span>ha</span></span><span>uprooted ${d}</span></div><div class="rail" role="img" aria-label="${fr(e[0])} ha out of ${fr(F.tot)}, between ${fr(e[1])} and ${fr(e[2])}"><b style="width:${p(e[0])}%"></b><i style="left:${p(e[1])}%;width:${p(e[2]-e[1])}%"></i></div></div>`}).join('')}<div class="cle"><span><i style="background:var(--vine)"></i>uprooted</span><span><i style="background:var(--sauge)"></i>still under vine</span><span><i class="ic"></i>95% margin of error</span></div></div>`;
+document.getElementById('answers').innerHTML=[
+ [M.est24[0],'ha',`uprooted by May 2024, out of ${fr(F.tot)}&nbsp;ha no longer declared as vineyard under the CAP. ${fr(M.est26[0])}&nbsp;ha by 2026.`,'#r1'],
+ [F.arrnd,'ha',`uprooted that the CAP no longer tracks, including ${fr(dh[7])}&nbsp;ha with no visible upkeep or overgrown.`,'#r2'],
+ [F.n_arr,'records','one for each uprooted plot, with its possible projects and its priority.','#r3']
+].map(([n,u,t,h])=>`<a href="${h}"><b>${fr(n)}<span>${u}</span></b><span>${t}</span></a>`).join('');
+/* la barre du haut reste posée sur la photo tant qu’on n’a pas défilé */
+(function(){const f=()=>document.body.classList.toggle('enhaut',scrollY<24);addEventListener('scroll',f,{passive:true});f()})();
+document.getElementById('zonetxt').innerHTML=`${fr(F.n)} plots stopped being declared as vineyard between 2019 and 2024, ${fr(F.tot)}&nbsp;ha in all.`;
+document.getElementById('obs').textContent=fr(M.obs_s2);
+
+/* ---------- entonnoir ---------- */
+const EX=(()=>{const e={tot:0,decl:0,nd:0,s2v:0,resc:0,arrnd:0};D.P.forEach(r=>{const dev=r[1],ha=r[3],resc=r[11];e.tot+=ha;if(dev>=2&&dev<=5)e.decl+=ha;else{e.nd+=ha;if(dev>=6)e.arrnd+=ha;else if(resc)e.resc+=ha;else e.s2v+=ha}});e.s2n=e.resc+e.arrnd;return e})();
+function funnel(){
+ const C={vine:'#3d5236',taupe:'#655e42',leaf:'#55703a',vio:'#c3cdb0',vio2:'#a7b78f',ora:'#e3c56d',red:'#8a2a42'},clair=new Set([C.vio,C.vio2,C.ora]);
+ const rows=[
+  {k:'Start, RPG',q:'Plots no longer declared as vineyard, 2019 to 2024',s:[[EX.tot,C.vine,`${fr(F.tot)} ha`,`${fr(F.n)} plots`,`${fr(F.n)} plots declared as vineyard, then no longer`]]},
+  {k:'Step 1, 2024 CAP',q:'What does the 2024 declaration say?',s:[[EX.nd,C.taupe,`${fr(F.nd)} ha`,'no longer declared',`${fr(F.n_nd)} plots no longer declared at all (${fr(F.nd)} ha), to be settled`],[EX.decl,C.leaf,`${fr(F.decl)} ha`,'declared as something else',`${fr(F.n_decl)} plots declared as something else (${fr(F.decl)} ha), status known`]]},
+  {k:'Step 2, Sentinel-2',q:'A vine signal at 10 m?',s:[[EX.s2v,C.vio,`${fr(F.s2v)} ha`,'vine signal',`${fr(F.n_s2v)} plots with a vine signal (${fr(F.s2v)} ha)`],[EX.s2n,C.ora,`${fr(F.s2n)} ha`,'no signal',`${fr(F.n_s2n)} plots without a vine signal (${fr(F.s2n)} ha)`],[EX.decl,C.leaf,'','',null]]},
+  {k:'Step 3, aerial photo',q:'Rows visible at 20 cm?',s:[[EX.s2v,C.vio,'','',null],[EX.resc,C.vio2,`${fr(F.resc)} ha`,'rows seen',`${fr(F.n_resc)} plots with rows (${fr(F.resc)} ha), vines still standing`],[EX.arrnd,C.red,`${fr(F.arrnd)} ha`,'no rows',`${fr(F.n_arrnd)} plots without rows (${fr(F.arrnd)} ha), uprooted and outside the CAP`],[EX.decl,C.leaf,'','',null]]}];
+ const el=document.getElementById('fun');
+ el.innerHTML=rows.map(r=>`<div class="frow"><div class="fh"><span class="fq">${r.q}</span><span class="fk">${r.k}</span></div><div class="fbar">${r.s.map(([v,c,a,b,l])=>`<div class="${l===null?'ghost':''}" style="flex:${v} 1 0;background-color:${c}${clair.has(c)?';color:#101d0d':''}" title="${l||''}"><b>${a}</b><span>${b}</span></div>`).join('')}</div><div class="fleg">${r.s.filter(x=>x[4]).map(([v,c,a,b,l])=>`<span><i style="background:${c}"></i>${l}</span>`).join('')}</div></div>`).join('')+
+ `<div class="fres"><div style="flex:${EX.s2v+EX.resc} 1 0;border-color:${C.vio2}"><b>${fr(F.vigne)}&nbsp;ha under vine in May 2024</b><span>${F.pc_vigne}%, ${fr(F.n_vigne)} plots</span></div><div style="flex:${EX.arrnd+EX.decl} 1 0;border-color:${C.leaf}"><b>${fr(F.arr)}&nbsp;ha uprooted</b><span>${F.pc_arr}%, ${fr(F.n_arr)} plots</span></div></div>`;
+ el.querySelectorAll('.fbar>div').forEach(d=>{if(d.scrollWidth>d.clientWidth+1)d.classList.add('hid')});
+}
+funnel();window.addEventListener('resize',()=>{clearTimeout(window._ft);window._ft=setTimeout(funnel,150)});
+document.getElementById('esttxt').innerHTML=`The map counts <b>${fr(F.arr)}&nbsp;ha</b> uprooted. The tool is sometimes wrong in both directions. Visual checks show that it keeps already uprooted plots as vineyard more often than the reverse. Once these errors are corrected, the estimate is <b>${fr(M.est24[0])}&nbsp;ha uprooted by May 2024</b> (between ${fr(M.est24[1])} and ${fr(M.est24[2])} with 95% confidence), including ${fr(M.est24_nd)}&nbsp;ha not declared. With the 2026 images, the estimate rises to <b>${fr(M.est26[0])}&nbsp;ha</b> (between ${fr(M.est26[1])} and ${fr(M.est26[2])}). This is a minimum, because vineyards still declared in 2024 and uprooted since are not part of the calculation.`;
+document.getElementById('whyn').textContent=`${fr(F.n_vigne)} plots out of ${fr(F.n)}`;
+document.getElementById('restit').innerHTML=`${F.pc_vigne}% were still vineyards in May 2024`;
+document.getElementById('restxt').innerHTML=`Of the ${fr(F.tot)}&nbsp;ha no longer declared as vineyard, the map finds ${fr(F.arr)} already uprooted by that date. Each uprooted plot gets a status, a conservation interest, project ideas and a priority.`;
+
+/* ---------- devenir ---------- */
+(function(){const ix=[2,3,4,5,6,7].sort((a,b)=>dh[b]-dh[a]),mx=dh[ix[0]];
+ document.getElementById('devtitle').innerHTML=`Of the ${fr(F.arr)}&nbsp;ha uprooted shown on the map, ${fr(F.decl/F.arr*100)}% are declared as something else in the CAP. The rest can only be seen on the images.`;
+ const tracer=()=>{const u=innerWidth<=640?50:20,n=Math.round(mx/u); // un trait vaut u hectares
+  document.getElementById('dev').innerHTML=ix.map(i=>`<div class="b${i>=6?' img':''}"><span>${DEVS[i]}</span><svg viewBox="0 0 ${n*8} 40" preserveAspectRatio="none" role="img" aria-label="${fr(dh[i])} hectares"><path d="${Array.from({length:Math.max(1,Math.round(dh[i]/u))},(_,k)=>`M${k*8+1} 38L${k*8+7} 2`).join('')}"/></svg><span>${fr(dh[i])} ha</span></div>`).join('');
+  document.getElementById('devleg').innerHTML=`<span>One row stands for ${u} ha</span><span><i style="background:var(--leaf)"></i>declared in the CAP</span><span><i style="background:var(--vine)"></i>seen on images only</span>`};
+ tracer();let etroit=innerWidth<=640;addEventListener('resize',()=>{if(etroit!==innerWidth<=640){etroit=!etroit;tracer()}});
+ document.getElementById('devnote').innerHTML=`The four declared uses come from the 2024 CAP (${fr(F.decl)}&nbsp;ha). The other two lines (${fr(F.arrnd)}&nbsp;ha) come from the images. A plot is called “maintained” with at least one mowing a year or management seen less than 2 years ago, and “unmanaged or overgrown” otherwise (${fr(D.P.filter(r=>r[1]===7).length)} plots). Vineyards still standing, not shown in this chart, make up ${fr(dh[0])}&nbsp;ha not declared and ${fr(dh[1])}&nbsp;ha dropped from the latest RPG.`})();
+(function(){const ix=[2,3,4,5,6,7];
+ document.getElementById('tps').innerHTML=D.tps.map(([k,ha,v])=>`<div class="row"><span>${k} year${k>1?'s':''} after</span><span class="bar">${v.map((x,i)=>`<i title="${DEVS[ix[i]]}: ${fr(x)} ha" style="width:${x/ha*100}%;background:${DEVCOL[ix[i]]}"></i>`).join('')}</span><span class="mono">${fr(ha)} ha</span></div>`).join('');
+ document.getElementById('tpsleg').innerHTML=ix.map(i=>`<span><i style="background:${DEVCOL[i]}"></i>${DEVS[i]}</span>`).join('');
+ const a=D.tps[0],b=D.tps[D.tps.length-1];
+ document.getElementById('tpstxt').innerHTML=`<li>One year after the last declared vines, <b>${fr(a[3],0)}%</b> of the uprooted area is no longer declared in the CAP; after ${b[0]} years, <b>${fr(b[3],0)}%</b>.</li><li>The share that is <b>unmanaged or overgrown</b> rises from ${fr(a[4],1)}% to <b>${fr(b[4],0)}%</b>.</li><li><b>Fallow</b>, the majority at first (${pc(a[2][0]/a[1])}), falls to ${pc(b[2][0]/b[1])}.</li><li class="muted">Read with caution. The chart compares, within a single year, plots uprooted 1 year ago, 2 years ago and so on. It does not follow the same plots for six years, and the oldest ones may have been different to begin with.</li>`})();
+
+/* ---------- enjeux ---------- */
+const EJDEF=["Wetland under CAP rules (GAEC) (1.0), waterlogged soil, floodplain or more than 30% in a flood zone (0.8), permanent stream within 50 m (0.7). The threshold is 0.6.","Plot touching a forest (within 20 m) in a wooded landscape (at least 20% forest within 250 m).","At least 1.8 years with no visible management.","2 km grid cell among the 20% richest in observed threatened species (GBIF, OpenObs), if the cell has been surveyed enough.","Natura 2000, type 1 ZNIEFF, strict protection or GAEC wetland. A type 2 ZNIEFF alone is not enough.","At least 60% semi-natural habitats (forest, grassland, heath) within 250 m.","At least 60 m of hedges per hectare of plot.","No component reaches its threshold. The available data show nothing strong, which does not prove that there is nothing of interest."];
+let ejSel=0;function drawEJ(){const arr=D.ENJ.map((l,i)=>[l,ENJCOL[i],D.enj[l]||0,EJDEF[i]]).sort((a,b)=>b[2]-a[2]);const mx=arr[0][2];
+ document.getElementById('ejtitle').innerHTML=`What to protect on the ${fr(F.arr)}&nbsp;ha uprooted`;
+ document.getElementById('ej').innerHTML=arr.map(([l,c,h],i)=>`<button class="${i===ejSel?'on':''}" data-i="${i}"><span>${l}</span><span class="t" style="width:${h/mx*100}%;background:${c}"></span><span class="h">${fr(h)} ha</span></button>`).join('');
+ document.querySelectorAll('#ej button').forEach(b=>b.onclick=()=>{ejSel=+b.dataset.i;drawEJ()});
+ document.getElementById('ejdef').innerHTML=`<p class="small"><b>${arr[ejSel][0]}</b><br>${arr[ejSel][3]}</p>`}
+drawEJ();
+const BIOF=[['Conservation map','enjeux',1454,1183,"Each uprooted plot coloured by its main conservation interest, over forests, water, communes and protected sites."],['Close-ups','zooms',1800,525,"Four sectors seen up close, plot by plot."],['By commune','communes',1800,727,"Uprooted area, share with high ecological value and dominant conservation interest in each commune."],['Robustness','robustesse',1322,1157,"The ecological index depends on weights chosen by hand (20% protected sites, 15% forest connectivity…). To test it, the script draws 500 random sets of weights around these values and checks where each plot over 1 ha ranks each time. With a short bar, the plot keeps its rank whatever the weights. With a long bar, its rank depends mostly on the weights."]];
+const bt=document.getElementById('biotabs');BIOF.forEach((f,i)=>{const b=document.createElement('button');b.className='btn'+(i===0?' on':'');b.textContent=f[0];b.onclick=()=>{[...bt.children].forEach(x=>x.classList.toggle('on',x===b));bioFig(i)};bt.appendChild(b)});
+const imgsrc=n=>(window.IMGS&&window.IMGS[n])||('img/en/'+n+'.webp');
+function bioFig(i){const f=BIOF[i];document.getElementById('biofig').innerHTML=`<img src="${imgsrc(f[1])}" width="${f[2]}" height="${f[3]}" alt="${esc(f[4])}" loading="lazy"><figcaption>${f[4]} Figure produced by the pipeline.</figcaption>`}bioFig(0);
+
+/* ---------- projets ---------- */
+const FAMLIB={grandes_cultures:'Arable crops',prairie_elevage:'Grassland and livestock',arbo_maraichage:'Orchards, market gardening',agroforesterie:'Agroforestry',boisement_renaturation:'Woodland, nature restoration'};
+(function(){const N=['favourable','possible','with conditions','poorly suited'],Cc=['#55703a','#a9c472','#e3c56d','rgba(110,130,84,.3)'];
+ const order=['prairie_elevage','agroforesterie','boisement_renaturation','arbo_maraichage','grandes_cultures'];
+ document.getElementById('proj').innerHTML=order.map(k=>{const v=D.proj[k],s=v.reduce((a,b)=>a+b,0);return `<div class="b"><span>${FAMLIB[k]}</span><span class="t">${v.map((x,i)=>`<i title="${N[i]}: ${fr(x)} ha" style="width:${x/s*100}%;background:${Cc[i]}"></i>`).join('')}</span><span class="mono">${fr(v[0])} ha</span></div>`}).join('')+`<p class="xs muted" style="margin:4px 0 0">The figure on the right gives the “favourable” hectares.</p>`;
+ document.getElementById('projleg').innerHTML=N.map((n,i)=>`<span><i style="background:${Cc[i]}"></i>${n}</span>`).join('');
+ const P=D.proj,b=D.bal,fb=b['faible intérêt des deux côtés']||0;
+ document.getElementById('projtxt').innerHTML=`<li><b>Grassland and livestock</b> can be considered almost everywhere (${fr(P.prairie_elevage[0]+P.prairie_elevage[1])}&nbsp;ha favourable or possible), provided there is a livestock farmer, fencing and a water point.</li><li><b>Agroforestry</b> is favourable on ${fr(P.agroforesterie[0])}&nbsp;ha, mostly on slopes of 5 to 15%, to limit erosion.</li><li><b>Arable crops</b> are favourable on only ${fr(P.grandes_cultures[0])}&nbsp;ha, because of waterlogged soils, plots under 1&nbsp;ha and slopes.</li><li><b>Woodland or nature restoration</b> is possible everywhere and favourable on ${fr(P.boisement_renaturation[0])}&nbsp;ha (ecological value, steep slope).</li><li>${pc(fb/F.arr)} of the uprooted area has <b>neither strong farming potential nor strong ecological value</b> according to the indices (under 60/100 on both). Merging plots and joint projects matter most there.</li>`})();
+
+/* ---------- freins, communes, concentration : recalculés depuis data.js ---------- */
+const ARR=D.P.filter(r=>r[1]>=2);
+(function(){const nb=(s,re)=>{const m=re.exec(s);return m?parseFloat(m[1].replace(',','.')):0},L='#7d9a52',S='#8a2a42';
+ const fam=[['Arable crops',0,[['under 3 ha',L,r=>r[3]<3],['slope of 5% or more',S,(r,f)=>f[6]>=5],['soil sometimes waterlogged',L,(r,f,s)=>s.includes('hydromorphie possible')],['irregular shape',L,(r,f,s)=>nb(s,/compacité ([\d.,]+)/)<.3],['waterlogged soil',S,(r,f,s)=>s.includes('hydromorphie forte')]]],
+  ['Orchards and market gardening',2,[['water more than 300 m away',L,(r,f,s)=>nb(s,/à ([\d.,]+) m/)>300],['soil sometimes waterlogged',L,(r,f,s)=>s.includes('hydromorphie possible')],['slope of 8% or more',S,(r,f)=>f[6]>=8],['waterlogged soil',S,(r,f,s)=>s.includes('hydromorphie forte')],['flood zone',S,(r,f,s)=>nb(s,/inondable ([\d.,]+)/)>=10]]]];
+ document.getElementById('freins').innerHTML=fam.map(([n,k,cr])=>{const P=ARR.filter(r=>D.F[r[0]][0][k]!==0),v=cr.map(([l,c,t])=>[l,c,P.reduce((a,r)=>a+(t(r,D.F[r[0]],T[D.F[r[0]][1][k]])?r[3]:0),0)]).sort((a,b)=>b[2]-a[2]);
+  return `<div><h4>${n}, ${fr(P.reduce((a,r)=>a+r[3],0))} ha not favourable</h4><div class="bars">${v.map(([l,c,h])=>`<div class="b"><span>${l}</span><span class="t"><i style="width:${h/v[0][2]*100}%;background:${c}"></i></span><span>${fr(h)} ha</span></div>`).join('')}</div></div>`}).join('');
+ document.getElementById('freinsleg').innerHTML=`<span><i style="background:${L}"></i>can be overcome</span><span><i style="background:${S}"></i>hard to overcome</span>`})();
+(function(){const H={},an=[2019,2020,2021,2022,2023,2024];ARR.forEach(r=>{const c=tx(r[2]);if(!c)return;(H[c]??={t:0}).t+=r[3];H[c][r[4]+1]=(H[c][r[4]+1]||0)+r[3]});
+ const top=Object.entries(H).sort((a,b)=>b[1].t-a[1].t).slice(0,20),mx=Math.max(...top.flatMap(([,h])=>an.map(a=>h[a]||0)));
+ document.getElementById('chaleur').innerHTML='<span class="an nom">Commune</span>'+an.map(a=>`<span class="an">${a}</span>`).join('')+top.map(([c,h])=>`<span class="nom" title="${esc(c)}">${esc(c)}</span>`+an.map(a=>{const v=h[a]||0,p=Math.round(Math.sqrt(v/mx)*100);return `<span title="${esc(c)}, ${a}: ${fr(v,1)} ha" style="background:color-mix(in srgb,var(--chaud) ${Math.round(p*.58)}%,transparent)">${v>=.5?fr(v):''}</span>`}).join('')).join('')})();
+(function(){const s=ARR.map(r=>r[3]).sort((a,b)=>b-a),S=s.reduce((a,b)=>a+b,0);let c=0;const cum=s.map(x=>(c+=x)/S*100),X=p=>44+p*4.3,Y=v=>250-v*2.3,pt=[10,20,50].map(p=>[p,cum[Math.ceil(p/100*s.length)-1]]);
+ document.getElementById('courbe').innerHTML=`<svg class="courbe" viewBox="0 0 490 292" role="img" aria-label="${pt.map(([p,v])=>`${p}% of the plots make up ${fr(v)}% of the area`).join(', ')}">${[0,50,100].map(v=>`<path d="M${X(0)} ${Y(v)}H${X(100)}" stroke="var(--line)"/><text x="36" y="${Y(v)+5}" text-anchor="end">${v}%</text>`).join('')}<path d="M${X(0)} ${Y(0)}${cum.filter((_,i)=>i%25===0||i===s.length-1).map((v,i,a)=>`L${X(Math.min(100,(i*25+1)/s.length*100)).toFixed(1)} ${Y(v).toFixed(1)}`).join('')}" fill="none" stroke="var(--vine)" stroke-width="2.5"/>${pt.map(([p,v])=>`<circle cx="${X(p)}" cy="${Y(v)}" r="5" fill="var(--vine)" stroke="var(--card)" stroke-width="2"/><text class="v" x="${X(p)+12}" y="${Y(v)+17}">${p}% make up ${fr(v)}%</text>`).join('')}<text x="${X(100)}" y="280" text-anchor="end">share of plots</text></svg>`})();
+
+/* ---------- fiabilité ---------- */
+(function(){const v=M.val;const mat=(m,n,title)=>{const ok=m[0][0]+m[1][1];return `<div><h4>${title}</h4><div class="mat"><div class="h"></div><div class="h">tool: vines</div><div class="h">tool: uprooted</div><div class="h" style="text-align:right">seen: vines</div><div class="c juste">${m[0][0]}</div><div class="c faux">${m[0][1]}</div><div class="h" style="text-align:right">seen: uprooted</div><div class="c faux">${m[1][0]}</div><div class="c juste">${m[1][1]}</div></div><p class="xs muted" style="margin:0">${ok} matching verdicts out of ${n} (${Math.round(ok/n*100)}%)</p></div>`};
+ document.getElementById('mats').innerHTML=mat(v.m24,v.n24,'May 2024, same aerial photo')+mat(v.m26,v.n26,'2026, recent images');
+ const m=v.m24;document.getElementById('valtxt').innerHTML=`On the May 2024 photo, when the tool says “vines”, it is right <b>${m[0][0]} times out of ${m[0][0]+m[1][0]}</b>; when it says “uprooted”, <b>${m[1][1]} times out of ${m[0][1]+m[1][1]}</b>. In 2026, agreement falls to ${Math.round((v.m26[0][0]+v.m26[1][1])/v.n26*100)}%, mainly because of ${v.m26[1][0]} vineyards uprooted after the 2024 photo, which the tool could not see.`;
+ const dd=M.ddtm,c=dd.cat;
+ document.getElementById('ddtmk').innerHTML=[[pc(dd.rappel),`of the DDTM area analysed by the tool and already uprooted by May 2024 is correctly classed as uprooted [${pc(dd.ic[0])} to ${pc(dd.ic[1])}].`],[pc(dd.rappel_nd),`only, on plots not declared in the CAP, the difficult part [${pc(dd.ic_nd[0])} to ${pc(dd.ic_nd[1])}]. The main cause is partial uprooting (${dd.partiels.replace('sur','of')} mismatches in the checked sample).`],[fr(Math.round(c.v_sans))+' ha',`of clear errors (vines with no rows seen on a DDTM parcel), less than 1% of the DDTM area.`]].map(([v,l])=>`<div><div class="chiffre" style="font-size:clamp(34px,3.42vw,49px)">${v}</div><p class="small muted" style="margin-top:6px">${l}</p></div>`).join('');
+ const DC={a_decl:'#55703a',a_sat:'#a9c472',v_rangs:'#e3c56d',v_sans:'#8a2a42',marge:'#d3dac4',rpg_vigne:'#b9c2a6',rpg_ancien:'#98a285',hors:'#727b60'};
+ document.getElementById('est2').innerHTML=estBarres();
+ const rows=[['a_decl','Uprooted, declared as something else in the CAP','Correct, status known.'],['a_sat','Uprooted, seen on satellite and aerial images','Correct. Only the images find this part.'],['v_rangs','Vines still standing, rows seen in May 2024','Often vines still standing on the photo and uprooted later. The check of 39 plots confirms it in '+pc(dd.part_oui)+' of cases.'],['v_sans','Vines still standing, no rows seen','Probable errors by the tool.'],['marge','Cadastral margins','The cadastral outline is wider than the vineyard (tracks, headlands). No uprooting missed here.'],['rpg_vigne','Still vineyard in the latest RPG (2024)','Uprooted after the last declaration, visible with the next RPG.'],['rpg_ancien','Vineyard in an older RPG','Probably left out because of the minimum area or a different outline.'],['hors','Never declared as vineyard in the RPG','Outside the scope of the tool, which starts from the CAP.']];
+ document.getElementById('ddtmtab').innerHTML=rows.map(([k,l,t])=>`<tr><td><i class="c" style="background:${DC[k]}"></i>${l}</td><td class="num">${fr(c[k],1)}</td><td>${t}</td></tr>`).join('');
+ document.getElementById('ddtmbar').innerHTML=rows.map(([k,l])=>`<i style="flex:${c[k]} 1 0;background:${DC[k]}" title="${l}: ${fr(c[k],1)} ha"></i>`).join('');
+ document.getElementById('okl').innerHTML=`<li><b>Ruling out false leads</b>, with ${fr(F.vigne)}&nbsp;ha of vineyards still standing removed from the list.</li><li><b>Saying what the plots have become</b>, including the ${fr(F.arrnd)}&nbsp;ha uprooted that the CAP no longer tracks.</li><li><b>Few clear errors</b> against an independent source (${fr(Math.round(c.v_sans))}&nbsp;ha).</li><li><b>An estimate with its margin of error</b>, corrected by the checks.</li><li><b>Everything can be traced</b>, each record gives the reasons for its verdict.</li>`;
+ document.getElementById('kol').innerHTML=`<li><b>It starts from the CAP.</b> In the DDTM test, ${fr(Math.round(c.hors))}&nbsp;ha of uprootings concern vineyards never declared in the RPG, and ${fr(Math.round(c.rpg_vigne))}&nbsp;ha vineyards still declared in 2024.</li><li><b>It does not see partial uprootings.</b> A piece uprooted in the middle of a vineyard leaves the plot classed as vineyard. This is the main cause of the ${pc(dd.rappel_nd)} on undeclared plots. The uprooted areas are therefore <b>a minimum</b>.</li><li><b>The rows describe May 2024</b>; after that, only the 2026 check tells us anything.</li><li><b>Expert rules for projects and conservation interests</b>, not calibrated; soils and pH come from modelled maps.</li><li><b>Checks by photo-interpretation</b>, done by one person and without field verification.</li>`})();
+
+/* ---------- méthode : étapes ---------- */
+const STEPS=[
+ {t:'Starting point',titre:'Find and split the plots',in:'RPG 2018 to 2024 (IGN).',do:`<p>A plot is a candidate if it was declared as vineyard (crop group 21) in an RPG from 2018 to 2023 and no longer is in 2024.</p><ul><li>Large blocks are split along the last declared vineyard plots.</li><li>An uprooted block is at least 0.5&nbsp;ha. A split piece under 0.2&nbsp;ha is attached to its largest neighbour.</li></ul>`,out:`${fr(F.n)} plots, ${fr(F.tot)}&nbsp;ha.`,why:"Errors were concentrated on large blocks that mixed uprooted, abandoned and standing vines."},
+ {t:'Sort with the CAP',titre:'Sort with the 2024 CAP declaration',in:'RPG 2024.',do:`<p>If the plot is declared in 2024, its status is read from the declaration:</p><ul><li>fallow (group 11);</li><li>grassland or fodder (groups 16 to 19);</li><li>arable crops (groups 1 to 9, 14, 15, 24, 25);</li><li>other crop (groups 20, 22, 23, 26 to 28).</li></ul><p>These plots are counted as uprooted, which the visual checks confirmed every time.</p>`,out:`${fr(F.n_decl)} plots (${fr(F.decl)}&nbsp;ha) with known status; ${fr(F.n_nd)} plots (${fr(F.nd)}&nbsp;ha) no longer declared at all, to be settled.`,why:"The declaration is the most reliable data when it exists."},
+ {t:'Read the land',titre:"Read land cover with Sentinel-2",in:'Sentinel-2 L2A images from 2023 to 2025, 10 bands, 10 m.',do:`<p>All scenes with less than 70% cloud are summarised per pixel in 108 variables: seasonal medians of the 10 bands, 8 indices (NDVI, NDMI, NBR, MNDWI, BSI, NDRE, CMR, FEO), time series, share of time as bare soil, mowing (NDVI drop of more than 0.25 within 45 days, confirmed by the next image), years since last management.</p><p>A random forest of 300 trees learns 9 classes from examples drawn from BD TOPO, BD Forêt, OCS GE and RPG. Accuracy of <b>84.5%</b> in spatial cross-validation (2.5&nbsp;km blocks, 60,000 pixels): water 0.98, buildings 0.94, crops 0.91, perennial crops 0.89, forest 0.87, mineral soil 0.77, grassland 0.72, heath 0.65 (F1 score).</p><p><b>Status rule</b> for an undeclared plot, in order:</p><ol class="rules"><li>more than 50% perennial crop: vines probably still standing (or “dropped from the latest RPG” if vines were still declared in 2023);</li><li>otherwise, at least one mowing a year or management seen less than 2 years ago: maintained;</li><li>otherwise, forest and heath over more than 50%: scrub growing in;</li><li>otherwise, bare soil more than 40% of the time: bare soil;</li><li>otherwise: no visible upkeep.</li></ol>`,out:`${fr(F.n_s2v)} plots with a vine signal, ${fr(F.n_s2n)} without.`,why:"Official databases provide the examples; the model only sees the satellite images, so it can be applied anywhere."},
+ {t:'See the rows',titre:"Look for vine rows at 20 cm",in:'IGN BD ORTHO, taken on 11 May 2024, read at 25 cm per pixel.',do:`<p>On each undeclared plot, a window of up to 80&nbsp;m is analysed: 6&nbsp;m high-pass filter, Hann window, 2D Fourier spectrum, strongest peak for periods of 1 to 4&nbsp;m. The <b>row score</b> is the height of this peak divided by the nearby noise in the same direction (within 6°).</p><p>The score, the measured spacing and 17 indicators (Sentinel-2 make-up of the plot, mowing, bare soil, maximum NDVI of each year and its drops, area, year of the last vines) feed a <b>logistic regression</b>. In spatial cross-validation (5 folds, 2&nbsp;km blocks) it beat the threshold alone (score of ${fr(M.seuil,0)}) and a random forest, and it is only kept if it gains at least 2 points of accuracy.</p><p>The rows can only add vineyards; a declared plot is never changed.</p>`,out:`Score measured on ${fr(F.n_score)} plots. ${fr(F.n_resc)} plots (${fr(F.resc)}&nbsp;ha) without a vine signal at 10&nbsp;m go back to standing vines.`,why:"The only automatic way to tell a grassed vineyard from a meadow. Try the calculation just below."},
+ {t:'Check',titre:'Check by eye and estimate the area',in:'Photo-interpretation of 138 plots (May 2024) and 131 (2026).',do:`<p>The checks tune the decision model, then correct the area estimate (Olofsson et al., 2014): 4 groups (rows detected or not, perennial signal or not), share really uprooted measured in each group, applied to the area of the group. 95% interval from 2,000 resamplings of the checked plots, group by group.</p>`,out:`${fr(M.est24[0])}&nbsp;ha uprooted by May 2024 (${fr(M.est24[1])} to ${fr(M.est24[2])}); ${fr(M.est26[0])}&nbsp;ha by 2026 (${fr(M.est26[1])} to ${fr(M.est26[2])}).`,why:"A map is always a little wrong. Its errors are measured, then corrected in the estimate."},
+ {t:'Assess',titre:'Assess and prioritise each uprooted plot',in:'Slope, soils, water, hazards, protected sites, PLU, hedges, forests, species.',do:`<p>For each uprooted plot:</p><ul><li>an <b>ecological index</b> out of 100 (8 weighted components) and a <b>main conservation interest</b>;</li><li><b>five types of project</b> assessed (favourable, possible, with conditions, poorly suited), each with its reasons;</li><li><b>recommended soil tests</b>;</li><li>a <b>priority score</b> out of 100.</li></ul><p>All the rules are detailed below.</p>`,out:`One record per plot, ${fr(F.n_arr)} plots ranked, summaries by commune.`,why:"The tool shows what is possible, what stands in the way and where to act first. The choice of crop remains with the farmer."}];
+const pipe=document.getElementById('pipe'),box=document.getElementById('stepbox');
+STEPS.forEach((s,i)=>{const b=document.createElement('button');b.innerHTML=`<span class="n">${i===0?'Start':'Step '+i}</span><span class="t">${s.t}</span>`;b.onclick=()=>step(i);pipe.appendChild(b)});
+function step(i){const s=STEPS[i];[...pipe.children].forEach((b,j)=>b.classList.toggle('on',j===i));box.innerHTML=`<div><h3>${s.titre}</h3><div class="small">${s.do}</div><p class="small muted"><b>Why.</b> ${s.why}</p><div class="btns"><button class="btn" ${i===0?'disabled':''} data-go="${i-1}">Previous</button><button class="btn" ${i===STEPS.length-1?'disabled':''} data-go="${i+1}">Next</button></div></div><div class="io"><div><b>Input</b>${s.in}</div><div><b>Output</b>${s.out}</div></div>`;box.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>step(+b.dataset.go))}
+step(0);
+
+/* ---------- règles ---------- */
+const POIDS=[['Listed nature site',20],['Forest connectivity',15],['Wetlands',15],['Semi-natural mosaic',15],['Hedges',10],['Threatened species',10],['Spontaneous vegetation',10],['Varied landscape',5]];
+const RT=[
+ ['Biodiversity',()=>`<div class="grid2"><div class="card"><h3>8 components, from 0 to 1</h3><p class="small muted">The index is the weighted average of the available components. The main conservation interest is the component that exceeds <b>its threshold</b> (0.6 in general, 1.0 for the mosaic, 0.8 for species) by the widest margin.</p><div class="bars">${POIDS.map(([l,w])=>`<div class="b"><span>${l}</span><span class="t"><i style="width:${w/20*100}%;background:var(--leaf)"></i></span><span class="mono">${w}%</span></div>`).join('')}</div><div class="callout amber" style="margin-bottom:0"><p class="small"><b>A correction that mattered.</b> The first forest connectivity rule (any forest within 200&nbsp;m) covered 85% of the plots. It now requires contact with a forest (within 20&nbsp;m) in a wooded landscape (at least 20% forest within 250&nbsp;m).</p></div></div><div class="card"><h3>Simulator</h3><p class="small muted">Build a plot. The formulas and thresholds are those of the script.</p><div class="btns" id="bpre" style="margin-bottom:10px"></div><div id="bctl"></div><div style="display:flex;gap:16px;align-items:end;margin-top:12px;flex-wrap:wrap"><div><div class="small muted">Ecological index</div><div class="score" id="bidx">…</div></div><div id="benj"></div></div><div class="statbar" id="bcomp" style="margin-top:12px"></div></div></div>`,bioInit],
+ ['Projects',()=>`<div class="tablewrap"><table><thead><tr><th>Type</th><th>Favourable</th><th>Possible</th><th>With conditions</th><th>Poorly suited</th></tr></thead><tbody>
+<tr><td><b>Arable crops</b></td><td>slope &lt; 5%, at least 3&nbsp;ha, compact shape (compactness ≥ 0.3), soil not waterlogged</td><td class="muted">never</td><td>slope &lt; 10% and at least 1&nbsp;ha</td><td>severely waterlogged soil, more than 50% in a floodplain, or any other case</td></tr>
+<tr><td><b>Grassland and livestock</b></td><td>severely waterlogged soil, floodplain, strong erosion, or slope of 10 to 25%</td><td>slope &lt; 25%</td><td>slope ≥ 25%</td><td class="muted">never</td></tr>
+<tr><td><b>Orchards, market gardening</b></td><td>slope &lt; 8%, permanent water within 300&nbsp;m, flood zone &lt; 10%, soil not waterlogged</td><td class="muted">never</td><td>modelled pH &lt; 5 or &gt; 8.2, or any other case</td><td>flood zone &gt; 50%, slope ≥ 12% or severely waterlogged soil</td></tr>
+<tr><td><b>Agroforestry</b></td><td>slope of 5 to 15% (helps against erosion)</td><td>slope &lt; 5%</td><td>slope ≥ 15%</td><td class="muted">never</td></tr>
+<tr><td><b>Woodland, nature restoration</b></td><td>ecological value (ZNIEFF 1, Natura 2000, strict protection, GAEC wetland), slope ≥ 15% or ecological index ≥ 60</td><td>any other case</td><td class="muted">never</td><td class="muted">never</td></tr>
+</tbody></table></div><p class="small muted" style="margin-top:10px">Each record shows the reasons with figures (slope, area, waterlogging, distance to water, pH). Grassland requires a livestock farmer, fencing and a water point; irrigation requires a right to draw water.</p>`],
+ ['Priority',()=>`<div class="grid2"><div class="card"><h3>The score out of 100</h3><div class="bars"><div class="b"><span>Large area</span><span class="t"><i style="width:100%;background:${PRIOLIB[0][1]}"></i></span><span class="mono">35%</span></div><div class="b"><span>Ecological value</span><span class="t"><i style="width:71%;background:${PRIOLIB[1][1]}"></i></span><span class="mono">25%</span></div><div class="b"><span>Years without management</span><span class="t"><i style="width:71%;background:${PRIOLIB[2][1]}"></i></span><span class="mono">25%</span></div><div class="b"><span>Can be merged</span><span class="t"><i style="width:43%;background:${PRIOLIB[3][1]}"></i></span><span class="mono">15%</span></div></div></div><div class="card"><h3>How each criterion is measured</h3><ul class="small" style="padding-left:18px;margin:0"><li><b>Area.</b> Rank of the plot among all uprooted plots (0 to 1).</li><li><b>Value.</b> Ecological index divided by 100.</li><li><b>Years without management.</b> Divided by 3, capped at 1.</li><li><b>Can be merged.</b> 1 if the plot belongs to a cluster of blocks less than 100&nbsp;m apart.</li></ul><p class="small muted" style="margin-top:10px">The weights are a deliberate choice, shown here and adjustable in the script. They are not calibrated and serve to order a list of visits.</p></div></div>`]];
+const rt=document.getElementById('rtabs');RT.forEach((r,i)=>{const b=document.createElement('button');b.className='btn'+(i===0?' on':'');b.textContent=r[0];b.onclick=()=>{[...rt.children].forEach(x=>x.classList.toggle('on',x===b));showRule(i)};rt.appendChild(b)});
+function showRule(i){document.getElementById('rbox').innerHTML=RT[i][1]();if(RT[i][2])RT[i][2]()}
+/* simulateur biodiversité */
+const TYP=[['zonages','Listed nature site','#8d84bd',0.6],['humide','Wetlands','#4f97b9',0.6],['especes','Threatened species','#8a2a42',0.8],['connectivite','Forest connectivity','#5c9140',0.6],['haies','Hedgerows','#a5bf55',0.6],['paysage','Semi-natural mosaic','#edc370',1.0],['succession','Spontaneous vegetation','#c4a37b',0.6]];
+const BW={zonages:20,connectivite:15,humide:15,paysage:15,haies:10,especes:10,succession:10,heterogeneite:5};
+const BCTL=[{k:'zon',l:'Protected sites',t:'sel',o:[['none',0],['type 2 ZNIEFF alone',0.5],['Natura 2000, ZNIEFF 1 or GAEC wetland',1]]},{k:'hum',l:'Water',t:'sel',o:[['nothing nearby',0],["stream within 50 m",0.7],['waterlogged or flood-prone soil',0.8],['GAEC wetland',1]]},{k:'contact',l:"Touching a forest",t:'chk'},{k:'foret',l:'Forest within 250 m',t:'rng',min:0,max:60,st:1,u:'%'},{k:'semi',l:'Semi-natural habitats within 250 m',t:'rng',min:0,max:100,st:1,u:'%'},{k:'haies',l:'Hedges per hectare',t:'rng',min:0,max:150,st:5,u:' m'},{k:'esp',l:'Rank of the grid cell (species)',t:'rng',min:0,max:100,st:1,u:'%'},{k:'gest',l:'Years without management',t:'rng',min:0,max:5,st:0.1,u:' years'}];
+const BPRE=[['Dordogne riverside',{zon:0,hum:0.8,contact:false,foret:5,semi:30,haies:10,esp:40,gest:0.5}],['Woodland edge',{zon:0,hum:0,contact:true,foret:35,semi:45,haies:20,esp:55,gest:1}],['Long abandoned',{zon:0.5,hum:0,contact:false,foret:10,semi:40,haies:30,esp:50,gest:3}],['Vineyard plateau',{zon:0,hum:0,contact:false,foret:4,semi:12,haies:5,esp:30,gest:0.5}]];
+let BV={...BPRE[0][1]};
+function bioInit(){const bctl=document.getElementById('bctl');
+ bctl.innerHTML=BCTL.map(c=>c.t==='sel'?`<label class="ctl">${c.l}</label><select data-k="${c.k}" style="width:100%;padding:7px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15.5px">${c.o.map(([t,v])=>`<option value="${v}">${t}</option>`).join('')}</select>`:c.t==='chk'?`<label class="ctl" style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" data-k="${c.k}"> ${c.l}</label>`:`<label class="ctl">${c.l} <b id="bl_${c.k}"></b></label><input type="range" data-k="${c.k}" min="${c.min}" max="${c.max}" step="${c.st}">`).join('');
+ bctl.querySelectorAll('[data-k]').forEach(el=>el.addEventListener('input',()=>{BV[el.dataset.k]=el.type==='checkbox'?el.checked:+el.value;bioCalc()}));
+ const bpre=document.getElementById('bpre');BPRE.forEach(([n,v],i)=>{const b=document.createElement('button');b.className='btn'+(i===0?' on':'');b.textContent=n;b.onclick=()=>{[...bpre.children].forEach(x=>x.classList.toggle('on',x===b));BV={...v};bioSync();bioCalc()};bpre.appendChild(b)});
+ BV={...BPRE[0][1]};bioSync();bioCalc()}
+function bioSync(){document.querySelectorAll('#bctl [data-k]').forEach(el=>{const v=BV[el.dataset.k];if(el.type==='checkbox')el.checked=v;else el.value=v})}
+function bioCalc(){const cl=x=>Math.max(0,Math.min(1,x));const C={zonages:BV.zon,humide:BV.hum,connectivite:BV.contact?cl(BV.foret/100/(0.2/0.6)):0,paysage:cl(BV.semi/100/0.6),heterogeneite:0.5,haies:cl(BV.haies/100),especes:BV.esp/100,succession:cl(BV.gest/3)};
+ BCTL.filter(c=>c.t==='rng').forEach(c=>{document.getElementById('bl_'+c.k).textContent=fr(BV[c.k],c.st<1?1:0)+c.u});
+ const idx=Object.entries(BW).reduce((a,[k,w])=>a+C[k]*w,0);document.getElementById('bidx').textContent=Math.round(idx)+' / 100';
+ let best=null;TYP.forEach(t=>{if(C[t[0]]>=t[3]&&(!best||C[t[0]]-t[3]>C[best[0]]-best[3]))best=t});
+ document.getElementById('benj').innerHTML=best?`${pastille(best[2],best[1])}`:`<span class="pill" style="background:var(--bg2);color:var(--ink)">No conservation interest identified</span>`;
+ document.getElementById('bcomp').innerHTML=TYP.map(([k,l,c,s])=>`<div class="row ${best&&best[0]===k?'hl':''}"><span class="lbl">${l}</span><span style="position:relative;height:14px;background:var(--line);border-radius:4px"><span style="position:absolute;left:0;top:0;bottom:0;width:${C[k]*100}%;background:${C[k]>=s?c:'var(--sauge)'};border-radius:4px"></span><span style="position:absolute;left:calc(${s*100}% - 1px);top:-3px;width:2px;height:20px;background:var(--ink)"></span></span><span class="mono" style="text-align:right">${fr(C[k],2)}</span></div>`).join('')}
+showRule(0);
+
+/* ---------- carte ---------- */
+const cv=document.getElementById('map'),ctx=cv.getContext('2d');
+const PAR=[],COM=[];let bbox=[1e9,1e9,-1e9,-1e9];
+function dec(rings){return rings.map(r=>{const o=[];let x=0,y=0;for(let i=0;i<r.length;i+=2){x+=r[i];y+=r[i+1];o.push(x,-y)}return o})}
+function mkPath(rs){const p=new Path2D();let b=[1e9,1e9,-1e9,-1e9];rs.forEach(r=>{p.moveTo(r[0],r[1]);for(let i=2;i<r.length;i+=2)p.lineTo(r[i],r[i+1]);p.closePath();for(let i=0;i<r.length;i+=2){b[0]=Math.min(b[0],r[i]);b[1]=Math.min(b[1],r[i+1]);b[2]=Math.max(b[2],r[i]);b[3]=Math.max(b[3],r[i+1])}});return [p,b]}
+D.P.forEach(r=>{const [id,dev,com,ha,an,enj,ie,pr,rk,rv,rings,resc]=r;const [p,b]=mkPath(dec(rings));PAR.push({id,dev,com:tx(com),ha,an,enj,ie,pr,rk,rv:tx(rv),resc,p,b});bbox=[Math.min(bbox[0],b[0]),Math.min(bbox[1],b[1]),Math.max(bbox[2],b[2]),Math.max(bbox[3],b[3])]});
+D.C.forEach(([n,rings])=>{const [p,b]=mkPath(dec(rings));COM.push({n,p,b})});
+const byId=new Map(PAR.map(o=>[o.id,o]));
+let V={s:1,tx:0,ty:0},layer='dev',hidden=new Set(),sel=null,dpr=1;
+const volet=document.getElementById('volet'),panneau=()=>volet.offsetWidth; // place prise à gauche par le volet, nulle sur mobile
+function fit(b,pad=30){const g=panneau(),w=cv.clientWidth-g,h=cv.clientHeight;const s=Math.min((w-2*pad)/(b[2]-b[0]),(h-2*pad)/(b[3]-b[1]));V.s=s;V.tx=g+w/2-s*(b[0]+b[2])/2;V.ty=h/2-s*(b[1]+b[3])/2}
+function resize(){dpr=window.devicePixelRatio||1;cv.width=cv.clientWidth*dpr;cv.height=cv.clientHeight*dpr}
+function colOf(o){
+ if(layer==='dev')return DEVCOL[o.dev];
+ if(o.dev<2)return null;
+ if(layer==='enj')return o.enj>=0?ENJCOL[o.enj]:ENJCOL[7];
+ const t=Math.max(0,Math.min(1,(o.pr-30)/60));const a=[240,214,130],b=[110,22,46];return `rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(',')})`}
+let raf=0;function redraw(){cancelAnimationFrame(raf);raf=requestAnimationFrame(draw);demanderPhoto()}
+/* fond : Sentinel-2 du 10 août 2024 en vert pâle (large à 80 m, zone à 20 m). De près, photo aérienne IGN 2024, gravée ou telle quelle.
+   Une unité de la carte vaut M.res mètres, y vers le bas ; emprises en Lambert 93 [xmin, ymin, xmax, ymax]. */
+const cadre=b=>[(b[0]-M.x0)/M.res,(M.y0-b[3])/M.res,(b[2]-b[0])/M.res,(b[3]-b[1])/M.res];
+const fonds=[['img/fond_large.webp',[388000,6360000,520000,6460000]],['img/fond_carte.webp',[421000,6386000,473000,6437000]]].map(([u,b])=>({u,c:cadre(b),img:new Image()})),photo={c:null,img:null,brute:null,m:1,t:0,n:0,attente:false};
+let vue='gravure';
+const assezPres=()=>V.s>M.res/(vue==='photo'?11:3.2); // mètres par pixel d’écran : les rangs se lisent sous 3,2 m, la photo sous 11 m
+/* gravure : on garde ce qui est plus sombre que son voisinage (rangs, haies, buissons), rapporté au contraste local, puis on l’encre en vert sombre
+   sur un lavis qui garde les masses de la photo (bois vert profond, champs dorés).
+   m = mètres par pixel de l’image. Moyennes glissantes, donc un coût qui ne dépend pas du rayon. */
+function moyenne(a,w,h,r){const t=new Float32Array(w*h),o=new Float32Array(w*h),n=2*r+1,bx=i=>i<0?0:i>=w?w-1:i,by=i=>i<0?0:i>=h?h-1:i;
+ for(let y=0;y<h;y++){const l=y*w;let s=0;for(let k=-r;k<=r;k++)s+=a[l+bx(k)];for(let x=0;x<w;x++){t[l+x]=s/n;s+=a[l+bx(x+r+1)]-a[l+bx(x-r)]}}
+ const s=new Float32Array(w);for(let k=-r;k<=r;k++){const l=by(k)*w;for(let x=0;x<w;x++)s[x]+=t[l+x]}
+ for(let y=0;y<h;y++){const l=y*w,p=by(y+r+1)*w,q=by(y-r)*w;for(let x=0;x<w;x++){o[l+x]=s[x]/n;s[x]+=t[p+x]-t[q+x]}}return o}
+function graver(im,m){const w=im.naturalWidth,h=im.naturalHeight,c=document.createElement('canvas'),g=c.getContext('2d',{willReadFrequently:true});c.width=w;c.height=h;g.drawImage(im,0,0);
+ const d=g.getImageData(0,0,w,h),p=d.data,N=w*h,L=new Float32Array(N),rayon=s=>Math.max(1,Math.round((Math.sqrt(12*s*s+1)-1)/2));for(let i=0;i<N;i++)L[i]=(p[4*i]*.299+p[4*i+1]*.587+p[4*i+2]*.114)/255;
+ const A=moyenne(L,w,h,rayon(Math.min(4,.52/m))),B=moyenne(L,w,h,Math.max(3,rayon(Math.min(14,1.8/m))));for(let i=0;i<N;i++){L[i]=Math.max(0,Math.min(1,(B[i]-.2)/.42));A[i]-=B[i];B[i]=A[i]*A[i]}
+ const E=moyenne(B,w,h,Math.round(Math.min(60,Math.max(16,20/m)))),r=c.relief=document.createElement('canvas'),k=g.createImageData(w,h),R=new Uint32Array(k.data.buffer); // relief : la même photo en gris clair, à colorer dans les parcelles
+ for(let i=0;i<N;i++){const e=Math.max(0,Math.min(1,-A[i]/(Math.sqrt(E[i])+.01)*.8-.1))*.86,v=L[i],f=1-e,j=4*i;p[j]=(38+128*v)*f+20*e;p[j+1]=(60+92*v)*f+34*e;p[j+2]=(42+62*v)*f+22*e;const n=Math.max(0,Math.min(255,255*(.68+.24*v+.17*Math.max(-1.6,Math.min(1.6,A[i]/(Math.sqrt(E[i])+.01))))));R[i]=0xff000000|n<<16|n<<8|n}
+ g.putImageData(d,0,0);r.width=w;r.height=h;r.getContext('2d').putImageData(k,0,0);return c}
+function preparer(){if(!photo.brute)return;photo.img=photo.brute;if(vue==='gravure')try{photo.img=graver(photo.brute,photo.m)}catch(e){}} // image non lisible par le script : on garde la photo
+function demanderPhoto(){clearTimeout(photo.t);if(!assezPres()||!cv.clientWidth)return;photo.t=setTimeout(()=>{const w=cv.clientWidth,h=cv.clientHeight,k=Math.min(2,Math.max(1.5,dpr),2200/w),x=-V.tx/V.s,y=-V.ty/V.s,b=[M.x0+x*M.res,M.y0-(y+h/V.s)*M.res,M.x0+(x+w/V.s)*M.res,M.y0-y*M.res],m=M.res/V.s/k,n=++photo.n,im=new Image();im.crossOrigin='anonymous';let essais=2; // le service de l’IGN répond en 2 à 10 s et échoue parfois : un second essai, puis le fond vert reste
+ im.onload=()=>{if(n!==photo.n)return;photo.brute=im;photo.m=m;photo.c=cadre(b);photo.attente=false;preparer();cancelAnimationFrame(raf);raf=requestAnimationFrame(draw)};
+ im.onerror=()=>{if(n!==photo.n)return;if(--essais)setTimeout(()=>{im.src=u},1200);else{photo.attente=false;draw()}};
+ const u='https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS2024&STYLES=&CRS=EPSG:2154&FORMAT=image/jpeg&WIDTH='+Math.round(w*k)+'&HEIGHT='+Math.round(h*k)+'&BBOX='+b.map(v=>v.toFixed(1)).join();photo.attente=true;im.src=u;if(!photoVisible())draw()},250)}
+document.getElementById('vue').onclick=()=>{vue=vue==='gravure'?'photo':'gravure';preparer();redraw()};
+const photoVisible=()=>photo.img&&assezPres()&&(-V.tx/V.s)<photo.c[0]+photo.c[2]&&(cv.clientWidth-V.tx)/V.s>photo.c[0]&&(-V.ty/V.s)<photo.c[1]+photo.c[3]&&(cv.clientHeight-V.ty)/V.s>photo.c[1];
+function draw(){
+ const aerien=photoVisible(),grave=aerien&&vue==='gravure';
+ ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);
+ ctx.setTransform(dpr*V.s,0,0,dpr*V.s,dpr*V.tx,dpr*V.ty);
+ const lw=1/V.s;ctx.lineJoin='round';
+ for(const f of fonds)if(f.img.complete&&f.img.naturalWidth)ctx.drawImage(f.img,...f.c);
+ if(aerien)ctx.drawImage(photo.img,...photo.c);
+ ctx.strokeStyle=aerien&&!grave?'rgba(255,255,255,.5)':'rgba(243,238,220,'+(V.s>.06?.34:.22)+')';ctx.lineWidth=lw;COM.forEach(c=>ctx.stroke(c.p));
+ const cache=o=>hidden.has(layer==='dev'?o.dev:(o.dev<2?'v':(layer==='enj'?o.enj:'a')));
+ if(grave&&photo.img.relief){const P=new Path2D();for(const o of PAR)if(o.dev>1&&!cache(o)&&o.b[2]*V.s+V.tx>0&&o.b[0]*V.s+V.tx<cv.clientWidth&&o.b[3]*V.s+V.ty>0&&o.b[1]*V.s+V.ty<cv.clientHeight)P.addPath(o.p);ctx.save();ctx.clip(P);ctx.drawImage(photo.img.relief,...photo.c);ctx.restore()}
+ for(const dessous of [true,false])for(const o of PAR){const place=o.dev<2;if(place!==dessous||cache(o))continue;
+  const c=colOf(o)||'#c3cdb0';ctx.fillStyle=ctx.strokeStyle=c;
+  if(grave){ // vigne en place : ses rangs se voient, un trait suffit. Arrachée : la photo, vue à travers la couleur
+   if(place){ctx.strokeStyle='rgba(243,238,220,.55)';ctx.lineWidth=lw*1.2;ctx.stroke(o.p)}else{ctx.globalCompositeOperation='multiply';ctx.fill(o.p);ctx.globalCompositeOperation='source-over';ctx.lineWidth=lw*1.6;ctx.stroke(o.p)}}
+  else if(aerien){ctx.lineWidth=lw*(place?1.4:3);ctx.stroke(o.p)}else{ctx.globalAlpha=place?.38:1;ctx.fill(o.p);if(c==='#3a0d1b')ctx.strokeStyle='#f3eedc';ctx.lineWidth=lw*(V.s>.25?.6:1.1);if(!place)ctx.stroke(o.p);ctx.globalAlpha=1} /* sur la vraie photo, un contour de couleur et rien qui la teinte */}
+ if(sel){ctx.strokeStyle='#263a22';ctx.lineWidth=lw*6.5;ctx.stroke(sel.p);ctx.strokeStyle='#fff';ctx.lineWidth=lw*3.5;ctx.stroke(sel.p)}
+ if(V.s>0.12){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.font='600 14.5px "Mona Sans",sans-serif';ctx.textAlign='center';ctx.fillStyle='#101d0d';ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=4;
+  COM.forEach(c=>{const x=V.tx+V.s*(c.b[0]+c.b[2])/2,y=V.ty+V.s*(c.b[1]+c.b[3])/2;if(x>0&&y>0&&x<cv.clientWidth&&y<cv.clientHeight){ctx.strokeText(c.n,x,y);ctx.fillText(c.n,x,y)}})}
+ document.getElementById('mapsrc').textContent=aerien?(grave?'Rows engraved from the 2024 IGN aerial photo':'2024 IGN aerial photo'):assezPres()?(photo.attente?'The aerial photo is on its way…':'Aerial photo unavailable at the moment'):vue==='photo'?'Zoom in to see the aerial photo':'Zoom in to see the vine rows';
+ const bv=document.getElementById('vue');bv.hidden=!aerien;bv.textContent=vue==='gravure'?'See the real photo':'Back to the engraving';
+}
+function legend(){
+ const el=document.getElementById('mleg');let items;
+ if(layer==='dev')items=DEVS.map((l,i)=>[i,`${l}, ${fr(dh[i])} ha`,DEVCOL[i]]);
+ else if(layer==='enj')items=D.ENJ.map((l,i)=>[i,l,ENJCOL[i]]).concat([['v','Vines still standing','#c3cdb0']]);
+ else items=[['a','Priority, from lightest (low) to darkest (high)','linear-gradient(90deg,rgb(240,214,130),rgb(110,22,46))'],['v','Vines still standing','#c3cdb0']];
+ el.innerHTML=items.map(([k,l,c])=>`<button data-k="${k}" class="${hidden.has(isNaN(k)?k:+k)?'off':''}"><i style="background:${c}"></i>${l}</button>`).join('');
+ el.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=isNaN(b.dataset.k)?b.dataset.k:+b.dataset.k;hidden.has(k)?hidden.delete(k):hidden.add(k);legend();redraw()});
+}
+document.querySelectorAll('#layers .btn').forEach(b=>b.onclick=()=>{document.querySelectorAll('#layers .btn').forEach(x=>x.classList.toggle('on',x===b));layer=b.dataset.l;hidden=new Set();legend();redraw()});
+let drag=null,moved=false;const pts=new Map();
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.offsetX,e.offsetY]);drag={x:e.offsetX,y:e.offsetY,tx:V.tx,ty:V.ty};moved=false;cv.classList.add('drag')});
+cv.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const prev=pts.get(e.pointerId);pts.set(e.pointerId,[e.offsetX,e.offsetY]);
+ if(pts.size===2){const [a,b]=[...pts.values()];const ks=[...pts.keys()];const pa=e.pointerId===ks[0]?prev:a,pb=e.pointerId===ks[1]?prev:b;const d0=Math.hypot(pa[0]-pb[0],pa[1]-pb[1]),d1=Math.hypot(a[0]-b[0],a[1]-b[1]);if(d0>0)zoomAt((a[0]+b[0])/2,(a[1]+b[1])/2,d1/d0);moved=true;return}
+ if(drag){const dx=e.offsetX-drag.x,dy=e.offsetY-drag.y;if(Math.abs(dx)+Math.abs(dy)>3)moved=true;V.tx=drag.tx+dx;V.ty=drag.ty+dy;redraw()}});
+const up=e=>{pts.delete(e.pointerId);cv.classList.remove('drag');if(pts.size===0){if(!moved&&drag)pick(e.offsetX,e.offsetY);drag=null}else{const [p]=pts.values();drag={x:p[0],y:p[1],tx:V.tx,ty:V.ty}}};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.offsetX,e.offsetY,Math.exp(-e.deltaY*0.0015))},{passive:false});
+function zoomAt(x,y,f){const s=Math.max(0.005,Math.min(8,V.s*f));f=s/V.s;V.tx=x-(x-V.tx)*f;V.ty=y-(y-V.ty)*f;V.s=s;redraw()}
+document.getElementById('zin').onclick=()=>zoomAt((panneau()+cv.clientWidth)/2,cv.clientHeight/2,1.6);
+document.getElementById('zout').onclick=()=>zoomAt((panneau()+cv.clientWidth)/2,cv.clientHeight/2,1/1.6);
+document.getElementById('zfit').onclick=()=>{fit(bbox);redraw()};
+function pick(px,py){const wx=(px-V.tx)/V.s,wy=(py-V.ty)/V.s;let best=null;
+ ctx.setTransform(1,0,0,1,0,0); // draw() change l’échelle du contexte : on teste en coordonnées de la carte
+ for(const o of PAR){if(wx<o.b[0]||wx>o.b[2]||wy<o.b[1]||wy>o.b[3])continue;if(ctx.isPointInPath(o.p,wx,wy)){best=o;break}}
+ if(!best){const tol=6/V.s;let dmin=1e9;for(const o of PAR){const cx=(o.b[0]+o.b[2])/2,cy=(o.b[1]+o.b[3])/2,d=Math.hypot(cx-wx,cy-wy);if(d<dmin&&d<tol+Math.max(o.b[2]-o.b[0],o.b[3]-o.b[1])/2){dmin=d;best=o}}}
+ if(best)showFiche(best.id)}
+const PRIOLIB=[['Large area','#55703a'],['Ecological value','#a9c472'],['Years without management','#ad7c20'],['Can be merged','#8a2a42']];
+/* déclaration PAC 2025 (pac2025.js) : part de la surface déclarée en vigne, jachère, prairie, grandes cultures, autre.
+   Ignorée si elle ne correspond plus à data.js. Comptée « non déclarée » sous 50 % de la surface. */
+const P25=window.PAC2025&&window.PAC2025.tot===F.exact.tot?window.PAC2025.p:null,CL25=['vineyard','fallow','grassland or fodder','arable crops','other crop'];
+function pac25(id){if(!P25)return null;const v=P25[id]||[0,0,0,0,0],decl=v.reduce((a,b)=>a+b,0)>=50;
+ const detail=v.map((x,i)=>[x,CL25[i]]).filter(([x])=>x>=10).sort((a,b)=>b[0]-a[0]).map(([x,l],i)=>`${l} on ${x}%${i?'':' of the area'}`).join(', ');
+ return {cl:decl?CL25[v.indexOf(Math.max(...v))]:'not declared',txt:decl?detail:'not declared'+(detail?` for the most part (${detail})`:'')}}
+const lienIGN=f=>`https://cartes.gouv.fr/explorer-les-cartes/?c=${f[15]},${f[14]}&z=17&l=ORTHOIMAGERY.ORTHOPHOTOS%24GEOPORTAIL%3AOGC%3AWMTS%281%3B1%3B1%3B0%29&permalink=yes`;
+const lienFiche=id=>location.href.split('#')[0]+'#parcelle-'+id;
+function adresse(h){try{history.replaceState(null,'','#'+h)}catch(e){}}
+function showFiche(id,zoom){const o=byId.get(id),f=D.F[id];sel=o;adresse('parcelle-'+id);
+ if(zoom){const b=o.b,w=Math.max(b[2]-b[0],b[3]-b[1]);fit([b[0]-w*1.3,b[1]-w*1.3,b[2]+w*1.3,b[3]+w*1.3],20)}
+ redraw();const el=document.getElementById('fiche');const arr=o.dev>=2;
+ let h=`${pastille(DEVCOL[o.dev],DEVS[o.dev])}<h3>Plot no. ${o.id}</h3><p class="small muted" style="margin:0">${esc(tx(f[10]).replace(/;/g,', '))}</p>`;
+ h+=`<div class="kv"><b>Area</b><span>${fr(o.ha,1)} ha</span><b>Vines declared</b><span>until ${o.an}</span><b>Detailed status</b><span>${esc(tx(f[16]))}</span>`;
+ const q=pac25(id);if(q)h+=`<b>2025 CAP</b><span>${q.txt}</span>`;
+ if(o.rv)h+=`<b>Rows in May 2024</b><span>${o.rv==='oui'?'yes, vines seen on the aerial photo':o.rv==='non'?'no':esc(o.rv)}${o.resc?' (moved back to vineyard thanks to the rows)':''}</span>`;
+ if(f[5]>=0)h+=`<b>PLU zone</b><span>${esc(tx(f[5]))}</span>`;
+ if(f[6]!=null)h+=`<b>Slope</b><span>${fr(f[6],1)}%</span>`;
+ if(f[7]!=null)h+=`<b>Unmanaged for</b><span>${fr(f[7],1)} year(s)</span>`;
+ if(f[12]!=null)h+=`<b>Nearest stream</b><span>${fr(f[12])} m away</span>`;
+ h+=`</div>`;
+ const alerte=(t,c='')=>`<div class="callout ${c}" style="margin:8px 0"><p class="small">${t}</p></div>`,muet=!q||q.cl==='not declared';
+ if(arr&&q&&q.cl==='vineyard')h+=alerte('Declared as vineyard again in 2025, so either replanted or wrongly classed as uprooted. Check before any project.','amber');
+ if(!arr)h+=muet?alerte("Under vine in May 2024. This is one of the false leads the tool rules out. It may have been uprooted since, to be checked on a recent image."):q.cl==='vineyard'?alerte("Under vine in May 2024 and declared as vineyard again in 2025. This is one of the false leads the tool rules out."):alerte(`Under vine in May 2024 according to the tool, but declared as something else in 2025 (${q.cl}). Either it has been uprooted since, or the tool was wrong. To be checked on a recent image.`,'amber');
+ else{
+  h+=`<p class="small" style="margin:10px 0 4px"><b>Main conservation interest:</b> ${o.enj>=0?D.ENJ[o.enj]:'not calculated'}, ecological index ${o.ie>=0?o.ie+'/100':'n/a'}</p>`;
+  if(f[3]>=0)h+=`<p class="small muted" style="margin:0 0 8px">${esc(tx(f[3]))}</p>`;
+  if(o.pr>=0){h+=`<p class="small" style="margin:10px 0 0"><b>Priority:</b> ${o.pr}/100, ranked ${fr(o.rk)} out of ${fr(F.n_arr)}</p><div class="prio">${f[8].map((v,i)=>`<i title="${PRIOLIB[i][0]}: ${fr(v,1)}" style="width:${v}%;background:${PRIOLIB[i][1]}"></i>`).join('')}</div><div class="legend" style="margin-top:2px">${PRIOLIB.map(([l,c],i)=>`<span><i style="background:${c}"></i>${l} ${fr(f[8][i],0)}</span>`).join('')}</div>`}
+  h+=`<h3 style="font-size:20px;margin-top:20px">Possible projects</h3><div class="proj">${D.FAM.map((k,i)=>`<div class="p"><div class="hd"><span>${FAMLIB[k]}</span><span class="niv n${f[0][i]}">${f[0][i]>=0?D.NIV[f[0][i]]:'n/a'}</span></div><div class="muted">${esc(tx(f[1][i]))}</div></div>`).join('')}</div>`;
+  if(f[4]>=0)h+=`<p class="small"><b>Summary:</b> ${esc(tx(f[4]))}</p>`;
+  if(f[2]>=0)h+=`<p class="small"><b>Watch out for:</b> ${esc(tx(f[2]))}</p>`;
+  if(f[13]>=0)h+=`<p class="small"><b>Soil:</b> ${esc(tx(f[13]))}</p>`;
+  if(f[9]>=0)h+=`<p class="small muted"><b>Recommended tests:</b> ${esc(tx(f[9]))}</p>`;
+ }
+ h+=`<p class="small"><a href="${esc(lienIGN(f))}" target="_blank" rel="noopener">See the IGN aerial photo on cartes.gouv.fr</a></p><button class="btn" id="copier">Copy the link to this record</button>`;
+ el.innerHTML=h;
+ document.getElementById('copier').onclick=async e=>{const b=e.currentTarget,u=lienFiche(id);try{await navigator.clipboard.writeText(u);b.textContent='Link copied'}catch(err){prompt('Link to the record',u)}}}
+function ficheVide(){document.getElementById('fiche').innerHTML=`<p>In green, plots uprooted and declared as something else in the CAP. In wine red, those that only the images show. Vineyards still standing, false leads that the CAP alone would have kept, are faded.</p><p>To get started, open <a href="#parcelle-4193">an example in Espiet</a> or the <a href="#toplst">20 priority plots</a>.</p>`}
+const comStats={};PAR.forEach(o=>{if(!o.com)return;const c=comStats[o.com]||(comStats[o.com]={n:0,ha:0,arr:0,vig:0,b:[1e9,1e9,-1e9,-1e9],enj:{},best:null});c.n++;c.ha+=o.ha;if(o.dev>=2){c.arr+=o.ha;if(o.enj>=0)c.enj[o.enj]=(c.enj[o.enj]||0)+o.ha;if(!c.best||o.pr>c.best.pr)c.best=o}else c.vig+=o.ha;c.b=[Math.min(c.b[0],o.b[0]),Math.min(c.b[1],o.b[1]),Math.max(c.b[2],o.b[2]),Math.max(c.b[3],o.b[3])]});
+document.getElementById('communes').innerHTML=Object.keys(comStats).sort((a,b)=>a.localeCompare(b,'fr')).map(n=>`<option value="${esc(n)}">`).join('');
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z]/g,'');
+document.getElementById('q').addEventListener('change',e=>{const v=norm(e.target.value);if(!v)return;const n=Object.keys(comStats).find(k=>norm(k)===v)||Object.keys(comStats).find(k=>norm(k).startsWith(v));if(!n)return;const c=comStats[n];fit(c.b,40);sel=null;adresse('carte');redraw();
+ const top=Object.entries(c.enj).sort((a,b)=>b[1]-a[1])[0];
+ document.getElementById('fiche').innerHTML=`<h3 style="margin-top:0">${esc(n)}</h3><div class="kv"><b>No longer vineyard (CAP)</b><span>${fr(c.ha)} ha, ${c.n} plots</span><b>Under vine in May 2024</b><span>${fr(c.vig)} ha</span><b>Already uprooted</b><span>${fr(c.arr)} ha</span><b>Dominant interest</b><span>${top?D.ENJ[top[0]]:'n/a'}</span></div>${c.best?`<button class="btn" id="cbest">See its highest-priority plot (${c.best.pr}/100)</button>`:''}`;
+ if(c.best)document.getElementById('cbest').onclick=()=>showFiche(c.best.id,true)});
+document.getElementById('toplst').innerHTML=D.top.map(id=>{const o=byId.get(id);return `<button data-id="${id}"><span class="rk">${o.rk}</span><span><b>no. ${id}</b>, ${esc(o.com)}, ${fr(o.ha,1)} ha<br><span class="muted xs">${DEVS[o.dev]}${o.enj>=0?'. '+D.ENJ[o.enj]:''}</span></span><span class="mono" style="text-align:right">${o.pr}/100</span></button>`}).join('');
+document.querySelectorAll('#toplst button').forEach(b=>b.onclick=()=>{document.getElementById('carte').scrollIntoView();setTimeout(()=>showFiche(+b.dataset.id,true),400)});
+
+/* ---------- export CSV (séparateur « ; » et virgule décimale, pour les tableurs en français) ---------- */
+function tableauCSV(){
+ const num=x=>x==null?'':String(x),cle=l=>l.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z]+/g,'_');
+ const siArr=g=>(o,f)=>o.dev>=2?g(o,f):''; // comme dans la fiche : ni enjeu ni projet pour une vigne en place
+ const cols=[['plot',o=>o.id],['commune',(o,f)=>tx(f[10])],['area_ha',o=>num(o.ha)],['last_declared_vines',o=>o.an],['status',o=>DEVS[o.dev]],['detailed_status',(o,f)=>tx(f[16])],['cap_2025',o=>pac25(o.id)?.cl??''],['cap_2025_detail',o=>pac25(o.id)?.txt??''],['rows_may_2024',o=>({oui:'yes',non:'no'})[o.rv]??''],
+  ['priority_out_of_100',siArr(o=>o.pr>=0?o.pr:'')],['priority_rank',siArr(o=>o.rk>0?o.rk:'')],...PRIOLIB.map(([l],i)=>['points_'+cle(l),siArr((o,f)=>f[8]?num(f[8][i]):'')]),
+  ['main_conservation_interest',siArr(o=>o.enj>=0?D.ENJ[o.enj]:'')],['ecological_index',siArr(o=>o.ie>=0?o.ie:'')],['conservation_reasons',siArr((o,f)=>tx(f[3]))],
+  ...D.FAM.flatMap((k,i)=>[['project_'+cle(FAMLIB[k]),siArr((o,f)=>f[0][i]>=0?D.NIV[f[0][i]]:'')],['reasons_'+cle(FAMLIB[k]),siArr((o,f)=>tx(f[1][i]))]]),
+  ['summary',siArr((o,f)=>tx(f[4]))],['watch_out_for',siArr((o,f)=>tx(f[2]))],['soil',siArr((o,f)=>tx(f[13]))],['recommended_tests',siArr((o,f)=>tx(f[9]))],
+  ['plu_zone',(o,f)=>tx(f[5])],['slope_pct',(o,f)=>num(f[6])],['years_without_management',(o,f)=>num(f[7])],['stream_m',(o,f)=>num(f[12])],['latitude',(o,f)=>num(f[14])],['longitude',(o,f)=>num(f[15])],['record_link',o=>lienFiche(o.id)],['aerial_photo_link',(o,f)=>lienIGN(f)]];
+ const cell=v=>{v=String(v);return /[,"\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+ const rang=o=>o.dev>=2&&o.rk>0?o.rk:Infinity,lignes=[...PAR].sort((a,b)=>rang(a)===rang(b)?a.id-b.id:rang(a)-rang(b));
+ return '\ufeff'+[cols.map(c=>c[0]),...lignes.map(o=>cols.map(c=>c[1](o,D.F[o.id])))].map(l=>l.map(cell).join(',')).join('\r\n')+'\r\n'}
+document.getElementById('csv').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([tableauCSV()],{type:'text/csv;charset=utf-8'}));a.download='uprooted_vineyards_plots.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)};
+
+/* ---------- démo FFT (même calcul que le script) ---------- */
+const RG=(()=>{const N=256,RES=0.25;function rng(s){s>>>=0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}function gauss(r){let u=0;while(u===0)u=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*r())}
+function blur(a,sig){const rad=Math.ceil(3*sig),k=new Float32Array(2*rad+1);let s=0;for(let i=-rad;i<=rad;i++){k[i+rad]=Math.exp(-i*i/(2*sig*sig));s+=k[i+rad]}for(let i=0;i<k.length;i++)k[i]/=s;const t=new Float32Array(N*N),o=new Float32Array(N*N);const rf=i=>{while(i<0||i>=N){if(i<0)i=-i-1;if(i>=N)i=2*N-i-1}return i};for(let y=0;y<N;y++)for(let x=0;x<N;x++){let v=0;for(let j=-rad;j<=rad;j++)v+=a[y*N+rf(x+j)]*k[j+rad];t[y*N+x]=v}for(let y=0;y<N;y++)for(let x=0;x<N;x++){let v=0;for(let j=-rad;j<=rad;j++)v+=t[rf(y+j)*N+x]*k[j+rad];o[y*N+x]=v}return o}
+const cache={};function bb(seed,e){const key=seed+'_'+e;if(cache[key])return cache[key];const r=rng(seed*31+e),a=new Float32Array(N*N);for(let i=0;i<a.length;i++)a[i]=gauss(r);const b=blur(a,e);let m=0;for(const v of b)m=Math.max(m,Math.abs(v));for(let i=0;i<b.length;i++)b[i]/=(m||1);return cache[key]=b}
+function scene(p){const seed=7,r=rng(seed),a=new Float32Array(N*N),th=p.angle*Math.PI/180,c=Math.cos(th),s=Math.sin(th),lf=bb(seed,20),mf=bb(seed,3);
+for(let y=0;y<N;y++)for(let x=0;x<N;x++){const X=x*RES,Y=y*RES,i=y*N+x;let v;
+if(p.type==='vineyard'){const u=X*c+Y*s+0.9*lf[i]*p.periode,w=-X*s+Y*c,ph=((u%p.periode)+p.periode)%p.periode/p.periode,rang=Math.floor(u/p.periode),seg=Math.floor(w/1.1),h=Math.abs(Math.sin(rang*12.9898+seg*78.233)*43758.5453)%1,larg=Math.min(0.9,0.42*p.periode)*(0.7+0.6*Math.abs(mf[i]))/p.periode,feuil=(Math.abs(ph-0.5)<larg/2&&h>0.22)?1:0,cep=0.6+0.4*Math.abs(mf[(i+37)%(N*N)]),inter=0.62+0.10*p.herbe*mf[i]-0.18*p.herbe;v=feuil?inter-0.32*p.contraste*cep:inter;v+=0.06*lf[i]}
+else if(p.type==='prairie')v=0.5+0.12*lf[i]+0.07*mf[i];else if(p.type==='friche')v=0.52+0.08*lf[i]+0.05*mf[i];
+else{const u=X*c+Y*s,w=-X*s+Y*c;v=0.66+0.05*Math.sin(2*Math.PI*u/0.55+2*mf[i])+0.08*lf[i]+0.05*mf[i];const d=Math.abs(w-30);if(Math.abs(d-0.75)<0.25)v-=0.06*p.contraste}a[i]=v}
+if(p.type==='friche'){for(let k=0;k<70;k++){const cx=r()*N,cy=r()*N,rr=(0.6+2.2*r())/RES;for(let y=Math.max(0,cy-rr|0);y<Math.min(N,cy+rr+1);y++)for(let x=Math.max(0,cx-rr|0);x<Math.min(N,cx+rr+1);x++){const d=Math.hypot(x-cx,y-cy)/rr;if(d<1)a[y*N+x]=Math.min(a[y*N+x],0.24+0.12*d)}}}
+const rb=rng(seed+99);for(let i=0;i<a.length;i++)a[i]=Math.max(0,Math.min(1,a[i]+p.bruit*0.12*gauss(rb)));return a}
+function fft1(re,im,n){for(let i=1,j=0;i<n;i++){let bit=n>>1;for(;j&bit;bit>>=1)j^=bit;j^=bit;if(i<j){let t=re[i];re[i]=re[j];re[j]=t;t=im[i];im[i]=im[j];im[j]=t}}for(let len=2;len<=n;len<<=1){const ang=-2*Math.PI/len,wr=Math.cos(ang),wi=Math.sin(ang),hl=len/2;for(let i=0;i<n;i+=len){let cr=1,ci=0;for(let j=0;j<hl;j++){const ar=re[i+j+hl],ai=im[i+j+hl],tr=ar*cr-ai*ci,ti=ar*ci+ai*cr;re[i+j+hl]=re[i+j]-tr;im[i+j+hl]=im[i+j]-ti;re[i+j]+=tr;im[i+j]+=ti;const nr=cr*wr-ci*wi;ci=cr*wi+ci*wr;cr=nr}}}}
+const hp=(()=>{const m=new Float32Array(N*N),e=Math.round(2/RES);for(let y=0;y<N;y++)for(let x=0;x<N;x++)m[y*N+x]=(x>=e&&y>=e&&x<N-e&&y<N-e)?1:0;return blur(m,1.5/RES)})();
+function score(img){const g=blur(img,6/RES),a=new Float32Array(N*N);for(let i=0;i<a.length;i++)a[i]=img[i]-g[i];let mu=0;for(const v of a)mu+=v;mu/=a.length;let s=0,s2=0,n=0;for(let i=0;i<a.length;i++){a[i]=(a[i]-mu)*hp[i];if(hp[i]>0.5){s+=a[i];s2+=a[i]*a[i];n++}}const sd=Math.sqrt(Math.max(0,s2/n-(s/n)**2))+1e-6,han=i=>0.5-0.5*Math.cos(2*Math.PI*i/(N-1)),re=new Float64Array(N*N),im=new Float64Array(N*N);
+for(let y=0;y<N;y++)for(let x=0;x<N;x++)re[y*N+x]=a[y*N+x]/sd*han(y)*han(x);const rr=new Float64Array(N),ii=new Float64Array(N);
+for(let y=0;y<N;y++){for(let x=0;x<N;x++){rr[x]=re[y*N+x];ii[x]=im[y*N+x]}fft1(rr,ii,N);for(let x=0;x<N;x++){re[y*N+x]=rr[x];im[y*N+x]=ii[x]}}for(let x=0;x<N;x++){for(let y=0;y<N;y++){rr[y]=re[y*N+x];ii[y]=im[y*N+x]}fft1(rr,ii,N);for(let y=0;y<N;y++){re[y*N+x]=rr[y];im[y*N+x]=ii[y]}}
+const P0=new Float64Array(N*N),h=N/2;for(let y=0;y<N;y++)for(let x=0;x<N;x++){P0[((y+h)%N)*N+(x+h)%N]=re[y*N+x]**2+im[y*N+x]**2}const P=new Float64Array(N*N);for(let y=0;y<N;y++)for(let x=0;x<N;x++){let v=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)v+=P0[Math.min(N-1,Math.max(0,y+dy))*N+Math.min(N-1,Math.max(0,x+dx))];P[y*N+x]=v/9}
+const df=1/(N*RES);let best=-1,bi=-1;const Fq=i=>Math.hypot(((i%N)-h)*df,(Math.floor(i/N)-h)*df),Tt=i=>{let t=Math.atan2((Math.floor(i/N)-h)*df,((i%N)-h)*df)*180/Math.PI;return((t%180)+180)%180};
+for(let i=0;i<N*N;i++){const f=Fq(i);if(f>=0.25&&f<=1&&P[i]>best){best=P[i];bi=i}}const f0=Fq(bi),t0=Tt(bi),bas=[],haut=[];
+for(let i=0;i<N*N;i++){const dt=Math.abs(((Tt(i)-t0+90)%180+180)%180-90);if(dt>6)continue;const f=Fq(i);if(f>=0.55*f0&&f<=0.8*f0)bas.push(P[i]);else if(f>=1.25*f0&&f<=1.6*f0)haut.push(P[i])}
+const med=v=>{v.sort((x,y)=>x-y);const k=v.length>>1;return v.length%2?v[k]:(v[k-1]+v[k])/2};let sc=NaN;if(bas.length>=3&&haut.length>=3)sc=best/Math.sqrt(med(bas)*med(haut));return{score:sc,periode:1/f0,angle:t0,P,peak:bi}}
+return{N,RES,scene,score}})();
+const PRESETS=[['Standing vines',{type:'vineyard',periode:2.0,angle:30,contraste:1,bruit:0.5,herbe:0.5}],['Grassed vineyard',{type:'vineyard',periode:2.0,angle:30,contraste:0.35,bruit:1,herbe:1}],['Abandoned vineyard',{type:'vineyard',periode:2.2,angle:120,contraste:0.2,bruit:1.5,herbe:1}],['Meadow',{type:'prairie',periode:2,angle:30,contraste:1,bruit:0.5,herbe:0.5}],['Scrubland',{type:'friche',periode:2,angle:30,contraste:1,bruit:0.5,herbe:0.5}],['Tilled soil',{type:'soil',periode:2,angle:30,contraste:1,bruit:0.5,herbe:0.5}]];
+let RP={...PRESETS[0][1]},rtm=null,lastR=null,lastImg=null;const pre=document.getElementById('presets');
+PRESETS.forEach(([n,p],i)=>{const b=document.createElement('button');b.className='btn'+(i===0?' on':'');b.textContent=n;b.onclick=()=>{[...pre.children].forEach(x=>x.classList.toggle('on',x===b));RP={...p};sync();runR()};pre.appendChild(b)});
+const ctlm={rp:'periode',ra:'angle',rc:'contraste',rb:'bruit'};
+function sync(){for(const[id,k]of Object.entries(ctlm))document.getElementById(id).value=RP[k];lab()}
+function lab(){document.getElementById('lp').textContent=fr(RP.periode,1)+' m';document.getElementById('la').textContent=RP.angle+'°';document.getElementById('lc').textContent=fr(RP.contraste,2);document.getElementById('lb').textContent=fr(RP.bruit,1);['rp','rc'].forEach(id=>document.getElementById(id).disabled=RP.type!=='vineyard')}
+for(const[id,k]of Object.entries(ctlm))document.getElementById(id).addEventListener('input',e=>{RP[k]=+e.target.value;lab();clearTimeout(rtm);rtm=setTimeout(runR,60)});
+function cmap(t){const st=[[38,58,34],[62,88,50],[128,140,76],[232,196,110],[255,240,192]];t=Math.max(0,Math.min(1,t))*(st.length-1);const i=Math.min(st.length-2,Math.floor(t)),f=t-i;return st[i].map((v,k)=>v+(st[i+1][k]-v)*f)}
+function runR(){const img=RG.scene(RP),r=RG.score(img);lastR=r;lastImg=img;drawR();const ok=r.score>=21;document.getElementById('sval').textContent=isNaN(r.score)?'n/a':fr(r.score,r.score<100?1:0);const vd=document.getElementById('sverd');vd.className='verdict '+(ok?'ok':'no');vd.textContent=ok?'21 or more, rows detected':'under 21, no rows';document.getElementById('sinfo').innerHTML=ok?`Peak at a <b>${fr(r.periode,2)} m</b> spacing.`:'No regular pattern.'}
+function drawR(){const r=lastR,img=lastImg,N=RG.N;if(!r)return;const c1=document.getElementById('cimg').getContext('2d'),id=c1.createImageData(N,N),lo=[47,74,34],hi=[219,203,160];for(let i=0;i<N*N;i++){const v=img[i];id.data[4*i]=lo[0]+(hi[0]-lo[0])*v;id.data[4*i+1]=lo[1]+(hi[1]-lo[1])*v;id.data[4*i+2]=lo[2]+(hi[2]-lo[2])*v;id.data[4*i+3]=255}c1.putImageData(id,0,0);
+const c2=document.getElementById('cfft').getContext('2d'),W=256,h=N/2,Z=80,id2=c2.createImageData(W,W);let mx=-1e9;const L=new Float64Array(N*N);for(let i=0;i<N*N;i++)L[i]=Math.log10(r.P[i]+1e-9);for(let y=h-Z;y<h+Z;y++)for(let x=h-Z;x<h+Z;x++)mx=Math.max(mx,L[y*N+x]);const mn=mx-5;
+for(let py=0;py<W;py++)for(let px=0;px<W;px++){const x=Math.floor(h-Z+px*2*Z/W),y=Math.floor(h-Z+py*2*Z/W),c=cmap((L[y*N+x]-mn)/(mx-mn)),k=4*(py*W+px);id2.data[k]=c[0];id2.data[k+1]=c[1];id2.data[k+2]=c[2];id2.data[k+3]=255}c2.putImageData(id2,0,0);
+const sc=W/(2*Z),df=1/(N*RG.RES);c2.strokeStyle='rgba(255,240,192,.6)';c2.setLineDash([4,4]);c2.lineWidth=1.5;[0.25,1].forEach(f=>{c2.beginPath();c2.arc(W/2,W/2,f/df*sc,0,2*Math.PI);c2.stroke()});c2.setLineDash([]);
+if(r.score>=21){const px=(r.peak%N-(h-Z))*sc,py=(Math.floor(r.peak/N)-(h-Z))*sc;c2.strokeStyle='#fff3cf';c2.lineWidth=2.5;c2.beginPath();c2.arc(px,py,7,0,2*Math.PI);c2.stroke()}}
+sync();
+let demoDone=false;const runOnce=()=>{if(demoDone)return;demoDone=true;runR()};const demoIO=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){demoIO.disconnect();setTimeout(runOnce,50)}},{rootMargin:'300px'});demoIO.observe(document.getElementById('demo'));setTimeout(runOnce,6000);
+
+/* ---------- init ---------- */
+legend();ficheVide();
+function initMap(){resize();fit(bbox);draw()}
+initMap();
+/* lien direct vers une fiche : #parcelle-5160 */
+function ouvrirLien(){const m=/^#parcelle-(\d+)$/.exec(location.hash);if(!m||!byId.has(+m[1]))return;document.getElementById('carte').scrollIntoView({behavior:'instant'});showFiche(+m[1],true)}
+window.addEventListener('hashchange',ouvrirLien);ouvrirLien();memePlace();
+let cw=cv.clientWidth,ch=cv.clientHeight;
+window.addEventListener('resize',()=>{const w=cv.clientWidth,h=cv.clientHeight;V.tx+=(w-cw)/2;V.ty+=(h-ch)/2;cw=w;ch=h;resize();redraw()});
+/* le fond de carte ne se charge qu’à l’approche de la carte */
+const fio=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){fio.disconnect();fonds.forEach(f=>{f.img.onload=redraw;f.img.src=f.u})}},{rootMargin:'900px'});fio.observe(cv);
+
+document.getElementById('hform').onsubmit=e=>{e.preventDefault();const q=document.getElementById('q');q.value=document.getElementById('hq').value;document.getElementById('carte').scrollIntoView();q.dispatchEvent(new Event('change'))};
+</script>
+</body>
+</html>
