@@ -26,7 +26,7 @@
    Une photo de vignes reste fixe derrière la page. Les sections (--voile) et les encarts (--card, --bg2, --champ) sont des voiles transparents.
    Les sections claires sont blanches. Les sections .nuit (carte, méthode, fiabilité, vidéo) et le pied de page sont vert profond, avec leur propre photo sombre et dorée. */
 :root{
-  --bg:#ffffff; --voile:rgba(255,255,255,.86); --bg2:rgba(48,92,56,.11); --card:rgba(255,255,255,.78); --arete:rgba(24,54,32,.13); --champ:#ffffff; --ink:#101d0d; --muted:#25352a; --graisse:450; --line:rgba(24,54,32,.2);
+  --bg:#ffffff; --voile:rgba(250,251,250,.74); --bg2:rgba(48,92,56,.11); --card:rgba(255,255,255,.7); --arete:rgba(24,54,32,.13); --champ:#ffffff; --ink:#101d0d; --muted:#25352a; --graisse:450; --line:rgba(24,54,32,.2);
   --vine:#7a2338; --leaf:#2a5233; --leaf-soft:rgba(76,140,88,.2); --amber:#5f4408; --amber-soft:rgba(238,200,110,.3); --sauge:rgba(56,100,64,.34); --chaud:#356641; --fond:url(img/vignes_clair.webp);
   --garde:'Cormorant Garamond','Ysabeau',serif; --titre:'Ysabeau','Mona Sans',system-ui,sans-serif; --sans:'Mona Sans',system-ui,-apple-system,'Segoe UI',sans-serif; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --pad:clamp(20px,4vw,56px); --bord:max(var(--pad),calc(50vw - 680px + var(--pad))); --vide:clamp(72px,8.4vw,128px); --rond:18px; color-scheme:light;
@@ -62,7 +62,7 @@ code,.code{font-family:var(--mono);font-size:.88em}
 :focus-visible{outline:2px solid var(--leaf);outline-offset:3px}
 
 /* barre du haut : posée sur la photo tant qu'on est en haut de la page */
-nav.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);transition:background .25s,border-color .25s}
+nav.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 84%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);transition:background .25s,border-color .25s}
 nav.top .wrap{display:flex;align-items:center;gap:28px;height:56px}
 .brand{display:flex;align-items:center;gap:11px;color:var(--ink);text-decoration:none;white-space:nowrap;font:600 25.5px/1 var(--garde)}
 .links{display:flex;gap:24px;overflow-x:auto;scrollbar-width:none;flex:1;justify-content:flex-end} .links::-webkit-scrollbar{display:none}
